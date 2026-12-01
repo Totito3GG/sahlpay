@@ -1,0 +1,52 @@
+name: Application Android (APK)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mobile/**'
+      - 'data/merchants.json'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Construire la page de l'application (300 commercants)
+        run: python3 web/build.py
+
+      - name: Compiler l'APK (debug, deja signe)
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../SahlPay-Wallet.apk
+
+      - name: Garder l'APK dans l'onglet Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: SahlPay-Wallet
+          path: SahlPay-Wallet.apk
+
+      - name: Publier l'APK dans les Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: wallet-v1.0-build${{ github.run_number }}
+          name: SahlPay Wallet (build ${{ github.run_number }})
+          files: SahlPay-Wallet.apk
+          body: Ouvrez cette page sur le telephone Android, telechargez SahlPay-Wallet.apk et installez-le.

@@ -1,5 +1,5 @@
 # SahlPay - plateforme Big Data (Projet Ecosysteme Big Data 2, EMSI 2026-2027)
-# Services : Kafka (KRaft), Spark Master + 2 Workers, MinIO, Jupyter (PySpark)
+# Services : Kafka (KRaft), Spark Master + 2 Workers, MinIO, Jupyter (PySpark), API mobile
 # Lancement : docker compose up -d --build
 
 x-spark-common: &spark-common
@@ -159,6 +159,27 @@ services:
       - ./producer:/workspace/producer
       - ./data:/workspace/data
       - ./outputs:/workspace/outputs
+
+  # ---------------------------------------------------------------- API : application mobile -> Kafka
+  # Le telephone (meme Wi-Fi que le PC) envoie ses paiements a http://<IP du PC>:8000/transactions ;
+  # l'API les publie dans le topic "transactions" au format du producer.py.
+  api:
+    <<: *spark-common
+    container_name: sahlpay-api
+    hostname: api
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: transactions
+      PYTHONUNBUFFERED: "1"
+    command: ["python3", "/opt/api/server.py"]
+    ports:
+      - "8000:8000"            # API de l'application mobile
+    volumes:
+      - ./api:/opt/api:ro
+    restart: unless-stopped
 
 volumes:
   minio-data:

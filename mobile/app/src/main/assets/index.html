@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f3f5">
+<title>SahlPay Wallet</title>
+<style>
+/* VOICE a shipped mobile wallet: calm, precise, native spacing, nothing decorative that isn't the product
+   IDEA a Moroccan wallet: cards stacked like Samsung/Apple Wallet, each card faced with a zellige star pattern
+   PICTURE the card stack itself, live balance on the front card, tap to bring another card forward
+   COLOUR grey ground #f2f3f5, ink #111418, prussian #0b4f8a brand, terracotta #c4532d and savings green #1f6f5c cards, red #c1121f for refusals
+   TYPE system UI (Roboto / One UI on Android) so it feels native and works offline; tabular figures for money
+   LAYOUT one phone column (max 460px); header, card stack, actions, activity; bottom tab bar with a raised Pay button; sheets slide up */
+:root{color-scheme:light;--bg:#f2f3f5;--panel:#ffffff;--ink:#111418;--soft:#6b7280;--line:#e4e6ea;--brand:#0b4f8a;--brand2:#083b68;--terra:#c4532d;--save:#1f6f5c;--red:#c1121f;--tint:#e8f0f8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#e6e8ec;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
+.app{max-width:460px;min-height:100%;margin:0 auto;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* top */
+.top{display:flex;align-items:center;gap:12px;padding:16px 18px 6px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.hi{flex:1}
+.hi small{display:block;color:var(--soft);font-size:13px}
+.hi b{font-size:18px}
+.pill{display:flex;align-items:center;gap:6px;border:0;background:var(--panel);border-radius:20px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--soft);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#9aa1ab}
+.pill.on i{background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.pill.warn i{background:#d08a1e}
+.pill.off i{background:var(--red)}
+main{flex:1;padding:0 18px 108px}
+.view{display:none}
+.view.on{display:block}
+h2{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px}
+h3{font-size:16px;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h3 button{border:0;background:none;color:var(--brand);font-size:14px;font-weight:600;padding:6px 0}
+.note{font-size:13px;color:var(--soft);margin:6px 0 0}
+/* card stack */
+.stack{position:relative;margin-top:12px;transition:height .35s}
+.card{position:absolute;left:0;right:0;height:208px;border-radius:20px;color:#fff;overflow:hidden;border:0;padding:0;text-align:left;box-shadow:0 10px 24px -12px rgba(10,30,60,.55),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card svg.z{position:absolute;inset:0;width:100%;height:100%}
+.card .in{position:relative;height:100%;padding:16px 18px;display:flex;flex-direction:column}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .name{font-size:14px;font-weight:600;opacity:.92}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo span{font-weight:500;opacity:.85}
+.card .bal{margin-top:auto;font-size:13px;opacity:.85}
+.card .amt{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.card .amt small{font-size:16px;font-weight:600;opacity:.85}
+.card .foot{display:flex;justify-content:space-between;font-size:13px;opacity:.9;margin-top:8px;letter-spacing:.04em}
+.card.c0{background:linear-gradient(135deg,#0d5a9c,#083b68)}
+.card.c1{background:linear-gradient(135deg,#d0623a,#9e3a1c)}
+.card.c2{background:linear-gradient(135deg,#25806a,#165445)}
+.chipc{width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,#f3d27a,#c9a03f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.goal{height:6px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}
+.goal i{display:block;height:100%;background:#fff;border-radius:4px}
+/* actions */
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.act{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 0}
+.act span{width:54px;height:54px;border-radius:18px;background:var(--panel);display:grid;place-items:center;color:var(--brand);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.act:active span{transform:scale(.94)}
+/* lists */
+.list{background:var(--panel);border-radius:16px;overflow:hidden}
+.tx{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;padding:12px 14px;min-height:64px}
+.tx+.tx{border-top:1px solid var(--line)}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--brand)}
+.ic.p2p{background:#f6e7e1;color:var(--terra)}
+.ic.top{background:#e2f0ec;color:var(--save)}
+.tx .mid{flex:1;line-height:1.25}
+.tx .mid b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .mid small{color:var(--soft);font-size:13px}
+.tx .r{text-align:right;line-height:1.25}
+.tx .r b{font-size:15px}
+.tx .r b.plus{color:var(--save)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:2px}
+.tag.q{background:#fbefd9;color:#8a5a0b}
+.tag.x{background:#fbe3e5;color:var(--red)}
+.tag.k{background:var(--tint);color:var(--brand)}
+.tag.s{background:#eceef1;color:var(--soft)}
+.day{font-size:13px;font-weight:700;color:var(--soft);margin:16px 4px 6px}
+.empty{padding:26px 16px;text-align:center;color:var(--soft);font-size:14px}
+/* chips + inputs */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:14px;padding:0 12px;margin-bottom:10px;color:var(--soft)}
+.search input{border:0;background:none;outline:none;flex:1;font-size:16px;padding:12px 0;color:var(--ink)}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;font-size:16px;min-height:46px}
+.btn{width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;min-height:52px;padding:12px}
+.btn.ghost{background:var(--tint);color:var(--brand)}
+.btn.red{background:#fbe3e5;color:var(--red)}
+.btn:disabled{opacity:.45}
+.panel{background:var(--panel);border-radius:16px;padding:16px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:15px}
+.kv+.kv{border-top:1px solid var(--line)}
+.kv span{color:var(--soft)}
+.kv b{text-align:right;overflow-wrap:anywhere}
+/* analytics */
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.bars{display:grid;gap:9px;margin-top:12px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:10px;background:#eceef1;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--brand);border-radius:6px}
+.bar.hl .t i{background:var(--terra)}
+.bars.wide .bar{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto}
+.bar .v{font-weight:600;text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel);border-radius:14px;padding:12px}
+.tile b{display:block;font-size:22px;letter-spacing:-.02em}
+.tile small{color:var(--soft);font-size:12.5px;line-height:1.2;display:block}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:10px}
+.flow span{background:var(--tint);color:var(--brand);border-radius:8px;padding:5px 8px}
+.flow em{font-style:normal;color:var(--soft)}
+.src{font-size:12.5px;color:var(--soft);margin-top:10px}
+/* bottom nav */
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);padding:6px 0;min-height:52px}
+.tab[aria-current=page]{color:var(--brand)}
+.tab.pay span{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(11,79,138,.6),0 0 0 5px var(--bg)}
+.tab.pay span svg{width:26px;height:26px}
+/* sheets */
+.veil{position:fixed;inset:0;background:rgba(17,20,24,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:460px;max-height:92%;transform:translate(-50%,105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);background:var(--bg);border-radius:22px 22px 0 0;z-index:21;display:flex;flex-direction:column}
+.sheet.on{transform:translate(-50%,0)}
+.sh{display:flex;align-items:center;gap:8px;padding:14px 14px 8px}
+.sh h4{flex:1;margin:0;font-size:18px;text-align:center}
+.sh button{width:40px;height:40px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center}
+.sh button.hide{visibility:hidden}
+.sb{overflow-y:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.grab{width:40px;height:5px;border-radius:3px;background:#cfd3d9;margin:8px auto 0}
+/* amount pad */
+.to{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:16px;padding:12px}
+.to .mid b{display:block;font-size:16px}
+.to .mid small{color:var(--soft);font-size:13px}
+.disp{text-align:center;margin:18px 0 6px}
+.disp .a{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.disp .a small{font-size:20px;color:var(--soft);font-weight:600}
+.disp .e{min-height:20px;font-size:13.5px;color:var(--red);margin-top:6px}
+.disp .s{font-size:13.5px;color:var(--soft);margin-top:4px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.pad button{display:grid;place-items:center;border:0;background:var(--panel);border-radius:14px;min-height:56px;font-size:22px;font-weight:600}
+.pad button:active{background:#e3e6ea}
+.presets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.presets button{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:7px 14px;font-weight:600;font-size:14px}
+/* success */
+.done{text-align:center;padding:12px 0 6px}
+.ok{width:92px;height:92px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.ok.x{background:var(--red)}
+.ok.q{background:#d08a1e}
+.ok svg{width:46px;height:46px;stroke-width:2.6}
+.ok path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .2s forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done .a{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.done p{color:var(--soft);margin:6px auto 0;max-width:30em;font-size:14.5px}
+.events{margin-top:6px}
+.ev{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.ev i{width:12px;height:12px;border-radius:50%;border:2px solid var(--brand);justify-self:center}
+.ev.f i{background:var(--brand)}
+.ev.r i{border-color:var(--red);background:var(--red)}
+.ev code{font:13px ui-monospace,Menlo,monospace;color:var(--soft)}
+.qr{width:200px;height:200px;margin:8px auto;border-radius:16px;background:#fff;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;border-radius:12px;padding:10px 14px;opacity:0;transition:all .25s;z-index:30;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ok path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="zel" width="44" height="44" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#fff" stroke-width="1.1">
+<rect x="12" y="12" width="20" height="20"/><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"/>
+<circle cx="22" cy="22" r="4"/><path d="M0 0l8 8M44 0l-8 8M0 44l8-8M44 44l-8-8"/>
+</g>
+</pattern>
+</defs>
+</svg>
+
+<div class="app">
+<div class="top">
+<div class="av" id="av">YD</div>
+<div class="hi"><small>Bonjour</small><b id="hello">Yassir</b></div>
+<button class="pill" id="pill" aria-label="État de la connexion"><i></i><span id="pillTxt">Vérification…</span></button>
+</div>
+
+<main>
+<section class="view on" id="v-home">
+<div class="stack" id="stack"></div>
+<div class="acts">
+<button class="act" data-open="pay"><span><svg class="i"><use href="#i-bag"/></svg></span>Payer</button>
+<button class="act" data-open="send"><span><svg class="i"><use href="#i-up"/></svg></span>Envoyer</button>
+<button class="act" data-open="receive"><span><svg class="i"><use href="#i-down"/></svg></span>Recevoir</button>
+<button class="act" data-open="topup"><span><svg class="i"><use href="#i-plus"/></svg></span>Recharger</button>
+</div>
+<h3>Activité récente <button data-go="history">Tout voir</button></h3>
+<div class="list" id="recent"></div>
+<p class="note" id="sampleNote">Les opérations marquées « exemple » sont des données de départ : elles ne sont pas envoyées à Kafka.</p>
+</section>
+
+<section class="view" id="v-history">
+<h2>Historique</h2>
+<div class="search"><svg class="i"><use href="#i-search"/></svg><input id="hq" type="search" placeholder="Commerçant, contact, ville…" autocomplete="off"></div>
+<div class="chips" id="hf"></div>
+<div id="hlist"></div>
+</section>
+
+<section class="view" id="v-stats">
+<h2>Analyses</h2>
+<div class="panel">
+<div style="color:var(--soft);font-size:14px;font-weight:600">Mes dépenses sur 30 jours</div>
+<div class="big num" id="spent"></div>
+<div class="bars" id="mycat"></div>
+</div>
+<h3>Envoi vers le pipeline</h3>
+<div class="tiles">
+<div class="tile"><b class="num" id="kSent">0</b><small>paiements envoyés</small></div>
+<div class="tile"><b class="num" id="kEv">0</b><small>événements dans Kafka</small></div>
+<div class="tile"><b class="num" id="kQ">0</b><small>en attente d'envoi</small></div>
+</div>
+<div class="flow"><span>Téléphone</span><em>→</em><span>API :8000</span><em>→</em><span>Kafka · transactions</span><em>→</em><span>Spark</span></div>
+<h3>SahlPay en chiffres</h3>
+<div class="panel">
+<div style="font-weight:700">Montant encaissé par ville</div>
+<div class="bars" id="cities"></div>
+<div style="font-weight:700;margin-top:20px">Top 5 des commerçants</div>
+<div class="bars wide" id="top5"></div>
+<div style="font-weight:700;margin-top:20px">Paiements par catégorie</div>
+<div class="bars" id="cats"></div>
+<div class="flow"><span>Bronze 50 000</span><em>→ 1 028 doublons retirés →</em><span>Silver 48 972</span></div>
+<p class="src">Calculé par Spark au jalon 1 (RDD et DataFrames) sur 50 000 événements du générateur, transactions COMPLETED, en MAD.</p>
+</div>
+</section>
+
+<section class="view" id="v-profile">
+<h2>Profil</h2>
+<div class="panel">
+<label class="field"><span>Nom affiché</span><input id="pName" autocomplete="off"></label>
+<label class="field"><span>Ville (pour les transferts)</span><select id="pCity"></select></label>
+<div class="kv"><span>Wallet</span><b class="num" id="pWallet"></b></div>
+<div class="kv"><span>Appareil</span><b class="num" id="pDevice"></b></div>
+</div>
+<h3>Serveur SahlPay</h3>
+<div class="panel">
+<label class="field" style="margin-top:0"><span>Adresse de l'API (IP du PC, port 8000)</span><input id="pApi" inputmode="url" autocomplete="off" placeholder="http://192.168.1.20:8000"></label>
+<button class="btn ghost" id="pTest">Tester la connexion</button>
+<p class="note" id="pRes"></p>
+<p class="note">Le téléphone et le PC doivent être sur le même Wi-Fi. Sur le PC : <b>docker compose up -d</b>, puis <b>ipconfig</b> pour lire l'adresse IPv4.</p>
+</div>
+<h3>Données</h3>
+<button class="btn red" id="pReset">Réinitialiser le portefeuille</button>
+<p class="note">Supprime l'historique et remet le solde de départ sur ce téléphone. Les événements déjà dans Kafka restent dans Kafka.</p>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Navigation">
+<button class="tab" data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Accueil</button>
+<button class="tab" data-go="history"><svg class="i"><use href="#i-list"/></svg>Historique</button>
+<button class="tab pay" data-open="pay" aria-label="Payer"><span><svg class="i"><use href="#i-qr"/></svg></span>Payer</button>
+<button class="tab" data-go="stats"><svg class="i"><use href="#i-chart"/></svg>Analyses</button>
+<button class="tab" data-go="profile"><svg class="i"><use href="#i-user"/></svg>Profil</button>
+</nav>
+</div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+<div class="grab"></div>
+<div class="sh"><button id="shBack" aria-label="Retour"><svg class="i"><use href="#i-back"/></svg></button><h4 id="shTitle"></h4><button id="shClose" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="sb" id="sb"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM6 6h1M17 6h1M6 17h1"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+<symbol id="c-epicerie" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5zM8 9l3-5M16 9l-3-5M9 13v3M15 13v3"/></symbol>
+<symbol id="c-carburant" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3 21h13M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5v4H7z"/></symbol>
+<symbol id="c-telecom" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="c-restauration" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 21V3c-2 0-3.5 2.5-3.5 6s1.5 4 3.5 4"/></symbol>
+<symbol id="c-pharmacie" viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></symbol>
+<symbol id="c-e-commerce" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+<symbol id="c-transport" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="2"/><path d="M5 11h14M8 21v-3.5M16 21v-3.5M8.5 14.5h.01M15.5 14.5h.01"/></symbol>
+<symbol id="c-habillement" viewBox="0 0 24 24"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></symbol>
+</svg>
+
+<script>
+{
+const MERCHANTS=[["M-001","Kasbah Epicerie 1","Fes","epicerie"],["M-002","Souss Carburant 2","Casablanca","carburant"],["M-003","Riad Epicerie 3","Casablanca","epicerie"],["M-004","Kasbah Habillement 4","Rabat","habillement"],["M-005","Yasmine Transport 5","Agadir","transport"],["M-006","Sahara Carburant 6","Agadir","carburant"],["M-007","Zitoun Pharmacie 7","Rabat","pharmacie"],["M-008","Sahara Transport 8","Tetouan","transport"],["M-009","Riad E-commerce 9","Fes","e-commerce"],["M-010","Sahara Pharmacie 10","Casablanca","pharmacie"],["M-011","Argan Habillement 11","Rabat","habillement"],["M-012","Oasis Carburant 12","Tanger","carburant"],["M-013","Marina Pharmacie 13","Marrakech","pharmacie"],["M-014","Zitoun Restauration 14","Agadir","restauration"],["M-015","Riad E-commerce 15","Casablanca","e-commerce"],["M-016","Medina Habillement 16","Oujda","habillement"],["M-017","Souss Pharmacie 17","Marrakech","pharmacie"],["M-018","Menara Telecom 18","Casablanca","telecom"],["M-019","Souss Telecom 19","Casablanca","telecom"],["M-020","Kasbah Habillement 20","Fes","habillement"],["M-021","Kasbah Carburant 21","Casablanca","carburant"],["M-022","Bouregreg Telecom 22","Casablanca","telecom"],["M-023","Andalous Telecom 23","Tanger","telecom"],["M-024","Medina Restauration 24","Fes","restauration"],["M-025","Yasmine Epicerie 25","Kenitra","epicerie"],["M-026","Marina Pharmacie 26","Rabat","pharmacie"],["M-027","Menara Carburant 27","Kenitra","carburant"],["M-028","Medina Telecom 28","Marrakech","telecom"],["M-029","Riad Transport 29","Casablanca","transport"],["M-030","Rif Pharmacie 30","Tanger","pharmacie"],["M-031","Andalous Habillement 31","Rabat","habillement"],["M-032","Marina Restauration 32","Casablanca","restauration"],["M-033","Zitoun Carburant 33","Casablanca","carburant"],["M-034","Riad Habillement 34","Casablanca","habillement"],["M-035","Marina Habillement 35","Oujda","habillement"],["M-036","Souss Carburant 36","Casablanca","carburant"],["M-037","Andalous Epicerie 37","Meknes","epicerie"],["M-038","Marina Carburant 38","Agadir","carburant"],["M-039","Kasbah Telecom 39","Casablanca","telecom"],["M-040","Zitoun Carburant 40","Casablanca","carburant"],["M-041","Marina Carburant 41","Casablanca","carburant"],["M-042","Zitoun Transport 42","Casablanca","transport"],["M-043","Nour Habillement 43","Rabat","habillement"],["M-044","Medina Habillement 44","Tetouan","habillement"],["M-045","Yasmine Epicerie 45","Casablanca","epicerie"],["M-046","Zitoun Telecom 46","Marrakech","telecom"],["M-047","Marina Carburant 47","Casablanca","carburant"],["M-048","Sahara Epicerie 48","Marrakech","epicerie"],["M-049","Riad Pharmacie 49","Marrakech","pharmacie"],["M-050","Nour Telecom 50","Casablanca","telecom"],["M-051","Bouregreg Epicerie 51","Kenitra","epicerie"],["M-052","Kasbah Restauration 52","Casablanca","restauration"],["M-053","Argan Restauration 53","Casablanca","restauration"],["M-054","Atlas Pharmacie 54","Marrakech","pharmacie"],["M-055","Medina Carburant 55","Kenitra","carburant"],["M-056","Kasbah Telecom 56","Tanger","telecom"],["M-057","Menara Pharmacie 57","Rabat","pharmacie"],["M-058","Kasbah Transport 58","Casablanca","transport"],["M-059","Oasis Pharmacie 59","Casablanca","pharmacie"],["M-060","Andalous Epicerie 60","Rabat","epicerie"],["M-061","Argan Epicerie 61","Oujda","epicerie"],["M-062","Argan Pharmacie 62","Casablanca","pharmacie"],["M-063","Riad E-commerce 63","Meknes","e-commerce"],["M-064","Medina Transport 64","Rabat","transport"],["M-065","Souss Telecom 65","Casablanca","telecom"],["M-066","Marina Transport 66","Rabat","transport"],["M-067","Menara Epicerie 67","Casablanca","epicerie"],["M-068","Marina Pharmacie 68","Marrakech","pharmacie"],["M-069","Sahara Pharmacie 69","Rabat","pharmacie"],["M-070","Yasmine Transport 70","Fes","transport"],["M-071","Kasbah Telecom 71","Tetouan","telecom"],["M-072","Souss E-commerce 72","Rabat","e-commerce"],["M-073","Kasbah Restauration 73","Rabat","restauration"],["M-074","Argan Restauration 74","Marrakech","restauration"],["M-075","Andalous E-commerce 75","Kenitra","e-commerce"],["M-076","Yasmine Transport 76","Rabat","transport"],["M-077","Rif Transport 77","Casablanca","transport"],["M-078","Rif Pharmacie 78","Fes","pharmacie"],["M-079","Yasmine Transport 79","Casablanca","transport"],["M-080","Oasis Habillement 80","Casablanca","habillement"],["M-081","Sahara E-commerce 81","Fes","e-commerce"],["M-082","Riad Restauration 82","Tanger","restauration"],["M-083","Bouregreg Carburant 83","Tetouan","carburant"],["M-084","Menara Transport 84","Casablanca","transport"],["M-085","Souss Carburant 85","Tanger","carburant"],["M-086","Zitoun Habillement 86","Tanger","habillement"],["M-087","Bouregreg Telecom 87","Casablanca","telecom"],["M-088","Souss Habillement 88","Fes","habillement"],["M-089","Bouregreg Habillement 89","Oujda","habillement"],["M-090","Marina Habillement 90","Fes","habillement"],["M-091","Yasmine Pharmacie 91","Casablanca","pharmacie"],["M-092","Rif Restauration 92","Casablanca","restauration"],["M-093","Yasmine Transport 93","Casablanca","transport"],["M-094","Rif Transport 94","Casablanca","transport"],["M-095","Menara Transport 95","Tanger","transport"],["M-096","Marina Transport 96","Tanger","transport"],["M-097","Yasmine Transport 97","Marrakech","transport"],["M-098","Medina Habillement 98","Tanger","habillement"],["M-099","Sahara Epicerie 99","Oujda","epicerie"],["M-100","Kasbah Epicerie 100","Marrakech","epicerie"],["M-101","Kasbah Transport 101","Rabat","transport"],["M-102","Menara Carburant 102","Casablanca","carburant"],["M-103","Marina E-commerce 103","Tetouan","e-commerce"],["M-104","Marina Epicerie 104","Fes","epicerie"],["M-105","Menara Telecom 105","Casablanca","telecom"],["M-106","Argan Pharmacie 106","Casablanca","pharmacie"],["M-107","Oasis Carburant 107","Tanger","carburant"],["M-108","Rif Pharmacie 108","Casablanca","pharmacie"],["M-109","Andalous Restauration 109","Casablanca","restauration"],["M-110","Zitoun Carburant 110","Tanger","carburant"],["M-111","Atlas E-commerce 111","Rabat","e-commerce"],["M-112","Bouregreg E-commerce 112","Casablanca","e-commerce"],["M-113","Menara Pharmacie 113","Tanger","pharmacie"],["M-114","Marina E-commerce 114","Fes","e-commerce"],["M-115","Bouregreg Restauration 115","Oujda","restauration"],["M-116","Yasmine Habillement 116","Rabat","habillement"],["M-117","Kasbah E-commerce 117","Agadir","e-commerce"],["M-118","Riad Epicerie 118","Casablanca","epicerie"],["M-119","Menara Restauration 119","Marrakech","restauration"],["M-120","Nour Carburant 120","Agadir","carburant"],["M-121","Menara E-commerce 121","Rabat","e-commerce"],["M-122","Argan E-commerce 122","Tetouan","e-commerce"],["M-123","Riad Carburant 123","Casablanca","carburant"],["M-124","Riad Telecom 124","Kenitra","telecom"],["M-125","Andalous Pharmacie 125","Tanger","pharmacie"],["M-126","Atlas Pharmacie 126","Rabat","pharmacie"],["M-127","Nour Epicerie 127","Casablanca","epicerie"],["M-128","Andalous Habillement 128","Meknes","habillement"],["M-129","Yasmine Habillement 129","Marrakech","habillement"],["M-130","Andalous Habillement 130","Kenitra","habillement"],["M-131","Medina Epicerie 131","Casablanca","epicerie"],["M-132","Andalous Restauration 132","Rabat","restauration"],["M-133","Rif Restauration 133","Fes","restauration"],["M-134","Nour Transport 134","Meknes","transport"],["M-135","Riad Carburant 135","Tetouan","carburant"],["M-136","Oasis Restauration 136","Casablanca","restauration"],["M-137","Nour Habillement 137","Rabat","habillement"],["M-138","Sahara Habillement 138","Casablanca","habillement"],["M-139","Souss Restauration 139","Agadir","restauration"],["M-140","Medina Pharmacie 140","Casablanca","pharmacie"],["M-141","Bouregreg Pharmacie 141","Rabat","pharmacie"],["M-142","Menara Pharmacie 142","Tanger","pharmacie"],["M-143","Kasbah E-commerce 143","Oujda","e-commerce"],["M-144","Kasbah Epicerie 144","Tanger","epicerie"],["M-145","Kasbah Habillement 145","Casablanca","habillement"],["M-146","Sahara Habillement 146","Fes","habillement"],["M-147","Oasis Carburant 147","Rabat","carburant"],["M-148","Zitoun Transport 148","Casablanca","transport"],["M-149","Atlas Transport 149","Rabat","transport"],["M-150","Argan Restauration 150","Rabat","restauration"],["M-151","Riad Epicerie 151","Rabat","epicerie"],["M-152","Andalous Habillement 152","Casablanca","habillement"],["M-153","Nour Telecom 153","Agadir","telecom"],["M-154","Bouregreg Carburant 154","Casablanca","carburant"],["M-155","Kasbah Pharmacie 155","Casablanca","pharmacie"],["M-156","Medina Habillement 156","Marrakech","habillement"],["M-157","Sahara Telecom 157","Marrakech","telecom"],["M-158","Atlas Pharmacie 158","Rabat","pharmacie"],["M-159","Medina Habillement 159","Fes","habillement"],["M-160","Bouregreg Transport 160","Rabat","transport"],["M-161","Rif Restauration 161","Tetouan","restauration"],["M-162","Rif Habillement 162","Casablanca","habillement"],["M-163","Menara Telecom 163","Agadir","telecom"],["M-164","Andalous E-commerce 164","Tetouan","e-commerce"],["M-165","Atlas Habillement 165","Marrakech","habillement"],["M-166","Sahara Telecom 166","Fes","telecom"],["M-167","Sahara Transport 167","Rabat","transport"],["M-168","Yasmine Transport 168","Meknes","transport"],["M-169","Sahara Epicerie 169","Marrakech","epicerie"],["M-170","Sahara Restauration 170","Casablanca","restauration"],["M-171","Bouregreg Carburant 171","Fes","carburant"],["M-172","Zitoun E-commerce 172","Casablanca","e-commerce"],["M-173","Oasis Transport 173","Casablanca","transport"],["M-174","Menara Restauration 174","Meknes","restauration"],["M-175","Bouregreg Pharmacie 175","Marrakech","pharmacie"],["M-176","Oasis Pharmacie 176","Agadir","pharmacie"],["M-177","Souss Pharmacie 177","Tetouan","pharmacie"],["M-178","Menara Transport 178","Rabat","transport"],["M-179","Nour Pharmacie 179","Rabat","pharmacie"],["M-180","Zitoun Epicerie 180","Rabat","epicerie"],["M-181","Marina Pharmacie 181","Meknes","pharmacie"],["M-182","Medina Pharmacie 182","Fes","pharmacie"],["M-183","Bouregreg Pharmacie 183","Fes","pharmacie"],["M-184","Yasmine Pharmacie 184","Casablanca","pharmacie"],["M-185","Kasbah E-commerce 185","Casablanca","e-commerce"],["M-186","Nour Habillement 186","Agadir","habillement"],["M-187","Medina Carburant 187","Casablanca","carburant"],["M-188","Argan Transport 188","Tanger","transport"],["M-189","Bouregreg Carburant 189","Casablanca","carburant"],["M-190","Argan Transport 190","Casablanca","transport"],["M-191","Marina E-commerce 191","Casablanca","e-commerce"],["M-192","Souss Pharmacie 192","Marrakech","pharmacie"],["M-193","Andalous Habillement 193","Casablanca","habillement"],["M-194","Argan Habillement 194","Casablanca","habillement"],["M-195","Medina Transport 195","Kenitra","transport"],["M-196","Kasbah Transport 196","Meknes","transport"],["M-197","Argan Restauration 197","Rabat","restauration"],["M-198","Zitoun E-commerce 198","Marrakech","e-commerce"],["M-199","Sahara Habillement 199","Casablanca","habillement"],["M-200","Zitoun Epicerie 200","Fes","epicerie"],["M-201","Sahara Restauration 201","Casablanca","restauration"],["M-202","Yasmine Restauration 202","Fes","restauration"],["M-203","Medina Pharmacie 203","Fes","pharmacie"],["M-204","Atlas Carburant 204","Agadir","carburant"],["M-205","Atlas E-commerce 205","Agadir","e-commerce"],["M-206","Sahara Carburant 206","Tanger","carburant"],["M-207","Bouregreg Carburant 207","Marrakech","carburant"],["M-208","Bouregreg Pharmacie 208","Casablanca","pharmacie"],["M-209","Souss Transport 209","Tetouan","transport"],["M-210","Sahara Carburant 210","Oujda","carburant"],["M-211","Rif E-commerce 211","Casablanca","e-commerce"],["M-212","Andalous Transport 212","Marrakech","transport"],["M-213","Souss Restauration 213","Fes","restauration"],["M-214","Rif Habillement 214","Rabat","habillement"],["M-215","Argan Pharmacie 215","Rabat","pharmacie"],["M-216","Sahara Carburant 216","Marrakech","carburant"],["M-217","Zitoun Telecom 217","Tanger","telecom"],["M-218","Souss Carburant 218","Rabat","carburant"],["M-219","Nour Epicerie 219","Tanger","epicerie"],["M-220","Medina Restauration 220","Fes","restauration"],["M-221","Andalous E-commerce 221","Casablanca","e-commerce"],["M-222","Kasbah Epicerie 222","Agadir","epicerie"],["M-223","Argan E-commerce 223","Agadir","e-commerce"],["M-224","Sahara Transport 224","Marrakech","transport"],["M-225","Rif Restauration 225","Casablanca","restauration"],["M-226","Sahara E-commerce 226","Rabat","e-commerce"],["M-227","Sahara Epicerie 227","Tanger","epicerie"],["M-228","Souss Habillement 228","Marrakech","habillement"],["M-229","Andalous Transport 229","Casablanca","transport"],["M-230","Zitoun Pharmacie 230","Marrakech","pharmacie"],["M-231","Nour Restauration 231","Casablanca","restauration"],["M-232","Yasmine Pharmacie 232","Agadir","pharmacie"],["M-233","Rif Telecom 233","Rabat","telecom"],["M-234","Sahara E-commerce 234","Marrakech","e-commerce"],["M-235","Sahara Habillement 235","Rabat","habillement"],["M-236","Nour Transport 236","Fes","transport"],["M-237","Argan Habillement 237","Rabat","habillement"],["M-238","Sahara Transport 238","Casablanca","transport"],["M-239","Oasis E-commerce 239","Rabat","e-commerce"],["M-240","Argan Restauration 240","Marrakech","restauration"],["M-241","Marina Telecom 241","Fes","telecom"],["M-242","Sahara Telecom 242","Casablanca","telecom"],["M-243","Yasmine Habillement 243","Marrakech","habillement"],["M-244","Menara Carburant 244","Casablanca","carburant"],["M-245","Argan Epicerie 245","Casablanca","epicerie"],["M-246","Argan Epicerie 246","Marrakech","epicerie"],["M-247","Rif Carburant 247","Meknes","carburant"],["M-248","Bouregreg Epicerie 248","Agadir","epicerie"],["M-249","Medina Habillement 249","Casablanca","habillement"],["M-250","Sahara E-commerce 250","Agadir","e-commerce"],["M-251","Bouregreg Habillement 251","Casablanca","habillement"],["M-252","Rif Pharmacie 252","Rabat","pharmacie"],["M-253","Sahara E-commerce 253","Fes","e-commerce"],["M-254","Medina Pharmacie 254","Rabat","pharmacie"],["M-255","Nour E-commerce 255","Casablanca","e-commerce"],["M-256","Nour Carburant 256","Rabat","carburant"],["M-257","Sahara Telecom 257","Rabat","telecom"],["M-258","Nour E-commerce 258","Rabat","e-commerce"],["M-259","Riad Habillement 259","Kenitra","habillement"],["M-260","Zitoun Carburant 260","Casablanca","carburant"],["M-261","Medina Transport 261","Fes","transport"],["M-262","Bouregreg Telecom 262","Agadir","telecom"],["M-263","Nour Habillement 263","Tanger","habillement"],["M-264","Nour Restauration 264","Casablanca","restauration"],["M-265","Argan Restauration 265","Oujda","restauration"],["M-266","Rif Pharmacie 266","Rabat","pharmacie"],["M-267","Medina Restauration 267","Casablanca","restauration"],["M-268","Andalous E-commerce 268","Marrakech","e-commerce"],["M-269","Oasis Carburant 269","Casablanca","carburant"],["M-270","Sahara Transport 270","Casablanca","transport"],["M-271","Atlas E-commerce 271","Marrakech","e-commerce"],["M-272","Sahara Transport 272","Rabat","transport"],["M-273","Medina E-commerce 273","Kenitra","e-commerce"],["M-274","Menara Telecom 274","Agadir","telecom"],["M-275","Riad Pharmacie 275","Casablanca","pharmacie"],["M-276","Andalous Transport 276","Tanger","transport"],["M-277","Souss Restauration 277","Casablanca","restauration"],["M-278","Atlas Habillement 278","Casablanca","habillement"],["M-279","Souss Pharmacie 279","Tanger","pharmacie"],["M-280","Sahara Telecom 280","Fes","telecom"],["M-281","Rif Epicerie 281","Kenitra","epicerie"],["M-282","Kasbah E-commerce 282","Rabat","e-commerce"],["M-283","Andalous Restauration 283","Casablanca","restauration"],["M-284","Argan Epicerie 284","Rabat","epicerie"],["M-285","Menara Habillement 285","Casablanca","habillement"],["M-286","Zitoun Habillement 286","Casablanca","habillement"],["M-287","Yasmine Epicerie 287","Casablanca","epicerie"],["M-288","Kasbah Habillement 288","Tetouan","habillement"],["M-289","Yasmine Epicerie 289","Casablanca","epicerie"],["M-290","Bouregreg Transport 290","Rabat","transport"],["M-291","Menara Habillement 291","Tetouan","habillement"],["M-292","Souss Carburant 292","Casablanca","carburant"],["M-293","Yasmine Pharmacie 293","Agadir","pharmacie"],["M-294","Souss Habillement 294","Casablanca","habillement"],["M-295","Souss E-commerce 295","Rabat","e-commerce"],["M-296","Rif Carburant 296","Kenitra","carburant"],["M-297","Medina Epicerie 297","Tanger","epicerie"],["M-298","Sahara Telecom 298","Rabat","telecom"],["M-299","Medina Epicerie 299","Rabat","epicerie"],["M-300","Medina Carburant 300","Rabat","carburant"]];
+const CITY={Casablanca:"Casablanca",Rabat:"Rabat",Marrakech:"Marrakech",Fes:"Fès",Tanger:"Tanger",Agadir:"Agadir",Meknes:"Meknès",Oujda:"Oujda",Kenitra:"Kénitra",Tetouan:"Tétouan"};
+const CAT={epicerie:"Épicerie",carburant:"Carburant",telecom:"Télécom",restauration:"Restauration",pharmacie:"Pharmacie","e-commerce":"E-commerce",transport:"Transport",habillement:"Habillement"};
+const CONTACTS=[["W-10077","Mustapha Hamdaoui"],["W-11204","Salma Bennani"],["W-12931","Youssef Alami"],["W-10588","Imane Kettani"],["W-13340","Omar Tazi"],["W-14017","Hiba Lahlou"]];
+const SPARK={
+ cities:[["Casablanca",1471886.03],["Rabat",697455.61],["Marrakech",470642.44],["Fes",411967.55],["Tanger",403067.27],["Agadir",287146.05],["Meknes",234613.87],["Kenitra",231810.18],["Oujda",211568.72],["Tetouan",204449.53]],
+ top5:[["Rif Restauration 225",49],["Andalous Habillement 152",47],["Rif Pharmacie 252",47],["Yasmine Epicerie 45",47],["Sahara E-commerce 253",45]],
+ cats:[["habillement",1503],["pharmacie",1408],["transport",1334],["carburant",1276],["e-commerce",1143],["epicerie",1054],["restauration",1033],["telecom",853]]};
+const M=Object.fromEntries(MERCHANTS.map(m=>[m[0],{id:m[0],name:m[1],city:m[2],cat:m[3]}]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NF=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const NI=new Intl.NumberFormat("fr-FR");
+const mad=v=>NF.format(v)+" MAD";
+const iso=d=>d.toISOString().slice(0,19)+"Z";
+const hm=d=>new Date(d).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const KEY="sahlpay-wallet-v1";
+
+/* ---------- état ---------- */
+function fresh(){
+  const hex="0123456789abcdef";let dev="D-";for(let i=0;i<6;i++)dev+=hex[Math.floor(Math.random()*16)];
+  const now=Date.now(),d=(days,h,m)=>{const t=new Date(now-days*864e5);t.setHours(h,m,0,0);return iso(t)};
+  const tel=MERCHANTS.find(m=>m[3]==="telecom"&&m[2]==="Casablanca")||MERCHANTS[0];
+  const s=(id,amt,t)=>({id:"s"+Math.random().toString(36).slice(2,8),type:"P2M",payee:id,amount:amt,time:t,status:"COMPLETED",sync:"sample"});
+  return {name:"Yassir Drissi",wallet:"W-10042",device:dev,city:"Casablanca",api:"",balance:2450,savings:6200,front:0,
+    tx:[s("M-225",86.5,d(0,12,40)),s("M-002",300,d(0,9,12)),
+        {id:"s-p1",type:"P2P",payee:"W-10077",amount:150,time:d(1,19,5),status:"COMPLETED",sync:"sample"},
+        {id:"s-t1",type:"TOPUP",payee:"",amount:1000,time:d(1,10,30),status:"COMPLETED",sync:"local"},
+        s("M-152",420,d(2,17,48)),s("M-045",64.2,d(3,11,2)),s(tel[0],99,d(4,8,55)),s("M-252",58,d(5,20,15))]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.wallet)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
+
+/* ---------- utilitaires d'affichage ---------- */
+function who(t){
+  if(t.type==="P2M"){const m=M[t.payee]||{name:t.payee,city:"",cat:"e-commerce"};return {name:m.name,sub:CITY[m.city]||m.city,icon:"c-"+m.cat,cls:""}}
+  if(t.type==="P2P"){const c=CONTACTS.find(c=>c[0]===t.payee);return {name:c?c[1]:t.payee,sub:"Transfert · "+t.payee,icon:"i-person",cls:"p2p"}}
+  return {name:"Recharge du portefeuille",sub:"Carte bancaire",icon:"i-plus",cls:"top"};
+}
+function tagOf(t){
+  if(t.status==="REJECTED")return '<span class="tag x">Refusée</span>';
+  if(t.sync==="queued")return '<span class="tag q">En attente</span>';
+  if(t.sync==="failed")return '<span class="tag x">Non envoyée</span>';
+  if(t.sync==="sample")return '<span class="tag s">Exemple</span>';
+  if(t.sync==="sent")return '<span class="tag k">Kafka</span>';
+  return "";
+}
+function txRow(t){
+  const w=who(t),plus=t.type==="TOPUP";
+  const when=new Date(t.time),today=new Date().toDateString()===when.toDateString();
+  return `<button class="tx" data-tx="${esc(t.id)}"><span class="ic ${w.cls}"><svg class="i"><use href="#${w.icon}"/></svg></span><span class="mid"><b>${esc(w.name)}</b><small>${esc(w.sub)} · ${today?hm(t.time):when.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></span><span class="r"><b class="num ${plus?'plus':''}" style="${t.status==='REJECTED'?'text-decoration:line-through;color:var(--soft)':''}">${plus?'+':'−'}${NF.format(t.amount)}</b><br>${tagOf(t)}</span></button>`;
+}
+function toast(msg){const e=$("#toast");e.textContent=msg;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
+
+/* ---------- cartes ---------- */
+function cards(){
+  const goal=10000;
+  return [
+   {cls:"c0",html:`<div class="row"><span class="logo">sahl<span>pay</span></span><span class="name">Portefeuille</span></div><div class="bal">Solde disponible</div><div class="amt num">${NF.format(S.balance)} <small>MAD</small></div><div class="foot"><span>${esc(S.wallet)}</span><span>${esc(S.name.toUpperCase())}</span></div>`},
+   {cls:"c1",html:`<div class="row"><span class="name">Carte virtuelle e-commerce</span><span class="chipc"></span></div><div class="bal">Liée au portefeuille</div><div class="amt num" style="font-size:24px;letter-spacing:.08em">•••• •••• •••• 4821</div><div class="foot"><span>EXP 09/29</span><span>${esc(S.name.toUpperCase())}</span></div>`},
+   {cls:"c2",html:`<div class="row"><span class="name">Épargne · Voyage</span><span class="name num">${Math.round(S.savings/goal*100)} %</span></div><div class="bal">Objectif ${NI.format(goal)} MAD</div><div class="amt num">${NF.format(S.savings)} <small>MAD</small></div><div class="goal"><i style="width:${Math.min(100,S.savings/goal*100)}%"></i></div>`}];
+}
+function drawStack(){
+  const cs=cards(),order=[0,1,2].filter(i=>i!==S.front).concat(S.front),peek=50;
+  $("#stack").style.height=(208+peek*(cs.length-1))+"px";
+  $("#stack").innerHTML=order.map((i,pos)=>`<button class="card ${cs[i].cls}" data-card="${i}" style="transform:translateY(${pos*peek}px);z-index:${pos+1}" aria-label="Carte ${i+1}"><svg class="z"><rect width="100%" height="100%" fill="url(#zel)" opacity=".15"/></svg><div class="in">${cs[i].html}</div></button>`).join("");
+}
+$("#stack").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const i=+c.dataset.card;if(i===S.front){openSheet(i===2?"topup":"receive");return}S.front=i;save();drawStack()});
+
+/* ---------- vues ---------- */
+let hFilter="all";
+function drawRecent(){
+  const tx=[...S.tx].sort((a,b)=>b.time.localeCompare(a.time));
+  $("#recent").innerHTML=tx.slice(0,5).map(txRow).join("")||'<div class="empty">Aucune opération.</div>';
+  $("#sampleNote").style.display=S.tx.some(t=>t.sync==="sample")?"":"none";
+}
+function drawHistory(){
+  const q=$("#hq").value.trim().toLowerCase();
+  const F=[["all","Tout"],["P2M","Paiements"],["P2P","Transferts"],["TOPUP","Recharges"],["queued","En attente"]];
+  $("#hf").innerHTML=F.map(([k,l])=>`<button data-hf="${k}" aria-pressed="${k===hFilter}">${l}</button>`).join("");
+  const tx=[...S.tx].sort((a,b)=>b.time.localeCompare(a.time)).filter(t=>{
+    if(hFilter==="queued"&&t.sync!=="queued")return false;
+    if(["P2M","P2P","TOPUP"].includes(hFilter)&&t.type!==hFilter)return false;
+    if(!q)return true;const w=who(t);return (w.name+" "+w.sub+" "+(t.tx_id||"")).toLowerCase().includes(q)});
+  if(!tx.length){$("#hlist").innerHTML='<div class="list"><div class="empty">Rien ne correspond.</div></div>';return}
+  const groups={};tx.forEach(t=>{const k=new Date(t.time).toDateString();(groups[k]=groups[k]||[]).push(t)});
+  const label=k=>{const d=new Date(k),t=new Date();const y=new Date(t-864e5);return d.toDateString()===t.toDateString()?"Aujourd'hui":d.toDateString()===y.toDateString()?"Hier":d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})};
+  $("#hlist").innerHTML=Object.entries(groups).map(([k,a])=>`<div class="day">${label(k)}</div><div class="list">${a.map(txRow).join("")}</div>`).join("");
+}
+$("#hq").addEventListener("input",drawHistory);
+$("#hf").addEventListener("click",e=>{const b=e.target.closest("[data-hf]");if(b){hFilter=b.dataset.hf;drawHistory()}});
+function bars(rows,fmt,hl){const mx=Math.max(...rows.map(r=>r[1]),1);return rows.map(([n,v],i)=>`<div class="bar ${hl===i?'hl':''}"><span>${esc(n)}</span><span class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="v num">${fmt(v)}</span></div>`).join("")}
+function drawStats(){
+  const since=Date.now()-30*864e5,mine=S.tx.filter(t=>t.type!=="TOPUP"&&t.status!=="REJECTED"&&new Date(t.time)>=since);
+  $("#spent").textContent=mad(mine.reduce((a,t)=>a+t.amount,0));
+  const by={};mine.forEach(t=>{const k=t.type==="P2P"?"Transferts":CAT[(M[t.payee]||{}).cat]||"Autre";by[k]=(by[k]||0)+t.amount});
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  $("#mycat").innerHTML=rows.length?bars(rows,v=>NF.format(v)):'<div class="note">Aucune dépense sur 30 jours.</div>';
+  const sent=S.tx.filter(t=>t.sync==="sent");
+  $("#kSent").textContent=sent.length;$("#kEv").textContent=sent.reduce((a,t)=>a+(t.events?t.events.length:0),0);
+  $("#kQ").textContent=S.tx.filter(t=>t.sync==="queued").length;
+  $("#cities").innerHTML=bars(SPARK.cities.map(([c,v])=>[CITY[c],v]),v=>NI.format(Math.round(v)),SPARK.cities.findIndex(c=>c[0]===S.city));
+  $("#top5").innerHTML=bars(SPARK.top5,v=>v+" paiem.");
+  $("#cats").innerHTML=bars(SPARK.cats.map(([c,v])=>[CAT[c],v]),v=>NI.format(v));
+}
+function drawProfile(){
+  $("#pName").value=S.name;$("#pWallet").textContent=S.wallet;$("#pDevice").textContent=S.device;$("#pApi").value=S.api;
+  $("#pCity").innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}" ${k===S.city?"selected":""}>${v}</option>`).join("");
+}
+function drawHeader(){
+  const parts=S.name.trim().split(/\s+/);$("#hello").textContent=parts[0]||"";
+  $("#av").textContent=((parts[0]||"?")[0]+((parts[1]||"")[0]||"")).toUpperCase();
+}
+function drawAll(){drawHeader();drawStack();drawRecent();drawHistory();drawStats()}
+let view="home";
+function go(v){
+  view=v;document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll(".tab[data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(v==="profile")drawProfile();if(v==="stats")drawStats();if(v==="history")drawHistory();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  const o=e.target.closest("[data-open]");if(o){openSheet(o.dataset.open);return}
+  const t=e.target.closest("[data-tx]");if(t&&!e.target.closest("#sheet")){openSheet("detail",t.dataset.tx)}
+});
+
+/* ---------- profil ---------- */
+$("#pName").addEventListener("change",e=>{S.name=e.target.value.trim()||"Utilisateur";save();drawAll()});
+$("#pCity").addEventListener("change",e=>{S.city=e.target.value;save();drawStats()});
+$("#pApi").addEventListener("change",e=>{S.api=normApi(e.target.value);e.target.value=S.api;save();health()});
+$("#pTest").addEventListener("click",async()=>{S.api=normApi($("#pApi").value);$("#pApi").value=S.api;save();$("#pRes").textContent="Test en cours…";const h=await health();
+  $("#pRes").textContent=!S.api?"Saisissez d'abord l'adresse de l'API.":h?(h.kafka?`Connecté : l'API répond et Kafka est joignable (topic ${h.topic}, ${h.events_sent} événements envoyés depuis son démarrage).`:"L'API répond, mais Kafka est arrêté. Lancez docker compose up -d sur le PC."):"Pas de réponse. Vérifiez l'adresse, le Wi-Fi et que le port 8000 est autorisé par le pare-feu du PC."});
+$("#pReset").addEventListener("click",()=>openSheet("reset"));
+function normApi(v){v=(v||"").trim().replace(/\/+$/,"");if(v&&!/^https?:\/\//.test(v))v="http://"+v;if(v&&!/:\d+$/.test(v.replace(/^https?:\/\//,"")))v+=":8000";return v}
+
+/* ---------- réseau ---------- */
+let NET={api:false,kafka:false};
+async function req(path,opt={}){const c=new AbortController();const tm=setTimeout(()=>c.abort(),6000);try{return await fetch(S.api+path,{...opt,signal:c.signal})}finally{clearTimeout(tm)}}
+async function health(){
+  if(!S.api){NET={api:false,kafka:false};pill();return null}
+  try{const r=await req("/health");const h=await r.json();NET={api:true,kafka:!!h.kafka};pill();if(h.kafka)flush();return h}
+  catch(e){NET={api:false,kafka:false};pill();return null}
+}
+function pill(){
+  const q=S.tx.filter(t=>t.sync==="queued").length,p=$("#pill");
+  p.className="pill "+(!S.api?"":NET.kafka?"on":NET.api?"warn":"off");
+  $("#pillTxt").textContent=!S.api?"Serveur à configurer":NET.kafka?(q?`Envoi de ${q}…`:"Kafka connecté"):NET.api?"Kafka arrêté":q?`Hors ligne · ${q} en attente`:"Hors ligne";
+}
+$("#pill").addEventListener("click",()=>go("profile"));
+async function sendTx(t){
+  const body={type:t.type,payer_wallet:S.wallet,payee_id:t.payee,device_id:S.device,city:t.city,channel:"APP",amount_mad:t.amount,client_time:t.time};
+  let r;
+  try{r=await req("/transactions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}
+  catch(e){NET.api=false;NET.kafka=false;return false}
+  let data={};try{data=await r.json()}catch(e){}
+  if(r.status===201){t.tx_id=data.tx_id;t.events=data.events;t.sync="sent";if(data.status==="REJECTED"&&t.status!=="REJECTED"){t.status="REJECTED";S.balance+=t.amount}else t.status=data.status;NET={api:true,kafka:true};return true}
+  if(r.status===400){t.sync="failed";t.error=data.error||"Refusée par l'API";if(t.status!=="REJECTED"){t.status="REJECTED";S.balance+=t.amount}return true}
+  NET={api:true,kafka:false};return false;
+}
+let flushing=false;
+async function flush(){
+  if(flushing||!S.api)return;flushing=true;let n=0;
+  for(const t of S.tx.filter(t=>t.sync==="queued").sort((a,b)=>a.time.localeCompare(b.time))){if(await sendTx(t))n++;else break}
+  flushing=false;save();pill();drawAll();if(n)toast(`${n} paiement${n>1?"s":""} en attente envoyé${n>1?"s":""} à Kafka`);
+}
+setInterval(health,15000);
+addEventListener("online",health);
+
+/* ---------- feuilles (bottom sheets) ---------- */
+let SH={},stack=[];
+function openSheet(kind,arg){stack=[];show(kind,arg)}
+function show(kind,arg,push=true){
+  if(push&&SH.kind)stack.push([SH.kind,SH.arg]);
+  SH={kind,arg};const r=RENDER[kind](arg);
+  $("#shTitle").textContent=r.title;$("#sb").innerHTML=r.html;$("#sb").scrollTop=0;
+  $("#shBack").classList.toggle("hide",!stack.length||r.noBack);
+  $("#veil").classList.add("on");$("#sheet").classList.add("on");
+  r.after&&r.after();
+}
+function closeSheet(){$("#veil").classList.remove("on");$("#sheet").classList.remove("on");SH={};stack=[]}
+$("#shClose").addEventListener("click",closeSheet);$("#veil").addEventListener("click",closeSheet);
+$("#shBack").addEventListener("click",()=>{const p=stack.pop();if(p)show(p[0],p[1],false)});
+window.sahlBack=()=>{if(SH.kind){const p=stack.pop();if(p&&!["done","detail"].includes(SH.kind))show(p[0],p[1],false);else closeSheet();return true}if(view!=="home"){go("home");return true}return false};
+
+let PAY={};
+const RENDER={
+ pay(){
+  const city=PAY.city||S.city,q=(PAY.q||"").toLowerCase();
+  const list=MERCHANTS.filter(m=>(city==="all"||m[2]===city)&&(!q||(m[1]+" "+m[0]+" "+m[3]).toLowerCase().includes(q))).slice(0,150);
+  return {title:"Payer un commerçant",html:`<div class="search"><svg class="i"><use href="#i-search"/></svg><input id="mq" type="search" placeholder="Nom, catégorie ou code M-123" value="${esc(PAY.q||"")}" autocomplete="off"></div>
+   <div class="chips">${[["all","Toutes"],...Object.entries(CITY)].map(([k,v])=>`<button data-city="${k}" aria-pressed="${k===city}">${v}</button>`).join("")}</div>
+   <div class="list">${list.map(m=>`<button class="tx" data-m="${m[0]}"><span class="ic"><svg class="i"><use href="#c-${m[3]}"/></svg></span><span class="mid"><b>${esc(m[1])}</b><small>${CAT[m[3]]} · ${CITY[m[2]]}</small></span><span class="r"><small class="num" style="color:var(--soft)">${m[0]}</small></span></button>`).join("")||'<div class="empty">Aucun commerçant trouvé.</div>'}</div>`,
+   after(){const i=$("#mq");i.addEventListener("input",()=>{PAY.q=i.value;const pos=i.selectionStart;show("pay",null,false);const j=$("#mq");j.focus();j.setSelectionRange(pos,pos)})}};
+ },
+ send(){
+  return {title:"Envoyer de l'argent",html:`<div class="list">${CONTACTS.filter(c=>c[0]!==S.wallet).map(c=>`<button class="tx" data-c="${c[0]}"><span class="ic p2p" style="font-weight:700;font-size:14px">${c[1].split(" ").map(x=>x[0]).join("")}</span><span class="mid"><b>${esc(c[1])}</b><small>${c[0]}</small></span></button>`).join("")}</div>
+   <label class="field"><span>Ou un autre wallet SahlPay</span><input id="ow" placeholder="W-12345" autocomplete="off" autocapitalize="characters"></label><button class="btn ghost" id="owGo">Continuer</button>`,
+   after(){$("#owGo").addEventListener("click",()=>{const v=$("#ow").value.trim().toUpperCase();if(!/^W-\d{5}$/.test(v)){toast("Format attendu : W-12345");return}if(v===S.wallet){toast("C'est votre propre wallet");return}show("amount",{type:"P2P",payee:v})})}};
+ },
+ amount(a){
+  PAY.amt=PAY.amtFor===JSON.stringify(a)?PAY.amt:"";PAY.amtFor=JSON.stringify(a);
+  const w=who({type:a.type,payee:a.payee});
+  const keys=["1","2","3","4","5","6","7","8","9",",","0","⌫"];
+  return {title:a.type==="P2M"?"Montant à payer":"Montant à envoyer",html:`<div class="to"><span class="ic ${w.cls}"><svg class="i"><use href="#${w.icon}"/></svg></span><span class="mid"><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></span></div>
+   <div class="disp"><div class="a num" id="amtV">0 <small>MAD</small></div><div class="s">Solde : ${mad(S.balance)}</div><div class="e" id="amtE"></div></div>
+   <div class="presets">${(a.type==="P2M"?[50,100,250,500]:[100,200,500,1000]).map(v=>`<button data-pre="${v}">${v}</button>`).join("")}</div>
+   <div class="pad">${keys.map(k=>`<button data-k="${k}" aria-label="${k==="⌫"?"Effacer":k}">${k==="⌫"?'<svg class="i"><use href="#i-back"/></svg>':k}</button>`).join("")}</div>
+   <button class="btn" id="amtGo" disabled>${a.type==="P2M"?"Payer":"Envoyer"}</button>`,
+   after(){
+    const upd=()=>{const v=parseFloat((PAY.amt||"0").replace(",","."))||0;$("#amtV").innerHTML=(PAY.amt?esc(PAY.amt):"0")+" <small>MAD</small>";
+      const err=v>S.balance?"Solde insuffisant":"";$("#amtE").textContent=err;$("#amtGo").disabled=!v||!!err;return v};
+    $("#sb").querySelector(".pad").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;let s=PAY.amt||"";const k=b.dataset.k;
+      if(k==="⌫")s=s.slice(0,-1);else if(k===","){if(!s.includes(","))s=(s||"0")+","}else{if(s.includes(",")&&s.split(",")[1].length>=2)return;if(s.replace(",","").length>=7)return;s=s==="0"?k:s+k}PAY.amt=s;upd()});
+    $("#sb").querySelector(".presets").addEventListener("click",e=>{const b=e.target.closest("[data-pre]");if(b){PAY.amt=b.dataset.pre;upd()}});
+    $("#amtGo").addEventListener("click",()=>{const v=upd();if(v)pay(a,Math.round(v*100)/100)});
+    upd();}};
+ },
+ done(t){
+  const w=who(t),rej=t.status==="REJECTED",q=t.sync==="queued";
+  const msg=rej?(t.error||"Montant au-delà du plafond autorisé : la transaction est refusée et votre solde n'a pas bougé."):
+    q?(S.api?"Le serveur ne répond pas. Le paiement est enregistré et partira dès que le PC sera joignable, avec son heure d'origine : Spark le verra comme un événement en retard.":"Aucun serveur configuré : le paiement est enregistré sur le téléphone. Ajoutez l'adresse de l'API dans Profil pour l'envoyer à Kafka."):
+    `Transaction ${esc(t.tx_id)} publiée dans le topic Kafka « transactions » (${t.events.length} événements).`;
+  return {title:"",noBack:true,html:`<div class="done"><div class="ok ${rej?"x":q?"q":""}"><svg class="i"><use href="#${rej?"i-x":q?"i-clock":"i-check"}"/></svg></div>
+   <div class="a num">${mad(t.amount)}</div><div style="font-weight:600;margin-top:4px">${rej?"Refusée":q?"En attente d'envoi":t.type==="P2M"?"Paiement réussi":"Argent envoyé"} · ${esc(w.name)}</div><p>${msg}</p></div>
+   ${t.events?evList(t.events):""}<button class="btn" id="dOk" style="margin-top:18px">Terminé</button>`,
+   after(){$("#dOk").addEventListener("click",closeSheet)}};
+ },
+ detail(id){
+  const t=S.tx.find(x=>x.id===id);if(!t)return {title:"",html:""};const w=who(t),d=new Date(t.time);
+  const sync={sent:"Publiée dans Kafka",queued:"En attente d'envoi",failed:"Refusée par l'API",sample:"Exemple de départ (non envoyé)",local:"Opération locale (hors cahier des charges)"}[t.sync]||"";
+  return {title:"Détail",html:`<div class="done" style="padding-top:0"><span class="ic ${w.cls}" style="width:56px;height:56px;margin:0 auto 10px;border-radius:16px"><svg class="i" style="width:28px;height:28px"><use href="#${w.icon}"/></svg></span>
+   <div class="a num">${t.type==="TOPUP"?"+":"−"}${mad(t.amount)}</div><div style="font-weight:600">${esc(w.name)}</div></div>
+   <div class="panel"><div class="kv"><span>Date</span><b>${d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})} à ${hm(t.time)}</b></div>
+   <div class="kv"><span>Type</span><b>${t.type==="P2M"?"Paiement commerçant (P2M)":t.type==="P2P"?"Transfert (P2P)":"Recharge"}</b></div>
+   ${t.type==="P2M"?`<div class="kv"><span>Catégorie</span><b>${CAT[(M[t.payee]||{}).cat]||""}</b></div><div class="kv"><span>Code</span><b>${esc(t.payee)}</b></div>`:""}
+   ${t.city?`<div class="kv"><span>Ville</span><b>${CITY[t.city]||esc(t.city)}</b></div>`:""}
+   <div class="kv"><span>Statut</span><b>${t.status==="REJECTED"?"Refusée":t.status==="COMPLETED"?"Validée":"En cours"}</b></div>
+   <div class="kv"><span>Pipeline</span><b>${sync}</b></div>${t.tx_id?`<div class="kv"><span>tx_id</span><b class="num">${esc(t.tx_id)}</b></div>`:""}${t.error?`<div class="kv"><span>Erreur</span><b>${esc(t.error)}</b></div>`:""}</div>
+   ${t.events?evList(t.events):""}${t.sync==="queued"&&S.api?'<button class="btn ghost" id="retry" style="margin-top:14px">Réessayer maintenant</button>':""}`,
+   after(){const r=$("#retry");r&&r.addEventListener("click",async()=>{await health();await flush();show("detail",id,false)})}};
+ },
+ receive(){
+  return {title:"Recevoir de l'argent",html:`<div class="done" style="padding-top:0"><div class="qr">${qr(S.wallet)}</div><div class="a num" style="font-size:26px">${esc(S.wallet)}</div><p>Communiquez ce numéro de wallet : vos contacts l'utilisent dans « Envoyer ».</p></div><button class="btn ghost" id="cp">Copier le numéro</button><p class="note" style="text-align:center">Motif décoratif dérivé du numéro, ce n'est pas un QR code lisible.</p>`,
+   after(){$("#cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.wallet);toast("Numéro copié")}catch(e){toast(S.wallet)}})}};
+ },
+ topup(){
+  return {title:"Recharger",html:`<div class="disp"><div class="a num" id="tuV">200 <small>MAD</small></div><div class="s">Solde : ${mad(S.balance)}</div></div>
+   <div class="presets" id="tuP">${[100,200,500,1000,2000].map(v=>`<button data-tu="${v}">${v}</button>`).join("")}</div>
+   <button class="btn" id="tuGo" style="margin-top:18px">Recharger depuis ma carte</button><p class="note">La recharge reste sur le téléphone : le cahier des charges ne prévoit que des événements P2M et P2P dans Kafka.</p>`,
+   after(){let v=200;$("#tuP").addEventListener("click",e=>{const b=e.target.closest("[data-tu]");if(b){v=+b.dataset.tu;$("#tuV").innerHTML=v+" <small>MAD</small>"}});
+    $("#tuGo").addEventListener("click",()=>{S.balance+=v;S.tx.push({id:"t"+Date.now(),type:"TOPUP",payee:"",amount:v,time:iso(new Date()),status:"COMPLETED",sync:"local"});save();drawAll();closeSheet();buzz();toast(`+${NF.format(v)} MAD ajoutés`)})}};
+ },
+ reset(){
+  return {title:"Réinitialiser",html:`<p style="text-align:center">L'historique et le solde de ce téléphone seront remis à zéro. Le numéro de wallet et l'adresse du serveur sont conservés.</p><button class="btn red" id="rsGo">Réinitialiser</button><button class="btn ghost" id="rsNo" style="margin-top:10px">Annuler</button>`,
+   after(){$("#rsNo").addEventListener("click",closeSheet);$("#rsGo").addEventListener("click",()=>{const keep={name:S.name,wallet:S.wallet,device:S.device,city:S.city,api:S.api};S=Object.assign(fresh(),keep);save();drawAll();drawProfile();closeSheet();toast("Portefeuille réinitialisé")})}};
+ }
+};
+function evList(evs){return `<h3 style="margin-top:18px">Événements envoyés</h3><div class="panel events">${evs.map((e,i)=>`<div class="ev ${e.status==="REJECTED"?"r":i===evs.length-1?"f":""}"><i></i><b>${esc(e.status)}</b><code>${esc(e.event_time.slice(11,19))}</code></div>`).join("")}</div>`}
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const n=21,s=176/n;let out="";const rnd=()=>(h=h*16807%2147483647)/2147483647;
+  const finder=(x,y)=>`<rect x="${x*s}" y="${y*s}" width="${7*s}" height="${7*s}" fill="#111418"/><rect x="${(x+1)*s}" y="${(y+1)*s}" width="${5*s}" height="${5*s}" fill="#fff"/><rect x="${(x+2)*s}" y="${(y+2)*s}" width="${3*s}" height="${3*s}" fill="#0b4f8a"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const inF=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!inF&&rnd()>.52)out+=`<rect x="${x*s}" y="${y*s}" width="${s}" height="${s}" rx="1" fill="#111418"/>`}
+  return `<svg viewBox="0 0 176 176" width="100%" height="100%">${out}${finder(0,0)}${finder(14,0)}${finder(0,14)}</svg>`}
+$("#sb").addEventListener("click",e=>{
+  const m=e.target.closest("[data-m]");if(m){show("amount",{type:"P2M",payee:m.dataset.m});return}
+  const c=e.target.closest("[data-c]");if(c){show("amount",{type:"P2P",payee:c.dataset.c});return}
+  const ci=e.target.closest("[data-city]");if(ci){PAY.city=ci.dataset.city;show("pay",null,false)}
+});
+async function pay(a,amount){
+  const city=a.type==="P2M"?(M[a.payee]||{}).city:S.city;
+  const t={id:"u"+Date.now(),type:a.type,payee:a.payee,amount,city,time:iso(new Date()),status:"PENDING",sync:"queued"};
+  S.balance-=amount;S.tx.push(t);save();
+  $("#amtGo").disabled=true;$("#amtGo").textContent="Envoi…";
+  if(S.api){const ok=await sendTx(t);if(ok&&t.sync==="sent"&&t.status==="COMPLETED")buzz()}
+  if(t.sync==="queued")t.status="COMPLETED";
+  save();pill();drawAll();PAY.amt="";show("done",t);
+}
+
+drawAll();health();
+}
+</script>
+</body>
+</html>

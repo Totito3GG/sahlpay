@@ -8,3 +8,12 @@ derby.log
 data/transactions_history.jsonl
 outputs/*
 !outputs/.gitkeep
+
+# Application Android
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/.idea/
+*.iml
+*.apk

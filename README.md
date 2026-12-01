@@ -29,6 +29,7 @@ producer.py --mode file ──> transactions_history.jsonl ──> MinIO lake/br
 | `minio` | Stockage objet compatible S3, bucket `lake` | API <http://localhost:9000>, console <http://localhost:9001> |
 | `kafka` | Bus de messages en mode KRaft (sans ZooKeeper) | `kafka:9092` dans Docker, `localhost:29092` depuis la machine |
 | `kafka-init`, `mc` | Conteneurs ponctuels : créent le topic `transactions` et le bucket `lake`, puis s'arrêtent | |
+| `api` | Passerelle de l'application mobile : reçoit les paiements du téléphone et les publie dans Kafka | <http://localhost:8000/health> |
 
 ## Versions
 
@@ -58,6 +59,9 @@ notebooks/
   partie2_rdd.ipynb
   partie3_sql_dataframes.ipynb
 outputs/                    résultats écrits par les notebooks (CSV, lineage, plans explain)
+api/server.py               API de l'application mobile -> Kafka (port 8000)
+mobile/                     application Android SahlPay Wallet (voir mobile/README.md)
+.github/workflows/          compilation automatique de l'APK
 docs/captures/              captures d'écran pour le rapport
 ```
 
@@ -121,6 +125,22 @@ transferts circulaires et comptes collecteurs. Si vous avez le `producer.py` et 
 | Parquet partitionné `city=...` | Console MinIO → `lake/silver/transactions_history/` |
 | Arborescence du lac | `docker compose run --rm --entrypoint mc mc ls --recursive local/lake/` |
 
+## Application mobile SahlPay Wallet
+
+L'application Android (dossier `mobile/`) est un portefeuille au design de Samsung Wallet / Apple Wallet :
+cartes empilées, solde, paiement d'un commerçant, transfert, historique et analyses. Chaque paiement est
+envoyé à l'API (`api/server.py`, port 8000), qui le publie dans le topic `transactions` au même format que
+`producer.py` : `INITIATED -> AUTHORIZED -> COMPLETED`, ou `INITIATED -> REJECTED` au-delà du plafond.
+
+```text
+Téléphone (même Wi-Fi) ──HTTP──> api :8000 ──> Kafka topic transactions ──> Spark (jalon 2)
+```
+
+Un paiement fait hors ligne reste en attente sur le téléphone puis part avec son heure d'origine :
+c'est un événement en retard, que le watermark du jalon 2 doit traiter.
+
+Installation, configuration et test : voir [mobile/README.md](mobile/README.md).
+
 ## Commandes utiles
 
 ```bash
@@ -128,6 +148,9 @@ docker compose logs -f spark-master            # journaux d'un service
 docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 \
     --describe --topic transactions            # vérifier les 3 partitions
 docker compose run --rm --entrypoint mc mc ls --recursive local/lake/
+curl http://localhost:8000/health              # état de l'API mobile et de Kafka
+docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 \
+    --topic transactions --from-beginning | grep TX-APP   # voir les paiements venus du téléphone
 docker compose stop                            # arrêter en gardant les données
 docker compose down -v                         # tout supprimer, y compris les données MinIO
 ```
