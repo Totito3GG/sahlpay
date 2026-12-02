@@ -74,6 +74,21 @@ Si le test échoue : autorisez le port 8000 dans le pare-feu Windows (Pare-feu W
 Paramètres avancés → Règles de trafic entrant → Nouvelle règle → Port TCP 8000), et vérifiez que le
 Wi-Fi n'isole pas les appareils (réseau invité, partage de connexion de certains téléphones).
 
+## Sur iPhone (sans APK)
+
+L'APK est un format Android. Pour l'iPhone, l'API du PC sert aussi l'application elle-même :
+
+1. PC lancé (`docker compose up -d`), iPhone sur le même Wi-Fi.
+2. Dans **Safari** sur l'iPhone, ouvrez `http://192.168.1.20:8000` (l'adresse IPv4 du PC).
+3. Bouton **Partager** → **Sur l'écran d'accueil** → **Ajouter**.
+
+L'icône SahlPay apparaît sur l'écran d'accueil et l'application s'ouvre en plein écran. L'adresse de l'API
+est réglée toute seule, puisque la page vient de l'API : rien à configurer dans Profil. Cela marche aussi
+sur n'importe quel téléphone Android ou ordinateur du même réseau.
+
+Une limite : sur iPhone, l'application doit charger sa page depuis le PC. Elle ne s'ouvre donc que sur le
+Wi-Fi du PC, alors que l'APK Android fonctionne partout.
+
 ## Tester l'API sans téléphone
 
 ```bash

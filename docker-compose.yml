@@ -163,6 +163,7 @@ services:
   # ---------------------------------------------------------------- API : application mobile -> Kafka
   # Le telephone (meme Wi-Fi que le PC) envoie ses paiements a http://<IP du PC>:8000/transactions ;
   # l'API les publie dans le topic "transactions" au format du producer.py.
+  # Elle sert aussi l'application elle-meme sur http://<IP du PC>:8000 (iPhone, navigateur).
   api:
     <<: *spark-common
     container_name: sahlpay-api
@@ -173,12 +174,14 @@ services:
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
       KAFKA_TOPIC: transactions
+      MOBILE_DIR: /opt/mobile
       PYTHONUNBUFFERED: "1"
     command: ["python3", "/opt/api/server.py"]
     ports:
-      - "8000:8000"            # API de l'application mobile
+      - "8000:8000"            # API + application web (iPhone : http://<IP du PC>:8000)
     volumes:
       - ./api:/opt/api:ro
+      - ./mobile:/opt/mobile:ro
     restart: unless-stopped
 
 volumes:

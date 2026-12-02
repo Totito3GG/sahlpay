@@ -11,6 +11,7 @@ Seule la bibliotheque standard de Python et kafka-python sont utilisees (deja pr
 dans l'image sahlpay-spark).
 
 Routes :
+    GET  /               l'application elle-meme (pour iPhone : Safari -> Ajouter a l'ecran d'accueil)
     GET  /health         etat de l'API et de la connexion a Kafka
     POST /transactions   corps JSON : type, payer_wallet, payee_id, device_id, city,
                          channel, amount_mad, client_time (optionnel)
@@ -31,6 +32,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
 TOPIC = os.environ.get("KAFKA_TOPIC", "transactions")
+_here = os.path.dirname(os.path.abspath(__file__))
+MOBILE_DIR = os.environ.get("MOBILE_DIR", os.path.join(_here, "..", "mobile"))
+PAGE = os.path.join(MOBILE_DIR, "app", "src", "main", "assets", "index.html")
+ICON = os.path.join(MOBILE_DIR, "web", "apple-touch-icon.png")
+MANIFEST = {"name": "SahlPay Wallet", "short_name": "SahlPay", "start_url": "/", "display": "standalone",
+            "background_color": "#f2f3f5", "theme_color": "#f2f3f5",
+            "icons": [{"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}
 
 CITIES = {"Casablanca", "Rabat", "Marrakech", "Fes", "Tanger", "Agadir", "Meknes", "Oujda", "Kenitra", "Tetouan"}
 CHANNELS = {"APP", "QR", "USSD"}
@@ -168,8 +176,32 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Max-Age", "86400")
         self.end_headers()
 
+    def _file(self, path, ctype, transform=None):
+        try:
+            with open(path, "rb") as f:
+                data = f.read()
+        except OSError:
+            return self._send(404, {"error": "fichier absent : lancez python3 mobile/web/build.py"})
+        if transform:
+            data = transform(data)
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
-        if self.path.rstrip("/") in ("", "/health"):
+        route = self.path.split("?")[0]
+        if route in ("/", "/index.html"):
+            # La page sait alors que l'API est a la meme adresse (pas de configuration sur l'iPhone)
+            return self._file(PAGE, "text/html; charset=utf-8",
+                              lambda b: b.replace(b"const SERVED=false;", b"const SERVED=true;", 1))
+        if route == "/apple-touch-icon.png":
+            return self._file(ICON, "image/png")
+        if route == "/manifest.webmanifest":
+            return self._send(200, MANIFEST)
+        if route.rstrip("/") == "/health":
             ok = self.bus.connected()
             self._send(200, {"ok": True, "kafka": ok, "bootstrap": BOOTSTRAP, "topic": TOPIC,
                              "events_sent": self.bus.sent, "dry_run": self.bus.dry_run})

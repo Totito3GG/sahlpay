@@ -29,7 +29,7 @@ producer.py --mode file ──> transactions_history.jsonl ──> MinIO lake/br
 | `minio` | Stockage objet compatible S3, bucket `lake` | API <http://localhost:9000>, console <http://localhost:9001> |
 | `kafka` | Bus de messages en mode KRaft (sans ZooKeeper) | `kafka:9092` dans Docker, `localhost:29092` depuis la machine |
 | `kafka-init`, `mc` | Conteneurs ponctuels : créent le topic `transactions` et le bucket `lake`, puis s'arrêtent | |
-| `api` | Passerelle de l'application mobile : reçoit les paiements du téléphone et les publie dans Kafka | <http://localhost:8000/health> |
+| `api` | Passerelle de l'application mobile : reçoit les paiements du téléphone et les publie dans Kafka ; sert aussi l'application web (iPhone) | <http://localhost:8000> |
 
 ## Versions
 
@@ -139,7 +139,8 @@ Téléphone (même Wi-Fi) ──HTTP──> api :8000 ──> Kafka topic transa
 Un paiement fait hors ligne reste en attente sur le téléphone puis part avec son heure d'origine :
 c'est un événement en retard, que le watermark du jalon 2 doit traiter.
 
-Installation, configuration et test : voir [mobile/README.md](mobile/README.md).
+Sur iPhone, ouvrez `http://<IP du PC>:8000` dans Safari, puis Partager → Sur l'écran d'accueil : l'API sert aussi
+l'application. Installation, configuration et test : voir [mobile/README.md](mobile/README.md).
 
 ## Commandes utiles
 

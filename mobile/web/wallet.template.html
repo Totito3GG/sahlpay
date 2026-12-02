@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f3f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SahlPay">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>SahlPay Wallet</title>
 <style>
 /* VOICE a shipped mobile wallet: calm, precise, native spacing, nothing decorative that isn't the product
@@ -23,7 +29,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* top */
-.top{display:flex;align-items:center;gap:12px;padding:16px 18px 6px}
+.top{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 6px}
 .av{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
 .hi{flex:1}
 .hi small{display:block;color:var(--soft);font-size:13px}
@@ -120,7 +126,7 @@ h3 button{border:0;background:none;color:var(--brand);font-size:14px;font-weight
 .flow em{font-style:normal;color:var(--soft)}
 .src{font-size:12.5px;color:var(--soft);margin-top:10px}
 /* bottom nav */
-nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);padding:6px 0;min-height:52px}
 .tab[aria-current=page]{color:var(--brand)}
 .tab.pay span{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(11,79,138,.6),0 0 0 5px var(--bg)}
@@ -307,6 +313,7 @@ nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;
 <script>
 {
 const MERCHANTS=/*MERCHANTS*/[];
+const SERVED=false; /* l'API remplace false par true quand elle sert elle-meme cette page (iPhone, navigateur) */
 const CITY={Casablanca:"Casablanca",Rabat:"Rabat",Marrakech:"Marrakech",Fes:"Fès",Tanger:"Tanger",Agadir:"Agadir",Meknes:"Meknès",Oujda:"Oujda",Kenitra:"Kénitra",Tetouan:"Tétouan"};
 const CAT={epicerie:"Épicerie",carburant:"Carburant",telecom:"Télécom",restauration:"Restauration",pharmacie:"Pharmacie","e-commerce":"E-commerce",transport:"Transport",habillement:"Habillement"};
 const CONTACTS=[["W-10077","Mustapha Hamdaoui"],["W-11204","Salma Bennani"],["W-12931","Youssef Alami"],["W-10588","Imane Kettani"],["W-13340","Omar Tazi"],["W-14017","Hiba Lahlou"]];
@@ -338,6 +345,7 @@ function fresh(){
 }
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.wallet)S=fresh();
+if(SERVED)S.api=location.origin; /* page ouverte depuis http://IP-du-PC:8000 : l'API est a la meme adresse */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 save();
 
