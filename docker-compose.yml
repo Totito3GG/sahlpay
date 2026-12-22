@@ -154,11 +154,16 @@ services:
     ports:
       - "8888:8888"            # JupyterLab
       - "4040:4040"            # Spark UI de l'application (DAG, stages)
+      - "4041:4041"            # 2e application ouverte en meme temps (ex. pipeline streaming + notebook)
+      - "4042:4042"
+      - "4043:4043"
     volumes:
       - ./notebooks:/workspace/notebooks
       - ./producer:/workspace/producer
       - ./data:/workspace/data
       - ./outputs:/workspace/outputs
+      - ./graphx:/workspace/graphx
+      - ./streaming:/workspace/streaming
 
   # ---------------------------------------------------------------- API : application mobile -> Kafka
   # Le telephone (meme Wi-Fi que le PC) envoie ses paiements a http://<IP du PC>:8000/transactions ;

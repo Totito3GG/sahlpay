@@ -5,13 +5,23 @@ Projet Écosystème Big Data 2, EMSI, 5e année, 2026/2027. Binôme : Mustapha, 
 Suivi des paiements en temps réel et détection de structures inhabituelles avec Apache Spark, Kafka, GraphX et
 GraphFrames. SahlPay.ma est une entreprise fictive ; toutes les données sont générées.
 
-> Statut : **jalon 1 (Parties 1, 2 et 3, traitement batch)**. Les Parties 4 à 6 arrivent au jalon 2.
+> Statut : **jalon 2 terminé**. Jalon 1 : Parties 1 à 3 (batch). Jalon 2 : Parties 4 et 5 (streaming Kafka,
+> Bronze/Silver/Gold, Delta Lake, reprise après arrêt) et Partie 6 (GraphFrames en PySpark, GraphX en Scala).
 
 ## Architecture
 
 ```text
 producer.py ──> Kafka (topic transactions, 3 partitions) ──> Spark Structured Streaming ──> MinIO
                                                               (Parties 4-5)                  lake/bronze -> silver -> gold
+
+Jalon 2 (streaming, Parties 4-5) :
+Kafka ──> bronze/transactions_raw (JSON brut) ──> silver/transactions_clean (dédoublonné, enrichi, city/date)
+      ──> gold/kpi_city_10min (Delta, tumbling 10 min, MERGE) ──> gold/device_sessions (session_window)
+      ──> taux de rejet (sliding 10 min / 5 min)              checkpoints/<requête>/ (offsets, commits, state)
+
+Jalon 2 (graphes, Partie 6) :
+silver ──> sommets/arêtes (GraphFrames, PySpark) ──> silver/graph (Parquet, VertexId Long) ──> GraphX (Scala)
+       ──> motifs, degrés, seuils ──> gold/graph_analysis (partitionné par anomaly_type), gold/graph_metrics
 
 Jalon 1 (batch) :
 producer.py --mode file ──> transactions_history.jsonl ──> MinIO lake/bronze/history/
@@ -37,8 +47,10 @@ producer.py --mode file ──> transactions_history.jsonl ──> MinIO lake/br
 | --- | --- |
 | Apache Spark | 3.5.3 (Scala 2.12, Java 11, image `apache/spark`) |
 | Hadoop AWS (S3A) | 3.3.4 + AWS SDK bundle 1.12.262 |
-| Connecteur Kafka pour Spark | spark-sql-kafka-0-10_2.12 3.5.3 (préparé pour le jalon 2) |
-| Delta Lake | delta-spark_2.12 3.2.0 (préparé pour le jalon 2) |
+| Connecteur Kafka pour Spark | spark-sql-kafka-0-10_2.12 3.5.3 |
+| Delta Lake | delta-spark_2.12 3.2.0 (+ delta-storage 3.2.0) |
+| GraphFrames | graphframes 0.8.3-spark3.5-s_2.12 (jar dans `/opt/spark/jars`, module Python dans le `PYTHONPATH`) |
+| GraphX | fourni avec Spark 3.5.3 (Scala 2.12), lancé avec `spark-shell -i` |
 | Apache Kafka | 3.8.0, mode KRaft |
 | MinIO | RELEASE.2024-10-13T13-34-11Z |
 
@@ -58,6 +70,14 @@ notebooks/
   partie1_cluster.ipynb
   partie2_rdd.ipynb
   partie3_sql_dataframes.ipynb
+  sahlpay_streaming.py      jalon 2 : lecture Kafka, schéma, chemins du lac, producteur, lecture des checkpoints
+  sahlpay_pipeline.py       jalon 2 : requêtes Bronze, Silver, Gold (tumbling/Delta, sliding, session)
+  partie4_streaming.ipynb
+  partie5_pipeline.ipynb
+  partie6_graphframes.ipynb
+streaming/run_pipeline.py   pipeline des Parties 4-5 en continu (arrière-plan)
+graphx/GraphXAnalysis.scala analyse GraphX en Scala (degrees, connectedComponents, pageRank)
+graphx/run_graphx.sh        lancement de spark-shell avec la configuration du cluster et de MinIO
 outputs/                    résultats écrits par les notebooks (CSV, lineage, plans explain)
 api/server.py               API de l'application mobile -> Kafka (port 8000)
 mobile/                     application Android SahlPay Wallet (voir mobile/README.md)
@@ -110,6 +130,79 @@ transferts circulaires et comptes collecteurs. Si vous avez le `producer.py` et 
    `category`, `latitude`, `longitude`, adaptez `MERCHANT_ID` (Partie 2) et `merchant_schema` (Partie 3) ;
 3. si `merchants.json` est un tableau JSON (`[ {...}, {...} ]`) et non une ligne par objet, activez
    `.option("multiLine", True)` dans la Partie 3.
+
+## Explication de chaque étape
+
+Le dossier [`docs/etapes/`](docs/etapes/README.md) explique chaque partie du projet : ce qui est fait, dans quel fichier,
+comment le lancer et comment interpréter les résultats.
+
+## Jalon 2 : lancement
+
+L'image a changé (GraphFrames, networkx) : la reconstruire une fois.
+
+```bash
+docker compose up -d --build
+```
+
+Puis, dans JupyterLab, exécuter dans l'ordre :
+
+1. `notebooks/partie4_streaming.ipynb` : lance le producteur (20 évt/s), sinks console/mémoire/Bronze,
+   compte par ville et statut, démonstration du watermark avec deux événements en retard de 5 et 15 minutes.
+   Les sorties du sink console se lisent dans `docker compose logs -f --no-log-prefix jupyter`.
+2. `notebooks/partie5_pipeline.ipynb` : Silver, fenêtres tumbling/sliding/session, table Delta Gold,
+   `DESCRIBE HISTORY`, arrêt de 2 minutes puis reprise au bon offset, preuve sans perte ni doublon.
+3. `notebooks/partie6_graphframes.ipynb` : graphe comptes–appareils–commerçants, motifs `find()`, export Parquet,
+   lancement de GraphX (Scala), comparaison, cas suspects, exports Gold, visualisation.
+   Par défaut le graphe est construit sur la Silver du jalon 1 (`SAHLPAY_GRAPH_SOURCE=history`, résultats
+   reproductibles) ; `stream` ou `both` utilisent aussi la Silver du streaming.
+
+Chaque notebook du jalon 2 utilise 2 cœurs sur 4 (`spark.cores.max=2`) : deux applications peuvent tourner en même
+temps (par exemple le pipeline continu et le notebook de la Partie 6). Arrêter les sessions des Parties 1 à 3,
+qui prennent les 4 cœurs.
+
+### Pipeline en continu (avant une démonstration)
+
+```bash
+docker compose exec -d jupyter python producer/producer.py --mode kafka --rate 20 \
+    --bootstrap kafka:9092 --merchants data/merchants.json
+docker compose exec -d jupyter python streaming/run_pipeline.py
+docker compose exec jupyter tail -f outputs/pipeline.log
+```
+
+Les fenêtres tumbling apparaissent dans la table Delta dès le premier micro-batch (MERGE) ; les sessions fermées
+apparaissent après environ 15 minutes. Arrêt : `docker compose exec jupyter pkill -f run_pipeline.py` puis
+`pkill -f producer.py`. Ne pas exécuter le notebook de la Partie 5 en même temps (mêmes checkpoints).
+
+### GraphX en Scala
+
+```bash
+docker compose exec jupyter bash graphx/run_graphx.sh                         # sur le cluster
+docker compose exec -e MASTER=local[2] jupyter bash graphx/run_graphx.sh      # si le cluster est occupé
+```
+Le script lit `lake/silver/graph/` (écrit par la section 4 du notebook de la Partie 6) et écrit dans
+`lake/gold/graphx/`. Le notebook de la Partie 6 le lance lui-même (section 5).
+
+### Repartir de zéro pour le streaming
+
+```bash
+docker compose run --rm --entrypoint mc mc rm --recursive --force local/lake/checkpoints/ \
+    local/lake/bronze/transactions_raw/ local/lake/silver/transactions_clean/ local/lake/gold/
+```
+
+## Captures du jalon 2
+
+| Capture | Où la faire |
+| --- | --- |
+| Sink console avec plusieurs micro-batches | `docker compose logs -f --no-log-prefix jupyter` pendant la Partie 4 |
+| Fichiers JSON de la couche Bronze | Partie 4, section 4, ou console MinIO `lake/bronze/transactions_raw/` |
+| Démonstration du watermark | Partie 4, section 6 |
+| `mc ls --recursive local/lake/` (Bronze, Silver, Gold) | `docker compose run --rm --entrypoint mc mc ls --recursive local/lake/` |
+| `DESCRIBE HISTORY` de la table Delta Gold | Partie 5, section 5 |
+| Offsets du checkpoint avant/après redémarrage | Partie 5, section 6 |
+| `kafka-consumer-groups.sh --describe` | commandes de la Partie 5, section 6 |
+| Spark UI, onglet Structured Streaming | <http://localhost:4040> (ou 4041 si deux applications) |
+| Modèle du graphe, motif, GraphX, cas suspects, comparaison, exports | Partie 6, sections 2, 3, 5, 6, 7, 8 |
+| Visualisation d'un sous-graphe suspect | `outputs/partie6_sous_graphes_suspects.png` |
 
 ## Captures du jalon 1
 
@@ -165,4 +258,8 @@ docker compose down -v                         # tout supprimer, y compris les d
 | `PYTHON_VERSION_MISMATCH` | Le Driver et les Executors n'utilisent pas la même image : relancer `docker compose up -d --build` |
 | `ClassNotFoundException: S3AFileSystem` | L'image n'a pas été reconstruite : `docker compose build --no-cache` |
 | `Path does not exist: s3a://lake/bronze/history/...` | Les étapes 3 et 4 du lancement n'ont pas été faites |
+| `Initial job has not accepted any resources` au jalon 2 | 4 cœurs déjà pris : arrêter les sessions des Parties 1-3 (`spark.stop()`) ou le pipeline continu |
+| `ModuleNotFoundError: graphframes` | Image non reconstruite : `docker compose up -d --build` |
+| `Concurrent update to the log` / checkpoint déjà utilisé | Le notebook Partie 5 et `run_pipeline.py` tournent en même temps : en arrêter un |
+| Pas de ligne dans `gold/device_sessions` | Normal pendant ~15 min : une session n'est écrite qu'une fois fermée et dépassée par le watermark |
 | Port déjà utilisé | Changer le port à gauche dans `docker-compose.yml` (par exemple `"18080:8080"`) |
