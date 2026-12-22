@@ -15,12 +15,14 @@ RUN pip3 install --no-cache-dir \
       pandas \
       pyarrow \
       matplotlib \
+      networkx \
       kafka-python==2.0.2
 
 # Jars ajoutes a Spark (versions alignees sur Spark 3.5.3 / Scala 2.12 / Hadoop 3.3.4)
 #  - S3A pour lire/ecrire dans MinIO (Parties 1 a 6)
 #  - connecteur Kafka pour Structured Streaming (Parties 4 et 5)
 #  - Delta Lake pour la couche Gold (Partie 5)
+#  - GraphFrames pour l'analyse de graphes (Partie 6)
 ARG MVN=https://repo1.maven.org/maven2
 RUN cd /opt/spark/jars \
  && curl -fsSLO ${MVN}/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar \
@@ -32,9 +34,15 @@ RUN cd /opt/spark/jars \
  && curl -fsSLO ${MVN}/io/delta/delta-spark_2.12/3.2.0/delta-spark_2.12-3.2.0.jar \
  && curl -fsSLO ${MVN}/io/delta/delta-storage/3.2.0/delta-storage-3.2.0.jar
 
+# GraphFrames pour Spark 3.5 / Scala 2.12 (Partie 6). Le jar contient aussi le module Python
+# "graphframes" : on l'ajoute au PYTHONPATH plus bas. Depot officiel : spark-packages.org
+ARG GF=https://repos.spark-packages.org/graphframes/graphframes/0.8.3-spark3.5-s_2.12
+RUN cd /opt/spark/jars \
+ && curl -fsSLO ${GF}/graphframes-0.8.3-spark3.5-s_2.12.jar
+
 ENV SPARK_HOME=/opt/spark \
     PATH=/opt/spark/bin:/opt/spark/sbin:$PATH \
-    PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip \
+    PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip:/opt/spark/jars/graphframes-0.8.3-spark3.5-s_2.12.jar \
     PYSPARK_PYTHON=python3 \
     PYSPARK_DRIVER_PYTHON=python3
 
