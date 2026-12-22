@@ -1,0 +1,20 @@
+{
+  "source": "history",
+  "sommets": 10877,
+  "aretes": 20980,
+  "cas_suspects": {
+    "appareil_partage": 1,
+    "composante_appareils": 1,
+    "compte_collecteur": 3,
+    "cycle_transferts": 4
+  },
+  "scenarios_retrouves": 9,
+  "faux_positifs": 0,
+  "seuils": {
+    "comptes_par_appareil": 3,
+    "expediteurs_distincts": 20,
+    "comptes_par_composante": 4,
+    "tours_min_cycle": 2,
+    "ecart_montants_cycle": 1.25
+  }
+}

@@ -1,0 +1,4 @@
+algorithme,GraphX Scala (s),GraphFrames PySpark (s)
+"Degrés (in, out, total)",1.455,2.016
+Composantes connexes,2.856,9.408
+PageRank (tol 0.0001),8.581,18.736

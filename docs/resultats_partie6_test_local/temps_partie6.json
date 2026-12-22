@@ -1,0 +1,9 @@
+{
+  "GraphFrames - motif appareil partagé": 2.238,
+  "GraphFrames - motif cycle de 3 transferts": 2.051,
+  "GraphFrames - motif chaîne compte -> compte -> commerçant": 1.924,
+  "GraphFrames - inDegrees + outDegrees + degrees (transferts)": 2.016,
+  "GraphFrames - connectedComponents (transferts)": 9.408,
+  "GraphFrames - pageRank (tol = 0.0001)": 18.736,
+  "GraphFrames - connectedComponents (comptes-appareils)": 4.862
+}

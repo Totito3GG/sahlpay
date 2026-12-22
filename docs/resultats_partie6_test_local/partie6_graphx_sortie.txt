@@ -1,0 +1,73 @@
+spark-shell --master local[2] --name SahlPay-Partie6-GraphX --conf spark.sql.session.timeZone=UTC --conf spark.sql.shuffle.partitions=8 --conf spark.cores.max=2 -i GraphXAnalysis.scala
+Spark context Web UI available at http://192.0.2.2:4041
+Spark context available as 'sc' (master = local[2], app id = local-1797954636303).
+Spark session available as 'spark'.
+[temps] GraphX - construction du graphe complet       : 1.790 s
+Graphe complet : 10877 sommets, 20980 aretes
+   PAYS              9402 aretes
+   TRANSFERS_TO      5923 aretes
+   USES_DEVICE       5655 aretes
+[temps] GraphX - sous-graphe des transferts           : 0.223 s
+Graphe des transferts : 4946 comptes, 5923 aretes TRANSFERS_TO
+[temps] GraphX - degrees, inDegrees, outDegrees       : 1.455 s
+Top 10 des comptes par nombre d'expediteurs distincts (inDegree) :
++-----+-------+------+--------+---------+
+|vid  |id     |degree|inDegree|outDegree|
++-----+-------+------+--------+---------+
+|10456|W-14577|100   |98      |2        |
+|7573 |W-11663|94    |94      |0        |
+|7970 |W-12064|93    |91      |2        |
+|10760|W-14883|9     |8       |1        |
+|7900 |W-11993|7     |7       |0        |
+|8349 |W-12446|7     |6       |1        |
+|8616 |W-12716|8     |6       |2        |
+|8949 |W-13051|6     |6       |0        |
+|6009 |W-10079|5     |5       |0        |
+|6574 |W-10650|6     |5       |1        |
++-----+-------+------+--------+---------+
+only showing top 10 rows
+
+[temps] GraphX - connectedComponents                  : 2.856 s
+Composantes connexes : 556 (dont 476 comptes isoles, sans aucun transfert)
+Les 5 plus grandes composantes :
++---------+------+
+|component|taille|
++---------+------+
+|5931     |4293  |
+|6934     |5     |
+|6310     |4     |
+|8490     |3     |
+|6478     |3     |
++---------+------+
+only showing top 5 rows
+
+[temps] GraphX - pageRank (tol = 0.0001)              : 8.581 s
+Top 10 PageRank (centralite dans le graphe des transferts) :
++-----+-------+------------------+
+|vid  |id     |pagerank          |
++-----+-------+------------------+
+|10456|W-14577|72.00011280628523 |
+|7573 |W-11663|42.7936885720587  |
+|7970 |W-12064|41.703231182877175|
+|6377 |W-10452|31.875862734428935|
+|6774 |W-10853|31.44269009243337 |
+|9216 |W-13323|18.1454857183478  |
+|7983 |W-12077|18.1454857183478  |
+|10422|W-14543|17.042176164297572|
+|6711 |W-10789|14.263856436372324|
+|6788 |W-10867|13.784755754909181|
++-----+-------+------------------+
+only showing top 10 rows
+
+Resultats ecrits dans lake/gold/graphx (degrees, components, pagerank, timings)
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+[Stage 2:>                  (0 + 2) / 2][Stage 3:>                  (0 + 0) / 1]
+
+[Stage 3:>                                                          (0 + 1) / 1]
+
+                                                                                
+
+[Stage 21:>                                                         (0 + 1) / 1]
+
+                                                                                

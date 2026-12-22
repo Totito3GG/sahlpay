@@ -1,0 +1,5 @@
+anomaly_type,detectes,vrais_positifs,injectes,faux_positifs,manques,precision
+appareil_partage,1,1,1,0,0,1.0
+compte_collecteur,3,3,3,0,0,1.0
+cycle_transferts,4,4,4,0,0,1.0
+composante_appareils,1,1,1,0,0,1.0

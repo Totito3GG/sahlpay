@@ -1,0 +1,10 @@
+anomaly_type,entity_id,indicateur,valeur,seuil,motif,scenario_injecte
+appareil_partage,D-fr0d01,nb_comptes,25.0,3.0,25 comptes différents utilisent cet appareil,True
+composante_appareils,CC-148,nb_comptes,25.0,4.0,"25 comptes reliés par 31 appareil(s) : D-0f7777, D-0fa252, D-1f450f",True
+compte_collecteur,W-14577,expediteurs_distincts,98.0,20.0,"99 virements reçus de 98 comptes, montant moyen 45.55 MAD",True
+compte_collecteur,W-11663,expediteurs_distincts,94.0,20.0,"94 virements reçus de 94 comptes, montant moyen 45.21 MAD",True
+compte_collecteur,W-12064,expediteurs_distincts,91.0,20.0,"92 virements reçus de 91 comptes, montant moyen 33.0 MAD",True
+cycle_transferts,W-10101 > W-11785 > W-10451,ecart_montants,1.084,1.25,"cycle parcouru 16 fois, ~3013 MAD par tour, écart des montants 1.084",True
+cycle_transferts,W-10918 > W-14258 > W-11524,ecart_montants,1.071,1.25,"cycle parcouru 10 fois, ~3157 MAD par tour, écart des montants 1.071",True
+cycle_transferts,W-11000 > W-14796 > W-13844,ecart_montants,1.037,1.25,"cycle parcouru 9 fois, ~3246 MAD par tour, écart des montants 1.037",True
+cycle_transferts,W-10289 > W-12012 > W-12256,ecart_montants,1.02,1.25,"cycle parcouru 7 fois, ~3389 MAD par tour, écart des montants 1.02",True

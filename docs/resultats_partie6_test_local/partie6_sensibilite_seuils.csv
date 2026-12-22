@@ -1,0 +1,16 @@
+règle,seuil,cas signalés,faux positifs estimés
+appareil_partage (comptes par appareil),2.0,1,0
+appareil_partage (comptes par appareil),3.0,1,0
+appareil_partage (comptes par appareil),5.0,1,0
+appareil_partage (comptes par appareil),10.0,1,0
+compte_collecteur (expéditeurs distincts),3.0,541,538
+compte_collecteur (expéditeurs distincts),5.0,34,31
+compte_collecteur (expéditeurs distincts),10.0,3,0
+compte_collecteur (expéditeurs distincts),20.0,3,0
+compte_collecteur (expéditeurs distincts),50.0,3,0
+"cycle_transferts (tours >= 1, écart <= sans limite)",0.0,5,1
+"cycle_transferts (tours >= 2, écart <= sans limite)",0.0,4,0
+"cycle_transferts (tours >= 1, écart <= 1.25)",1.25,4,0
+"cycle_transferts (tours >= 2, écart <= 1.05)",1.05,2,0
+"cycle_transferts (tours >= 2, écart <= 1.25)",1.25,4,0
+"cycle_transferts (tours >= 2, écart <= 2.0)",2.0,4,0
