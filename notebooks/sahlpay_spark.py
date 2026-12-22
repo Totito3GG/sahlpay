@@ -16,12 +16,28 @@ LAKE = os.environ.get("SAHLPAY_LAKE", os.path.abspath("lake_local") if LOCAL els
 MASTER = "local[*]" if LOCAL else os.environ.get("SPARK_MASTER_URL", "spark://spark-master:7077")
 
 
-def get_spark(app_name: str) -> SparkSession:
+# Delta Lake (jalon 2) : les jars sont dans l'image Docker. En local, activer avec SAHLPAY_DELTA=1
+# seulement si les jars delta-spark / delta-storage sont sur le classpath.
+DELTA = (not LOCAL) or os.environ.get("SAHLPAY_DELTA") == "1"
+
+
+def get_spark(app_name: str, shuffle_partitions: int = 8, cores_max: int = None) -> SparkSession:
+    """cores_max : limite les coeurs de l'application (ex. 2) pour que plusieurs applications
+    (pipeline streaming + notebook) tournent en meme temps sur les 4 coeurs du cluster."""
     builder = (SparkSession.builder
                .appName(app_name)
                .master(MASTER)
                .config("spark.sql.session.timeZone", "UTC")
-               .config("spark.sql.shuffle.partitions", "8"))      # 4 coeurs dans le cluster -> 8 partitions suffisent
+               # Driver a 2 Go (1 Go par defaut) : les algorithmes de graphes de la Partie 6 en ont besoin
+               .config("spark.driver.memory", os.environ.get("SAHLPAY_DRIVER_MEMORY", "2g"))
+               # 4 coeurs dans le cluster -> 8 partitions suffisent (4 pour le streaming : petits micro-batches)
+               .config("spark.sql.shuffle.partitions", str(shuffle_partitions)))
+    if DELTA:
+        builder = (builder
+                   .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
+                   .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog"))
+    if cores_max and not LOCAL:
+        builder = builder.config("spark.cores.max", str(cores_max))
     if not LOCAL:
         builder = (builder
                    # le Driver tourne dans le conteneur jupyter : les Executors doivent pouvoir le joindre
@@ -43,7 +59,7 @@ def get_spark(app_name: str) -> SparkSession:
     if not LOCAL:
         # Les Executors démarrent sur les Workers quelques secondes après la création de la session.
         # On attend qu'ils soient enregistrés, sinon defaultParallelism vaut 2 au lieu de 4.
-        attendus = int(os.environ.get("SAHLPAY_EXPECTED_EXECUTORS", "2"))
+        attendus = int(os.environ.get("SAHLPAY_EXPECTED_EXECUTORS", "1" if cores_max and cores_max <= 2 else "2"))
         statut = spark.sparkContext._jsc.sc()
         for _ in range(30):
             if statut.getExecutorMemoryStatus().size() - 1 >= attendus:   # -1 : on retire le Driver
