@@ -12,6 +12,7 @@ voir le [README](../../README.md)).
 | 4. Structured Streaming depuis Kafka | [04_streaming.md](04_streaming.md) | `partie4_streaming.ipynb`, `sahlpay_streaming.py` | 2 |
 | 5. Pipeline de production Spark-Kafka | [05_pipeline.md](05_pipeline.md) | `partie5_pipeline.ipynb`, `sahlpay_pipeline.py`, `streaming/run_pipeline.py` | 2 |
 | 6. Graphes avec GraphFrames et GraphX | [06_graphes.md](06_graphes.md) | `partie6_graphframes.ipynb`, `graphx/GraphXAnalysis.scala` | 2 |
+| 7. Application web SahlPay Console | [07_application_web.md](07_application_web.md) | `dashboard/index.html`, `dashboard/export_data.py`, `api/server.py` | 2 |
 
 Ordre d'exécution : Partie 1 → 2 → 3 (crée la Silver utilisée par le graphe) → 4 → 5 → 6.
 
