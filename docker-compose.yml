@@ -164,6 +164,7 @@ services:
       - ./outputs:/workspace/outputs
       - ./graphx:/workspace/graphx
       - ./streaming:/workspace/streaming
+      - ./dashboard:/workspace/dashboard     # export des donnees du lac pour l'application web
 
   # ---------------------------------------------------------------- API : application mobile -> Kafka
   # Le telephone (meme Wi-Fi que le PC) envoie ses paiements a http://<IP du PC>:8000/transactions ;
@@ -180,13 +181,15 @@ services:
       KAFKA_BOOTSTRAP: kafka:9092
       KAFKA_TOPIC: transactions
       MOBILE_DIR: /opt/mobile
+      DASHBOARD_DIR: /opt/dashboard
       PYTHONUNBUFFERED: "1"
     command: ["python3", "/opt/api/server.py"]
     ports:
-      - "8000:8000"            # API + application web (iPhone : http://<IP du PC>:8000)
+      - "8000:8000"            # API + application mobile (/) + tableau de bord (/dashboard)
     volumes:
       - ./api:/opt/api:ro
       - ./mobile:/opt/mobile:ro
+      - ./dashboard:/opt/dashboard:ro      # application web : http://localhost:8000/dashboard
     restart: unless-stopped
 
 volumes:

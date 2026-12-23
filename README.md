@@ -218,6 +218,19 @@ docker compose run --rm --entrypoint mc mc rm --recursive --force local/lake/che
 | Parquet partitionné `city=...` | Console MinIO → `lake/silver/transactions_history/` |
 | Arborescence du lac | `docker compose run --rm --entrypoint mc mc ls --recursive local/lake/` |
 
+## Application web SahlPay Console
+
+Tableau de bord web branché sur les données réelles du projet : tables Silver et Gold du lac MinIO
+(export PySpark) et topic Kafka en direct. Sept pages : vue d'ensemble, flux en direct, villes,
+commerçants, KPI Gold du streaming (Delta), cas suspects des graphes, pipeline et lac.
+
+```bash
+docker compose up -d jupyter api                              # monte le dossier dashboard/
+docker compose exec jupyter python3 dashboard/export_data.py  # lac -> dashboard/data/sahlpay.json
+```
+
+Puis ouvrir **http://localhost:8000/dashboard**. Détails : [docs/etapes/07_application_web.md](docs/etapes/07_application_web.md).
+
 ## Application mobile SahlPay Wallet
 
 L'application Android (dossier `mobile/`) est un portefeuille au design de Samsung Wallet / Apple Wallet :
