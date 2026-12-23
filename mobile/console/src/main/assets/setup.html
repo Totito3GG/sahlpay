@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SahlPay Console</title>
+<style>
+  :root{--bg:#ECEAF1;--card:#fff;--line:#E4E1EC;--ink:#16151C;--ink2:#55536A;--ink3:#77758C;--accent:#6A4CE2;--soft:#E7E1FF;--ok:#0a8a2a;--ko:#c42b2e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+       display:flex;flex-direction:column;align-items:center;padding:48px 20px 32px}
+  .logo{width:72px;height:72px;border-radius:22px;background:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+  h1{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:0}
+  .sub{color:var(--ink3);font-size:14px;margin:6px 0 26px;text-align:center}
+  .card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;
+        box-shadow:0 6px 24px rgba(22,21,28,.06)}
+  label{font-size:13px;color:var(--ink2);display:block;margin-bottom:6px}
+  input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#FAF9FC;color:var(--ink)}
+  input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  button{width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:16px}
+  button:disabled{opacity:.6}
+  .msg{min-height:24px;margin-top:12px;font-size:14px;text-align:center}
+  .msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+  ol{color:var(--ink2);font-size:13.5px;padding-left:20px;margin:22px 0 0;max-width:420px}
+  li{margin:6px 0}
+  code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="52" height="52"><path d="M20.5 11.2c-.9-1.3-2.6-2.2-4.6-2.2-2.8 0-4.6 1.5-4.6 3.5 0 4.8 9.6 2.7 9.6 7.3 0 2.1-2 3.6-4.9 3.6-2.2 0-4-.9-5-2.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </div>
+  <h1>SahlPay Console</h1>
+  <p class="sub">Tableau de bord du lac de données et flux Kafka en direct</p>
+
+  <form class="card" id="f">
+    <label for="host">Adresse IPv4 du PC (même Wi-Fi que le téléphone)</label>
+    <input id="host" inputmode="decimal" autocomplete="off" placeholder="192.168.1.20" required>
+    <button type="submit" id="go">Ouvrir la console</button>
+    <div class="msg" id="msg" aria-live="polite"></div>
+  </form>
+
+  <ol>
+    <li>Sur le PC, la stack tourne : <code>docker compose up -d</code></li>
+    <li>Adresse du PC : <code>ipconfig</code>, ligne « Adresse IPv4 » du Wi-Fi.</li>
+    <li>Si la connexion échoue, autorisez le port TCP 8000 dans le pare-feu Windows.</li>
+  </ol>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const input = document.getElementById('host'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  const saved = localStorage.getItem('sahlpay_console_host') || '';
+  input.value = saved;
+
+  function base(v){
+    v = v.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+    return 'http://' + (v.includes(':') ? v : v + ':8000');
+  }
+
+  async function connect(v){
+    if (!v.trim()) { msg.className = 'msg ko'; msg.textContent = 'Saisissez l’adresse du PC.'; return; }
+    const url = base(v);
+    go.disabled = true; msg.className = 'msg'; msg.textContent = 'Connexion à ' + url + '…';
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+      const r = await fetch(url + '/health', {signal: ctl.signal, cache: 'no-store'}); clearTimeout(t);
+      const j = await r.json();
+      localStorage.setItem('sahlpay_console_host', v.trim());
+      msg.className = 'msg ok'; msg.textContent = j.kafka ? 'API connectée, Kafka connecté' : 'API connectée (Kafka indisponible)';
+      location.href = url + '/dashboard';
+    } catch (e) {
+      msg.className = 'msg ko'; msg.textContent = 'Le PC ne répond pas sur ' + url + '. Vérifiez le Wi-Fi et le pare-feu.';
+      go.disabled = false;
+    }
+  }
+
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); connect(input.value); });
+  input.addEventListener('input', () => { msg.textContent = ''; });
+
+  if (q.has('erreur')) { msg.className = 'msg ko'; msg.textContent = 'Connexion perdue avec le PC. Vérifiez l’adresse puis réessayez.'; }
+  else if (saved && !q.has('modifier')) connect(saved);
+</script>
+</body>
+</html>
