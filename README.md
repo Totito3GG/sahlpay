@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo/sahlpay_logo.png" width="140" alt="Logo SahlPay"></p>
+
 # SahlPay : plateforme Big Data pour un portefeuille mobile
 
 Projet Écosystème Big Data 2, EMSI, 5e année, 2026/2027. Binôme : Mustapha, [binôme].
