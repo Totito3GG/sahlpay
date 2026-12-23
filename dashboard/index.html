@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SahlPay Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2210%22 fill=%22%236A4CE2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEAF1; --card:#FFFFFF; --line:#E4E1EC; --ink:#16151C; --ink-2:#55536A; --ink-3:#77758C;
+  --rail:#121117; --rail-ink:#8E8BA3; --accent:#6A4CE2; --accent-soft:#E7E1FF; --accent-ink:#3E2AA6;
+  --t-violet:#ECE6FF; --t-green:#DDF2E4; --t-pink:#FBE2EF; --t-blue:#DEE8FD; --t-amber:#FCEFD6;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;           /* catégoriel validé (3 premiers créneaux) */
+  --good:#0a8a2a; --critical:#d4282b; --warning:#b7791f;
+  --r:18px; --shadow:0 1px 2px rgba(22,21,28,.04),0 6px 24px rgba(22,21,28,.05);
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+
+/* ---------- rail (barre latérale flottante, comme la vidéo) */
+.rail{position:fixed;left:16px;top:16px;bottom:16px;width:56px;background:var(--rail);border-radius:28px;
+  display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;z-index:30}
+.logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.nav{position:relative;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--rail-ink);
+  display:grid;place-items:center;transition:background .2s,color .2s}
+.nav:hover{color:#fff;background:#24222C}
+.nav[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+.nav[aria-current="page"]::after{content:"";position:absolute;right:-12px;top:50%;width:5px;height:14px;margin-top:-7px;
+  border-radius:4px;background:#fff}
+.nav svg{width:20px;height:20px}
+.tip{position:absolute;left:54px;top:50%;transform:translate(-4px,-50%);background:var(--rail);color:#fff;font-size:12px;
+  font-weight:500;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.nav:hover .tip,.nav:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+.rail .grow{flex:1}
+
+/* ---------- zone principale */
+main{margin-left:88px;padding:22px 26px 40px 18px;min-height:100%}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:4px 0 18px}
+.head h1{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
+.head p{margin:4px 0 0;color:var(--ink-3);font-size:13px}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{border:0;background:transparent;color:var(--ink-2);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:500;
+  min-height:34px;transition:background .2s,color .2s}
+.chip:hover{background:#fff}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{border:0;background:#DCD8E6;color:var(--ink);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;transition:background .2s}
+.btn:hover{background:#CFCADC}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2c2a35}
+.btn svg{width:16px;height:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  padding:5px 11px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.dot.ok{background:var(--good);box-shadow:0 0 0 4px rgba(10,138,42,.14)}
+.dot.ko{background:var(--critical)}
+
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+.g-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.g-1-1{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.card h3{margin:0;font-size:14px;font-weight:600}
+.card .sub{color:var(--ink-3);font-size:12px;margin:2px 0 12px}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.kpi{display:flex;flex-direction:column;gap:12px}
+.kpi .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.kpi .ic svg{width:19px;height:19px}
+.kpi .lab{color:var(--ink-3);font-size:12.5px}
+.kpi .val{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:4px}
+.kpi .foot{font-size:12px;color:var(--ink-2)}
+.violet{background:var(--t-violet);color:#4d33c4}.green{background:var(--t-green);color:#13703a}
+.pink{background:var(--t-pink);color:#a3256a}.blue{background:var(--t-blue);color:#1b5fc0}.amber{background:var(--t-amber);color:#8a5a0b}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+.mt{margin-top:14px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--ink-3);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #F1EFF5}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:#E3F5E8;color:#0b6b25}.tag.ko{background:#FDE7E7;color:#a51d20}.tag.nt{background:#EFEDF4;color:var(--ink-2)}
+.tag svg{width:12px;height:12px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+
+/* barres horizontales */
+.hb{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:10px;padding:5px 0;font-size:13px;border-radius:8px}
+.hb .tr{display:block;height:10px;background:#F1EFF6;border-radius:5px;overflow:hidden}
+.hb .fi{display:block;height:100%;background:var(--accent);border-radius:5px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.hb:hover{background:#F7F6FA}
+
+/* graphiques SVG */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis{fill:var(--ink-3);font-size:11px}
+.gridl{stroke:#EEECF3;stroke-width:1}
+.tt{position:absolute;pointer-events:none;background:var(--rail);color:#fff;font-size:12px;padding:7px 10px;border-radius:10px;
+  white-space:nowrap;opacity:0;transition:opacity .12s;z-index:20;transform:translate(-50%,calc(-100% - 10px))}
+.tt b{font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* cartes « saved for later » (fraude, commerçants) */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .2s,box-shadow .2s;text-align:left;width:100%}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(22,21,28,.09)}
+.tile .th{position:relative;height:118px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.tile .th svg.glyph{width:150px;height:96px}
+.tile .badge{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.tile .bd{padding:10px 6px 4px}
+.tile .tt1{font-size:13px;font-weight:600;line-height:1.35;margin:0}
+.tile .tt2{font-size:12px;color:var(--ink-3);margin:3px 0 8px;line-height:1.4;min-height:34px}
+.tile .ft{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.round{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1EFF6;color:var(--ink-2)}
+.round.on{background:var(--accent-soft);color:var(--accent-ink)}
+.round svg{width:13px;height:13px}
+.coll{display:flex;align-items:center;gap:10px;padding:9px 0}
+.coll .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.coll .ci svg{width:15px;height:15px}
+.coll .cx{flex:1;min-width:0}
+.coll .cn{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500}
+.coll .cn span{color:var(--ink-3);font-weight:400}
+.bar{height:5px;border-radius:3px;background:#F1EFF6;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.big{font-size:30px;font-weight:650;letter-spacing:-.02em}
+
+/* flux en direct */
+.feed{max-height:430px;overflow:auto;margin:0 -6px;padding:0 6px}
+.ev{display:grid;grid-template-columns:var(--c,84px) 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;font-size:12.5px}
+.ev+.ev{border-top:1px solid #F3F1F7}
+.ev.new{animation:flash 1.6s ease-out}
+.ev .tag{justify-self:start}.ev .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+form.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+form.pay label{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:5px}
+form.pay input,form.pay select{border:1px solid var(--line);background:#FAF9FC;border-radius:11px;padding:9px 11px;min-height:40px}
+form.pay .full{grid-column:1/-1}
+.msg{font-size:12.5px;margin-top:10px;min-height:20px}
+
+/* pipeline */
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.stage{flex:1 1 150px;border-radius:14px;padding:14px;min-width:150px}
+.stage .k{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.stage .v{font-size:22px;font-weight:650;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stage .d{font-size:12px;opacity:.85}
+.arrow{align-self:center;color:var(--ink-3)}
+.arrow svg{width:18px;height:18px}
+
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;border:1.5px dashed #D3CEDF;border-radius:var(--r);
+  color:var(--ink-2);background:rgba(255,255,255,.5)}
+.empty code{background:#fff;border:1px solid var(--line);padding:3px 8px;border-radius:8px;font-size:12px}
+
+/* animations d'entrée (framer-like) */
+.rise{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main,.g-2-1{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .rail{top:auto;bottom:12px;left:12px;right:12px;width:auto;height:58px;flex-direction:row;justify-content:space-around;padding:0 8px}
+  .logo,.rail .grow{display:none}.tip{display:none}.nav[aria-current="page"]::after{display:none}
+  main{margin-left:0;padding:16px 14px 90px}.g4,.g3,.g-1-1{grid-template-columns:1fr}
+  form.pay{grid-template-columns:1fr}.hb{grid-template-columns:80px 1fr 80px}
+}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Navigation">
+  <div class="logo" title="SahlPay">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6A4CE2"/>
+      <path d="M20.5 11.2c-.9-1.3-2.6-2.2-4.6-2.2-2.8 0-4.6 1.5-4.6 3.5 0 4.8 9.6 2.7 9.6 7.3 0 2.1-2 3.6-4.9 3.6-2.2 0-4-.9-5-2.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </div>
+  <div id="navs" style="display:contents"></div>
+  <div class="grow"></div>
+  <button class="nav" id="reload" aria-label="Recharger les données"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg><span class="tip">Recharger les données</span></button>
+</nav>
+
+<main>
+  <header class="head" id="head"></header>
+  <section id="view" aria-live="polite"></section>
+</main>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<script>
+/* ============================================================ icônes (Lucide, inline) */
+const I = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  live:'<path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+  map:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  store:'<path d="m2 7 2-4h16l2 4"/><path d="M4 7v13h16V7"/><path d="M2 7h20"/><path d="M9 20v-6h6v6"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  flow:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/>',
+  wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M21 11h-5a2 2 0 0 0 0 4h5z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>', ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  ticket:'<path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>',
+  phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>', users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>', bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>', db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+};
+const ic = (n, s='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${s} aria-hidden="true">${I[n]}</svg>`;
+
+/* ============================================================ formats */
+const nf = new Intl.NumberFormat('fr-FR');
+const n0 = v => v==null ? '—' : nf.format(Math.round(v));
+const n2 = v => v==null ? '—' : new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2,minimumFractionDigits:2}).format(v);
+const mad = v => v==null ? '—' : (Math.abs(v)>=1e6 ? n2(v/1e6).replace(/,?0+$/,'')+' M' : Math.abs(v)>=1e4 ? n0(v/1e3)+' k' : n0(v));
+const pct = v => v==null ? '—' : new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1}).format(v);
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt = s => s ? new Date(s).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}) : '—';
+const hm = s => s ? new Date(s).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}) : '—';
+const ok = v => v && v.disponible !== false;
+const stTag = s => s==='COMPLETED' ? `<span class="tag ok">${ic('check')}Validée</span>` : s==='REJECTED' ? `<span class="tag ko">${ic('x')}Rejetée</span>` : `<span class="tag nt">${esc(s)}</span>`;
+
+/* ============================================================ infobulle commune */
+const TT = document.getElementById('tt');
+function tip(html, x, y){ TT.innerHTML = html; TT.style.left = x+'px'; TT.style.top = y+'px'; TT.style.opacity = 1; }
+function untip(){ TT.style.opacity = 0; }
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if(!t) return;
+  const r = t.getBoundingClientRect(); tip(t.dataset.tip, r.left + r.width/2 + scrollX, r.top + scrollY); });
+document.addEventListener('mouseout', e => { if(e.target.closest('[data-tip]')) untip(); });
+
+/* ============================================================ graphiques SVG */
+function lineChart(el, pts, {y, fmt=n0, color='var(--accent)', label='', height=280}){
+  const W = Math.max(el.clientWidth, 320), H = height, L = 52, R = 10, T = 10, B = 26;
+  const vals = pts.map(p => p[y]); const raw = Math.max(...vals, 1);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw/4))), stp = [1,2,2.5,5,10].map(m => m*mag).find(m => m*4 >= raw); const max = stp*4;
+  const X = i => L + (W-L-R) * (pts.length<2 ? .5 : i/(pts.length-1));
+  const Y = v => T + (H-T-B) * (1 - v/max);
+  const line = pts.map((p,i) => `${i?'L':'M'}${X(i).toFixed(1)},${Y(p[y]).toFixed(1)}`).join('');
+  const area = `${line}L${X(pts.length-1)},${Y(0)}L${X(0)},${Y(0)}Z`;
+  const ticks = [0,1,2,3,4].map(k => stp*k);
+  const step = Math.max(1, Math.ceil(pts.length/7));
+  const xl = pts.map((p,i) => i%step ? '' : `<text class="axis" x="${X(i)}" y="${H-6}" text-anchor="middle">${new Date(p.t).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',timeZone:'UTC'})}${pts.length<80?' '+new Date(p.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}):''}</text>`).join('');
+  const id = 'g'+Math.random().toString(36).slice(2,7);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    ${ticks.map(t => `<line class="gridl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="axis" x="${L-8}" y="${Y(t)+4}" text-anchor="end">${mad(t)}</text>`).join('')}
+    <path d="${area}" fill="url(#${id})"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;--len:1;animation:draw 1s ease-out both"/>
+    ${xl}
+    <line id="${id}x" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 3" style="display:none"/>
+    <circle id="${id}c" r="4.5" fill="${color}" stroke="#fff" stroke-width="2" style="display:none"/>
+    <rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+  const svg = el.querySelector('svg'), vx = svg.getElementById(id+'x'), vc = svg.getElementById(id+'c');
+  svg.addEventListener('mousemove', e => {
+    const b = svg.getBoundingClientRect(), sx = (e.clientX-b.left) * W / b.width;
+    const i = Math.max(0, Math.min(pts.length-1, Math.round((sx-L)/(W-L-R)*(pts.length-1))));
+    const p = pts[i]; vx.style.display = vc.style.display = '';
+    vx.setAttribute('x1', X(i)); vx.setAttribute('x2', X(i)); vc.setAttribute('cx', X(i)); vc.setAttribute('cy', Y(p[y]));
+    tip(`<b>${fmt(p[y])}</b> ${esc(label)}<br>${dt(p.t)} UTC${p.completed!=null?` · ${n0(p.completed)} validées, ${n0(p.rejected)} rejetées`:''}`,
+        b.left + X(i)*b.width/W + scrollX, b.top + Y(p[y])*b.height/H + scrollY);
+  });
+  svg.addEventListener('mouseleave', () => { vx.style.display = vc.style.display = 'none'; untip(); });
+}
+
+function donut(el, items, {fmt=n0, unit=''}={}){
+  const colors = ['var(--s1)','var(--s2)','var(--s3)'];
+  const tot = items.reduce((s,i) => s+i.v, 0) || 1; let a = -Math.PI/2; const r = 52, R = 74, cx = 80, cy = 80;
+  const arcs = items.map((it,k) => { const da = it.v/tot*2*Math.PI, a0 = a + .015, a1 = a + da - .015; a += da;
+    const p = (ang, rad) => `${cx+rad*Math.cos(ang)},${cy+rad*Math.sin(ang)}`; const big = a1-a0 > Math.PI ? 1 : 0;
+    return `<path d="M${p(a0,R)}A${R},${R} 0 ${big} 1 ${p(a1,R)}L${p(a1,r)}A${r},${r} 0 ${big} 0 ${p(a0,r)}Z" fill="${colors[k]}"
+      data-tip="<b>${esc(it.k)}</b> · ${fmt(it.v)}${unit} (${pct(it.v/tot)})" style="cursor:pointer"/>`; }).join('');
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+    <svg viewBox="0 0 160 160" width="150" height="150" role="img" aria-label="Répartition">${arcs}
+      <text x="80" y="78" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">${mad(tot)}</text>
+      <text x="80" y="96" text-anchor="middle" font-size="11" fill="var(--ink-3)">${unit?unit.trim():'total'}</text></svg>
+    <div style="display:grid;gap:8px;font-size:13px">${items.map((it,k) => `<div><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${colors[k]};margin-right:7px"></i>${esc(it.k)} <b class="num" style="margin-left:6px">${pct(it.v/tot)}</b><div class="muted" style="font-size:12px;margin-left:17px">${fmt(it.v)}${unit}</div></div>`).join('')}</div></div>`;
+}
+
+function hbars(list, {key, val, fmt=mad, unit=' MAD', color='var(--accent)', sub}){
+  const max = Math.max(...list.map(x => x[val]), 1);
+  return list.map((x,i) => `<div class="hb" data-tip="<b>${esc(x[key])}</b> · ${n2(x[val])}${unit}${sub?'<br>'+sub(x):''}">
+    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x[key])}</span>
+    <span class="tr"><span class="fi" style="width:${(x[val]/max*100).toFixed(1)}%;background:${color};animation-delay:${i*40}ms"></span></span>
+    <span class="num r" style="text-align:right">${fmt(x[val])}${unit==' MAD'?' <span class=muted>MAD</span>':''}</span></div>`).join('');
+}
+
+function minibars(el, pts, {y='n', label='événements'}){
+  const W = Math.max(el.clientWidth, 280), H = 150, B = 20, max = Math.max(...pts.map(p => p[y]), 1);
+  const bw = (W-8) / Math.max(pts.length, 1);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Débit par minute">
+    <line class="gridl" x1="0" x2="${W}" y1="${H-B}" y2="${H-B}"/>
+    ${pts.map((p,i) => { const h = (H-B-8) * p[y]/max, x = 4 + i*bw;
+      return `<rect x="${x+1}" y="${H-B-h}" width="${Math.max(bw-2,2)}" height="${Math.max(h,1)}" rx="3" fill="var(--accent)" data-tip="<b>${n0(p[y])}</b> ${label}<br>${p.minute.slice(11)} UTC · ${n0(p.completed)} validées"/>`;}).join('')}
+    ${pts.length ? `<text class="axis" x="4" y="${H-4}">${pts[0].minute.slice(11)}</text><text class="axis" x="${W-4}" y="${H-4}" text-anchor="end">${pts[pts.length-1].minute.slice(11)}</text>` : ''}
+  </svg>`;
+}
+
+function columns(el, pts){
+  const W = Math.max(el.clientWidth, 320), H = 280, L = 52, R = 10, T = 22, B = 26, raw = Math.max(...pts.map(p => p.montant_mad), 1);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw/4))), stp = [1,2,2.5,5,10].map(m => m*mag).find(m => m*4 >= raw), max = stp*4;
+  const Y = v => T + (H-T-B) * (1 - v/max), slot = (W-L-R)/Math.max(pts.length,1), bw = Math.min(64, slot*.6);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Montant par fenêtre">
+    ${[0,1,2,3,4].map(k => `<line class="gridl" x1="${L}" x2="${W-R}" y1="${Y(stp*k)}" y2="${Y(stp*k)}"/><text class="axis" x="${L-8}" y="${Y(stp*k)+4}" text-anchor="end">${mad(stp*k)}</text>`).join('')}
+    ${pts.map((p,i) => { const x = L + slot*i + (slot-bw)/2, y = Y(p.montant_mad), h = Y(0)-y;
+      return `<path d="M${x},${Y(0)}V${y+4}a4,4 0 0 1 4,-4h${bw-8}a4,4 0 0 1 4,4V${Y(0)}Z" fill="var(--accent)" data-tip="<b>${n2(p.montant_mad)} MAD</b><br>${dt(p.t)} UTC · ${n0(p.completed)} validées, ${n0(p.rejected)} rejetées" style="cursor:pointer"/>
+        <text x="${x+bw/2}" y="${y-7}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">${mad(p.montant_mad)}</text>
+        <text class="axis" x="${x+bw/2}" y="${H-8}" text-anchor="middle">${hm(p.t).slice(0,5)} · <tspan fill="var(--critical)">${n0(p.rejected)} rej.</tspan></text>`; }).join('')}
+  </svg>`;
+}
+
+/* glyphes des cas suspects (petits graphes dessinés) */
+function glyph(type, color){
+  const n = (x,y,r=7,f=color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#fff" stroke-width="2"/>`;
+  const e = (a,b,c,d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-opacity=".45" stroke-width="2"/>`;
+  let s = '';
+  if (type === 'compte_collecteur') { for (let i=0;i<12;i++){ const a=i/12*Math.PI*2, x=75+48*Math.cos(a), y=48+36*Math.sin(a); s+=e(x,y,75,48)+n(x,y,5);} s+=n(75,48,12); }
+  else if (type === 'cycle_transferts') { const P=[[75,12],[115,80],[35,80]]; s+=`<path d="M75,12L115,80L35,80Z" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="6 5"/>`; P.forEach(p=>s+=n(p[0],p[1],10)); }
+  else if (type === 'appareil_partage') { for (let i=0;i<10;i++){ const x=14+i*13.6, y=i%2?84:74; s+=e(x,y,75,26)+n(x,y,5);} s+=`<rect x="64" y="12" width="22" height="30" rx="5" fill="${color}" stroke="#fff" stroke-width="2"/>`; }
+  else { const P=[[30,30],[60,20],[95,28],[120,50],[100,78],[62,82],[35,66],[70,50]]; P.forEach((p,i)=>{const q=P[(i+3)%P.length]; s+=e(p[0],p[1],q[0],q[1]);}); P.forEach((p,i)=>s+=i%3===1?`<rect x="${p[0]-6}" y="${p[1]-8}" width="12" height="16" rx="3" fill="${color}" stroke="#fff" stroke-width="2"/>`:n(p[0],p[1],6)); }
+  return `<svg class="glyph" viewBox="0 0 150 96" aria-hidden="true">${s}</svg>`;
+}
+const TYPES = {
+  appareil_partage:     {nom:'Appareil partagé',      court:'Appareils',   tint:'violet', col:'#6A4CE2', icon:'phone'},
+  compte_collecteur:    {nom:'Compte collecteur',     court:'Collecteurs', tint:'pink',   col:'#C2357F', icon:'inbox'},
+  cycle_transferts:     {nom:'Cycle de transferts',   court:'Cycles',      tint:'blue',   col:'#2F6FEB', icon:'repeat'},
+  composante_appareils: {nom:'Composante d’appareils',court:'Composantes', tint:'green',  col:'#14894a', icon:'link'},
+};
+
+/* ============================================================ état + données */
+let D = null, PAGE = 'apercu', FILTRE = 'tous', LIVE = null, liveTimer = null, seen = new Set(), SERIE = 'montant_mad';
+const BASE = location.pathname.endsWith('/') ? location.pathname : location.pathname.replace(/[^/]*$/, '');
+const API = window.SAHLPAY_API ?? (location.protocol.startsWith('http') && location.port === '8000' ? '' : 'http://localhost:8000');
+
+async function load(){
+  if (window.SAHLPAY_DATA && !load.forceFetch) { D = window.SAHLPAY_DATA; return; }
+  for (const u of (location.protocol.startsWith('http') ? ['/dashboard/data/sahlpay.json', BASE+'data/sahlpay.json'] : ['data/sahlpay.json'])) {
+    try { const r = await fetch(u, {cache:'no-store'}); if (r.ok) { D = await r.json(); return; } } catch(e) {}
+  }
+  if (window.SAHLPAY_DATA) { D = window.SAHLPAY_DATA; return; }
+  D = null;
+}
+
+const PAGES = [
+  {id:'apercu',   nom:'Vue d’ensemble',       icon:'home'},
+  {id:'direct',   nom:'En direct (Kafka)',    icon:'live'},
+  {id:'villes',   nom:'Villes',               icon:'map'},
+  {id:'commerces',nom:'Commerçants',          icon:'store'},
+  {id:'gold',     nom:'KPI Gold streaming',   icon:'layers'},
+  {id:'fraude',   nom:'Fraude & graphes',     icon:'shield'},
+  {id:'pipeline', nom:'Pipeline & lac',       icon:'flow'},
+];
+document.getElementById('navs').innerHTML = PAGES.map(p =>
+  `<button class="nav" data-page="${p.id}" aria-label="${p.nom}">${ic(p.icon)}<span class="tip">${p.nom}</span></button>`).join('');
+document.querySelectorAll('.nav[data-page]').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+document.getElementById('reload').addEventListener('click', async () => { load.forceFetch = true; await load(); render(); });
+window.addEventListener('hashchange', () => go(location.hash.slice(1) || 'apercu', false));
+
+function go(id, push=true){
+  if (!PAGES.find(p => p.id === id)) id = 'apercu';
+  PAGE = id; FILTRE = 'tous'; if (push) history.replaceState(null, '', '#'+id);
+  render();
+}
+
+function head(t, s, tools=''){ document.getElementById('head').innerHTML = `<div class="rise"><h1>${t}</h1><p>${s}</p></div><div class="tools rise">${tools}</div>`; }
+function sourcePill(){
+  if (!D) return '';
+  const m = D.meta; return `<span class="pill" data-tip="Lac : ${esc(m.lac)}<br>Spark ${esc(m.spark)} · mode ${esc(m.mode)}">${ic('db','width=14 height=14')} Lac exporté le ${dt(m.genere_le)}</span>`;
+}
+function stagger(){ document.querySelectorAll('#view .rise').forEach((e,i) => e.style.animationDelay = (i*55)+'ms'); }
+
+function render(){
+  document.querySelectorAll('.nav[data-page]').forEach(b => b.toggleAttribute('aria-current', b.dataset.page === PAGE) || b.setAttribute('aria-current', b.dataset.page===PAGE?'page':''));
+  document.querySelectorAll('.nav[data-page]').forEach(b => { if (b.dataset.page !== PAGE) b.removeAttribute('aria-current'); else b.setAttribute('aria-current','page'); });
+  clearInterval(liveTimer); untip();
+  const v = document.getElementById('view');
+  if (!D && PAGE !== 'direct') {
+    head('SahlPay Console', 'Aucune donnée du lac chargée');
+    v.innerHTML = `<div class="empty rise"><b>Le fichier data/sahlpay.json est introuvable.</b>
+      <span>Exportez les tables du lac (stack Docker démarrée, notebooks exécutés) :</span>
+      <code>docker compose exec jupyter python3 dashboard/export_data.py</code><span>puis rechargez la page.</span></div>`;
+    return;
+  }
+  ({apercu, direct, villes, commerces, gold, fraude, pipeline})[PAGE](v);
+  stagger();
+}
+
+/* ============================================================ pages */
+function kpi(tint, icon, lab, val, unit, foot){
+  return `<div class="card kpi rise"><div class="card-h"><span class="ic ${tint}">${ic(icon)}</span></div>
+    <div><div class="lab">${lab}</div><div class="val num">${val}${unit?`<small>${unit}</small>`:''}</div></div><div class="foot">${foot}</div></div>`;
+}
+
+function apercu(v){
+  const a = D.apercu;
+  head('Vue d’ensemble', `Silver du jalon 1 · ${n0(a.evenements)} événements du ${dt(a.debut)} au ${dt(a.fin)} (UTC)`, sourcePill());
+  v.innerHTML = `
+  <div class="grid g4">
+    ${kpi('violet','wallet','Montant encaissé', mad(a.montant_total_mad), 'MAD', `${n2(a.montant_total_mad)} MAD au total`)}
+    ${kpi('green','check','Transactions validées', n0(a.completed), '', `sur ${n0(a.transactions)} transactions`)}
+    ${kpi('pink','ban','Taux de rejet', pct(a.taux_rejet), '', `${n0(a.rejected)} rejetées (statut final)`)}
+    ${kpi('blue','ticket','Ticket moyen', n2(a.ticket_moyen_mad), 'MAD', `médiane ${n2(a.ticket_median_mad)} MAD`)}
+  </div>
+  <div class="grid g-main mt">
+    <div class="card rise"><div class="card-h"><div><h3>Activité dans le temps</h3><div class="sub">Pas de ${esc(D.serie_temporelle.pas.replace('hour','heure'))} · survolez la courbe</div></div>
+      <div class="tools"><button class="chip" data-s="montant_mad" aria-pressed="${SERIE==='montant_mad'}">Montant</button><button class="chip" data-s="completed" aria-pressed="${SERIE==='completed'}">Validées</button><button class="chip" data-s="rejected" aria-pressed="${SERIE==='rejected'}">Rejetées</button></div></div>
+      <div class="chart" id="c-serie"></div></div>
+    <div class="card rise"><h3>Canal de paiement</h3><div class="sub">Transactions validées</div><div id="c-canal"></div></div>
+  </div>
+  <div class="grid g-2-1 mt">
+    <div class="card rise"><div class="card-h"><div><h3>Dernières transactions</h3><div class="sub">Statut final, lu dans le Silver</div></div></div>
+      <div style="overflow:auto"><table><thead><tr><th>Transaction</th><th>Type</th><th>Payeur → Bénéficiaire</th><th>Ville</th><th>Statut</th><th class="r">Montant</th></tr></thead><tbody>
+      ${D.transactions_recentes.slice(0,10).map(t => `<tr><td class="mono">${esc(t.tx_id)}</td><td>${esc(t.type)}</td><td class="mono">${esc(t.payer_wallet)} → ${esc(t.payee_id)}</td><td>${esc(t.city)}</td><td>${stTag(t.status)}</td><td class="r num">${n2(t.amount_mad)}</td></tr>`).join('')}
+      </tbody></table></div></div>
+    <div style="display:grid;gap:14px;align-self:start"><div class="card rise"><h3>Top villes</h3><div class="sub">Montant validé</div>${hbars(D.villes.slice(0,5), {key:'city', val:'montant_total_mad', sub:x => `${n0(x.completed)} validées · rejet ${pct(x.taux_rejet)}`})}</div>
+      <div class="card rise"><h3>Type de paiement</h3><div class="sub">P2M : client → commerçant · P2P : compte → compte</div><div id="c-type"></div></div></div>
+  </div>`;
+  const draw = () => lineChart(document.getElementById('c-serie'), D.serie_temporelle.points,
+    {y:SERIE, fmt: SERIE==='montant_mad' ? (x => n2(x)+' MAD') : n0, label: {montant_mad:'encaissés', completed:'validées', rejected:'rejetées'}[SERIE],
+     color: SERIE==='rejected' ? 'var(--critical)' : 'var(--accent)'});
+  draw();
+  v.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { SERIE = b.dataset.s; v.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x===b)); draw(); });
+  donut(document.getElementById('c-canal'), D.canaux.canal.map(x => ({k:x.channel, v:x.n})), {unit:' tx'});
+  donut(document.getElementById('c-type'), D.canaux.type.map(x => ({k:x.type, v:x.montant_mad})), {unit:' MAD', fmt:n0});
+}
+
+function villes(v){
+  head('Villes', `${D.villes.length} villes · transactions arrivées à un statut final (COMPLETED ou REJECTED)`, sourcePill());
+  const cats = [...new Set(D.categories.categorie_ville.map(x => x.category))].sort();
+  const cities = D.villes.map(x => x.city);
+  const cell = {}; D.categories.categorie_ville.forEach(x => cell[x.category+'|'+x.city] = x);
+  const max = Math.max(...D.categories.categorie_ville.map(x => x.montant_mad));
+  const ramp = ['#F3F0FF','#DDD4FF','#C4B5FD','#A48BF7','#8668EE','#6A4CE2','#5136C4','#3B2799'];
+  const col = vv => ramp[Math.min(ramp.length-1, Math.floor(Math.sqrt(vv/max)*ramp.length))];
+  const maxRej = Math.ceil(Math.max(...D.villes.map(x => x.taux_rejet))*20)/20;
+  v.innerHTML = `
+  <div class="card rise"><div style="overflow:auto"><table><thead><tr><th>Ville</th><th class="r">Validées</th><th class="r">Rejetées</th><th>Taux de rejet <span style="font-weight:400">(échelle 0–${pct(maxRej)})</span></th><th class="r">Ticket moyen</th><th class="r">Montant validé (MAD)</th></tr></thead><tbody>
+    ${D.villes.map(x => `<tr><td><b>${esc(x.city)}</b></td><td class="r num">${n0(x.completed)}</td><td class="r num">${n0(x.rejected)}</td>
+      <td style="min-width:160px"><div style="display:flex;align-items:center;gap:8px"><span class="tr" style="flex:1;height:8px;background:#F1EFF6;border-radius:4px;overflow:hidden;display:block"><span style="display:block;height:100%;width:${x.taux_rejet/maxRej*100}%;background:var(--critical);border-radius:4px"></span></span><span class="num">${pct(x.taux_rejet)}</span></div></td>
+      <td class="r num">${n2(x.ticket_moyen_mad)}</td><td class="r num"><b>${n2(x.montant_total_mad)}</b></td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="card mt rise"><h3>Paiements commerçants par catégorie et par ville</h3><div class="sub">Montant P2M validé (jointure avec le référentiel merchants, comme en Partie 3) · plus foncé = plus élevé</div>
+    <div style="overflow:auto"><table style="min-width:760px"><thead><tr><th></th>${cities.map(c => `<th style="text-align:center">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+    ${cats.map(c => `<tr><td style="text-transform:capitalize"><b>${esc(c)}</b></td>${cities.map(ci => { const x = cell[c+'|'+ci]; const bg = x ? col(x.montant_mad) : '#FAF9FC';
+      return `<td style="padding:3px"><div data-tip="<b>${esc(c)} · ${esc(ci)}</b><br>${x?n2(x.montant_mad)+' MAD · '+n0(x.n)+' paiements':'aucun paiement'}" style="background:${bg};border-radius:8px;height:34px;display:grid;place-items:center;font-size:11.5px;color:${x && Math.floor(Math.sqrt(x.montant_mad/max)*ramp.length)>=5?'#fff':'var(--ink)'}" class="num">${x?mad(x.montant_mad):'–'}</div></td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+
+function commerces(v){
+  const cats = {}; D.categories.categorie_ville.forEach(x => { cats[x.category] = cats[x.category] || {category:x.category, montant_mad:0, n:0}; cats[x.category].montant_mad += x.montant_mad; cats[x.category].n += x.n; });
+  const catl = Object.values(cats).sort((a,b) => b.montant_mad - a.montant_mad);
+  const tints = ['violet','green','pink','blue','amber'];
+  head('Commerçants', `${n0(D.apercu.commercants)} commerçants dans le référentiel · classement des paiements P2M validés`, sourcePill());
+  v.innerHTML = `<div class="grid g-main">
+    <div class="tiles">${D.categories.top_commercants.map((m,i) => `
+      <div class="tile rise" tabindex="0"><div class="th ${tints[i%5]}"><span class="badge">#${i+1}</span>
+        <div style="text-align:center"><div style="font-size:28px;font-weight:700;letter-spacing:-.02em" class="num">${mad(m.montant_mad)}</div><div style="font-size:12px;opacity:.8">MAD encaissés</div></div></div>
+        <div class="bd"><p class="tt1">${esc(m.name)}</p><p class="tt2">${esc(m.merchant_id)} · ${esc(m.category)}<br>${n0(m.n)} paiements validés</p>
+        <div class="ft"><span>ticket moyen ${n2(m.montant_mad/m.n)} MAD</span><span class="round on">${ic('store')}</span></div></div></div>`).join('')}</div>
+    <div class="card rise" style="align-self:start"><div class="card-h"><h3>Catégories</h3></div><div class="sub">Montant total validé</div>
+      ${catl.map(c => `<div class="coll"><span class="ci ${tints[catl.indexOf(c)%5]}">${ic('store')}</span><div class="cx"><div class="cn">${esc(c.category)} <span class="num">${mad(c.montant_mad)} MAD</span></div><div class="bar"><i style="width:${c.montant_mad/catl[0].montant_mad*100}%"></i></div></div></div>`).join('')}
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:10px"><span class="big num">${n0(catl.reduce((s,c)=>s+c.n,0))}</span><span class="muted">paiements commerçants validés</span></div></div>
+  </div>`;
+}
+
+function gold(v){
+  const g = D.gold_kpi, s = D.streaming;
+  head('KPI Gold du streaming', 'Table Delta Lake gold/kpi_city_10min, alimentée par foreachBatch + MERGE (Partie 5)', sourcePill());
+  if (!ok(g)) { v.innerHTML = `<div class="empty rise"><b>La table Gold n’est pas encore dans cet export.</b><span>Elle est créée par le pipeline de la Partie 5. Après l’avoir lancé, relancez l’export :</span><code>docker compose exec jupyter python3 dashboard/export_data.py</code><span class="muted">${esc(g && g.raison)}</span></div>`; return; }
+  const parFen = {}; g.lignes.forEach(l => { const k = l.window_start; parFen[k] = parFen[k] || {t:k, montant_mad:0, completed:0, rejected:0}; parFen[k].montant_mad += l.montant_total_mad; parFen[k].completed += l.nb_completed; parFen[k].rejected += l.nb_rejected; });
+  const pts = Object.values(parFen).sort((a,b) => a.t.localeCompare(b.t));
+  const tot = pts.reduce((x,p) => ({m:x.m+p.montant_mad, c:x.c+p.completed, r:x.r+p.rejected}), {m:0,c:0,r:0});
+  v.innerHTML = `<div class="grid g4">
+    ${kpi('violet','layers','Lignes dans la table Delta', n0(D.lac.gold_kpi_city_10min), '', `${pts.length} fenêtres de 10 min`)}
+    ${kpi('green','wallet','Montant validé (fenêtres)', mad(tot.m), 'MAD', `${n0(tot.c)} transactions validées`)}
+    ${kpi('pink','ban','Taux de rejet (fenêtres)', pct(tot.r/Math.max(tot.c+tot.r,1)), '', `${n0(tot.r)} rejetées`)}
+    ${kpi('blue','db','Silver streaming', ok(s)?n0(s.silver_lignes):'—', 'lignes', ok(s)?`du ${dt(s.debut)} au ${dt(s.fin)}`:'')}
+  </div>
+  <div class="grid g-main mt">
+    <div class="card rise"><h3>Montant validé par fenêtre de 10 minutes</h3><div class="sub">Somme des villes, lue dans la table Delta</div><div class="chart" id="c-gold"></div><div class="legend"><span><i style="background:var(--accent)"></i>Montant validé</span><span><i style="background:var(--critical)"></i>Transactions rejetées (étiquette)</span></div></div>
+    <div class="card rise"><h3>Historique Delta</h3><div class="sub">DESCRIBE HISTORY : une version par micro-batch</div>
+      <div class="feed" style="max-height:290px;--c:52px">${g.versions.map(x => `<div class="ev"><span class="tag nt">v${x.version}</span><span class="who"><b>${esc(x.operation)}</b><br><span class="muted">${dt(x.timestamp)}</span></span><span class="muted num" style="font-size:11.5px">${x.maj!=null?`${esc(x.maj)} maj · ${esc(x.ajouts)} aj.`:''}</span></div>`).join('')}</div></div>
+  </div>
+  <div class="card mt rise"><h3>Dernières fenêtres par ville</h3><div class="sub">window_start · city est la clé du MERGE (idempotent en cas de rejeu)</div>
+    <div style="overflow:auto"><table><thead><tr><th>Fenêtre (UTC)</th><th>Ville</th><th class="r">Transactions</th><th class="r">Validées</th><th class="r">Rejetées</th><th class="r">Montant (MAD)</th><th>Mise à jour</th></tr></thead><tbody>
+    ${g.lignes.slice(0,14).map(l => `<tr><td class="num">${dt(l.window_start)} → ${hm(l.window_end).slice(0,5)}</td><td>${esc(l.city)}</td><td class="r num">${n0(l.nb_transactions)}</td><td class="r num">${n0(l.nb_completed)}</td><td class="r num">${n0(l.nb_rejected)}</td><td class="r num"><b>${n2(l.montant_total_mad)}</b></td><td class="muted">${dt(l.updated_at)}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+  columns(document.getElementById('c-gold'), pts);
+}
+
+function fraude(v){
+  const g = D.graphe;
+  head('Cas suspects', 'Graphe comptes · appareils · commerçants analysé avec GraphFrames et GraphX (Partie 6)',
+    ok(g) ? `${['tous',...Object.keys(TYPES)].map(k => `<button class="chip" data-f="${k}" aria-pressed="${FILTRE===k}">${k==='tous'?'Tous':TYPES[k].court}</button>`).join('')}<button class="btn" id="exp">${ic('bookmark')} Exporter la liste</button>` : sourcePill());
+  if (!ok(g)) { v.innerHTML = `<div class="empty rise"><b>Les tables Gold des graphes ne sont pas dans cet export.</b><span>Exécutez le notebook partie6_graphframes.ipynb puis relancez l’export.</span><span class="muted">${esc(g && g.raison)}</span></div>`; return; }
+  const cas = g.cas_suspects.filter(c => FILTRE === 'tous' || c.anomaly_type === FILTRE);
+  const parType = {}; g.cas_suspects.forEach(c => parType[c.anomaly_type] = (parType[c.anomaly_type]||0) + 1);
+  const ev = parseEval();
+  v.innerHTML = `<div class="grid g-main">
+    <div class="tiles">${cas.map(c => { const T = TYPES[c.anomaly_type] || TYPES.composante_appareils; return `
+      <button class="tile rise" data-tip="${esc(c.motif)}"><div class="th ${T.tint}"><span class="badge">${T.court.replace(/s$/,'')}</span>${glyph(c.anomaly_type, T.col)}</div>
+        <div class="bd"><p class="tt1 mono" style="font-family:var(--font)">${esc(c.entity_id)}</p><p class="tt2">${esc(c.motif)}</p>
+        <div class="ft"><span>${esc(c.indicateur)} ${n2(c.valeur)} · seuil ${n2(c.seuil)}</span><span class="round on">${ic(T.icon)}</span></div></div></button>`; }).join('')}</div>
+    <div style="display:grid;gap:14px;align-self:start">
+      <div class="card rise"><div class="card-h"><h3>Par type d’anomalie</h3><span class="muted" style="font-size:12px">détectés / injectés</span></div>
+        ${Object.entries(TYPES).map(([k,T]) => { const d = parType[k]||0, inj = ev[k]?.injectes ?? d; return `<div class="coll"><span class="ci ${T.tint}">${ic(T.icon)}</span><div class="cx"><div class="cn">${T.nom}<span class="num">${d} / ${inj}</span></div><div class="bar"><i style="width:${inj? d/inj*100 : 0}%"></i></div></div></div>`; }).join('')}
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big num">${g.cas_suspects.length}</span><span class="muted">cas suspects · ${ev._fp!=null ? n0(ev._fp)+' faux positif'+(ev._fp>1?'s':'') : ''}</span></div></div>
+      <div class="card rise"><h3>Seuils appliqués</h3><div class="sub">Lus dans la table Gold (colonne seuils)</div>
+        ${Object.entries(g.seuils).map(([k,x]) => `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0"><span class="muted">${esc(k.replaceAll('_',' '))}</span><b class="num">${x}</b></div>`).join('')}</div>
+    </div></div>
+  <div class="grid g-1-1 mt">
+    <div class="card rise"><h3>Comptes les plus centraux (PageRank)</h3><div class="sub">gold/graph_metrics · ${n0(g.comptes)} comptes, ${n0(g.composantes)} composantes connexes</div>
+      <table><thead><tr><th>Compte</th><th>Ville</th><th class="r">PageRank</th><th class="r">Expéditeurs</th><th>Signalé</th></tr></thead><tbody>
+      ${g.top_pagerank.slice(0,8).map(x => `<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.city||'—')}</td><td class="r num"><b>${n2(x.pagerank)}</b></td><td class="r num">${n0(x.inDegree)}</td><td>${(x.anomalies||[]).length ? `<span class="tag ko">${ic('shield')}${esc(TYPES[x.anomalies[0]]?.court || x.anomalies[0])}</span>` : '<span class="muted">—</span>'}</td></tr>`).join('')}
+      </tbody></table></div>
+    <div class="card rise"><h3>GraphX (Scala) contre GraphFrames (PySpark)</h3><div class="sub">Temps mesurés sur le cluster, mêmes résultats</div><div id="c-temps"></div></div>
+  </div>`;
+  v.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FILTRE = b.dataset.f; fraude(v); stagger(); });
+  document.getElementById('exp').onclick = () => { const csv = ['type;entite;indicateur;valeur;seuil;motif', ...g.cas_suspects.map(c => [c.anomaly_type,c.entity_id,c.indicateur,c.valeur,c.seuil,'"'+c.motif.replaceAll('"','""')+'"'].join(';'))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv], {type:'text/csv'})); a.download = 'sahlpay_cas_suspects.csv'; a.click(); };
+  tempsGraphes(document.getElementById('c-temps'));
+}
+function parseEval(){
+  const t = D.fichiers_outputs?.['partie6_evaluation.csv']; const r = {}; if (!t) return r;
+  const [h, ...ls] = t.trim().split(/\r?\n/); const H = h.split(','); let fp = 0;
+  ls.forEach(l => { const c = l.split(','), o = {}; H.forEach((k,i) => o[k] = c[i]); r[o.anomaly_type || c[0]] = {injectes:+o.injectes, fp:+o.faux_positifs}; fp += +o.faux_positifs; });
+  r._fp = fp; return r;
+}
+function tempsGraphes(el){
+  const t = D.fichiers_outputs?.['partie6_comparaison_temps.csv'];
+  if (!t) { el.innerHTML = '<p class="muted">Fichier outputs/partie6_comparaison_temps.csv absent.</p>'; return; }
+  const ls = t.trim().split(/\r?\n/).slice(1).map(l => { const m = l.match(/^"?(.*?)"?,([\d.]+),([\d.]+)$/); return m && {algo:m[1], gx:+m[2], gf:+m[3]}; }).filter(Boolean);
+  const max = Math.max(...ls.flatMap(x => [x.gx, x.gf]));
+  el.innerHTML = ls.map(x => `<div style="margin:10px 0 14px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${esc(x.algo)}</b><span class="muted">GraphX ${(x.gf/x.gx).toFixed(1).replace('.',',')} × plus rapide</span></div>
+    ${[['GraphX','var(--s1)',x.gx],['GraphFrames','var(--s2)',x.gf]].map(([n,c,s]) => `<div class="hb" style="grid-template-columns:96px 1fr 60px" data-tip="<b>${n}</b> · ${n2(s)} s"><span class="muted">${n}</span><span class="tr"><span class="fi" style="width:${s/max*100}%;background:${c}"></span></span><span class="num" style="text-align:right">${n2(s)} s</span></div>`).join('')}</div>`).join('')
+    + `<div class="legend"><span><i style="background:var(--s1)"></i>GraphX (Scala)</span><span><i style="background:var(--s2)"></i>GraphFrames (PySpark)</span></div>`;
+}
+
+function pipeline(v){
+  const L = D.lac;
+  head('Pipeline & lac de données', 'Kafka → Spark Structured Streaming → MinIO (Bronze / Silver / Gold Delta) → GraphFrames & GraphX', sourcePill());
+  const st = (tint, k, val, d) => `<div class="stage ${tint} rise"><div class="k">${k}</div><div class="v">${val}</div><div class="d">${d}</div></div>`;
+  const ar = `<span class="arrow">${ic('arrow')}</span>`;
+  const t2 = D.fichiers_outputs?.['temps_partie2.json'] || {}, t3 = D.fichiers_outputs?.['temps_partie3.json'] || {};
+  const temps = Object.entries({...t2, ...t3}).filter(([k]) => /pipeline complet|UDF|when\/otherwise|Jointure/.test(k));
+  v.innerHTML = `
+  <div class="card rise"><h3>Jalon 1 · traitement batch</h3><div class="sub">Fichier d’historique de 50 000 événements (graine 42)</div>
+    <div class="flow">${st('amber','Bronze','' + n0(L.bronze_history), 'lignes JSON brutes')}${ar}${st('violet','Silver', n0(L.silver_history), 'dédoublonné, nettoyé, Parquet par ville')}${ar}${st('pink','Graphe', ok(D.graphe) && D.graphe.sommets ? n0(D.graphe.sommets.reduce((s,x)=>s+x.count,0)) : '—', 'sommets (comptes, appareils, commerçants)')}${ar}${st('green','Gold', n0((L.gold_graph_analysis||0)), 'cas suspects + ' + n0(L.gold_graph_metrics) + ' métriques')}</div></div>
+  <div class="card mt rise"><h3>Jalon 2 · streaming</h3><div class="sub">Topic Kafka « transactions » (3 partitions), checkpoints dans s3a://lake/checkpoints</div>
+    <div class="flow">${st('blue','Kafka', LIVE && LIVE.connected ? n0(LIVE.total_messages) : '—', 'messages dans le topic (en direct)')}${ar}${st('amber','Bronze', n0(L.bronze_stream), 'événements JSON bruts')}${ar}${st('violet','Silver', n0(L.silver_stream), 'watermark 10 min, dédoublonné, enrichi')}${ar}${st('green','Gold Delta', n0(L.gold_kpi_city_10min), 'KPI par fenêtre (MERGE)')}</div></div>
+  <div class="grid g-1-1 mt">
+    <div class="card rise"><h3>Graphe de la Partie 6</h3><div class="sub">Sommets et arêtes exportés pour GraphX (silver/graph)</div>
+      ${ok(D.graphe) && D.graphe.sommets ? `<table><tbody>${D.graphe.sommets.map(x => `<tr><td>Sommets <b>${esc(x.type)}</b></td><td class="r num">${n0(x.count)}</td></tr>`).join('')}${(D.graphe.aretes||[]).map(x => `<tr><td>Arêtes <b>${esc(x.relationship)}</b></td><td class="r num">${n0(x.count)} <span class="muted">(${n0(x.transactions)} tx)</span></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Non disponible dans cet export.</p>'}</div>
+    <div class="card rise"><h3>Temps mesurés (Parties 2 et 3)</h3><div class="sub">Médianes enregistrées par les notebooks dans outputs/</div>
+      ${temps.length ? `<table><tbody>${temps.map(([k,s]) => `<tr><td>${esc(k)}</td><td class="r num"><b>${n2(s)} s</b></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Fichiers temps_partie2.json / temps_partie3.json absents.</p>'}</div>
+  </div>`;
+}
+
+/* ---------------- page en direct : flux Kafka via l'API */
+function direct(v){
+  head('En direct', 'Topic Kafka « transactions » lu par l’API (assign, sans consumer group) · actualisé toutes les 2 s',
+    `<span class="pill" id="kst"><span class="dot"></span> connexion…</span>`);
+  v.innerHTML = `<div class="grid g4" id="lk"></div>
+  <div class="grid g-main mt">
+    <div class="card rise"><div class="card-h"><div><h3>Flux d’événements</h3><div class="sub">Les 60 derniers messages, du plus récent au plus ancien</div></div></div><div class="feed" id="feed"><p class="muted">En attente des messages…</p></div></div>
+    <div style="display:grid;gap:14px;align-self:start">
+      <div class="card rise"><h3>Débit par minute</h3><div class="sub">Heure Kafka (UTC) · survolez une barre</div><div class="chart" id="c-min"></div></div>
+      <div class="card rise"><h3>Envoyer un paiement test</h3><div class="sub">POST /transactions → publié dans Kafka, puis lu par le pipeline</div>
+        <form class="pay" id="pay">
+          <label>Type<select name="type"><option value="P2M">P2M · commerçant</option><option value="P2P">P2P · transfert</option></select></label>
+          <label>Montant (MAD)<input name="amount_mad" type="number" min="1" step="0.01" value="250" required></label>
+          <label>Ville<select name="city">${['Casablanca','Rabat','Marrakech','Fes','Tanger','Agadir','Meknes','Oujda','Kenitra','Tetouan'].map(c => `<option>${c}</option>`).join('')}</select></label>
+          <label>Canal<select name="channel"><option>APP</option><option>QR</option><option>USSD</option></select></label>
+          <button class="btn dark full" type="submit">${ic('send')} Publier dans Kafka</button>
+        </form><div class="msg" id="pmsg"></div></div>
+    </div></div>`;
+  document.getElementById('pay').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), b = e.target.querySelector('button'), m = document.getElementById('pmsg');
+    const rnd = (n, al='0123456789') => Array.from({length:n}, () => al[Math.floor(Math.random()*al.length)]).join('');
+    const body = {type:f.get('type'), amount_mad:+f.get('amount_mad'), city:f.get('city'), channel:f.get('channel'),
+      payer_wallet:'W-1'+rnd(4), device_id:'D-'+rnd(6,'0123456789abcdef'), payee_id: f.get('type')==='P2M' ? 'M-'+String(1+Math.floor(Math.random()*300)).padStart(3,'0') : 'W-2'+rnd(4)};
+    b.disabled = true; m.textContent = 'Envoi…';
+    try { const r = await fetch(API+'/transactions', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); const j = await r.json();
+      m.innerHTML = r.ok ? `<span class="tag ${j.status==='COMPLETED'?'ok':'ko'}">${ic(j.status==='COMPLETED'?'check':'x')}${esc(j.tx_id)} · ${esc(j.status)}</span> ${j.events.length} événements publiés` : `<span class="tag ko">${esc(j.error)}</span>`;
+      poll();
+    } catch(err) { m.innerHTML = `<span class="tag ko">API injoignable (${esc(API||location.origin)})</span>`; }
+    b.disabled = false;
+  };
+  poll(); liveTimer = setInterval(poll, 2000);
+}
+async function poll(){
+  if (PAGE !== 'direct' && PAGE !== 'pipeline') return;
+  try { const r = await fetch(API+'/api/live', {cache:'no-store'}); LIVE = await r.json(); } catch(e) { LIVE = {connected:false, error:'API injoignable sur '+(API||location.origin)+' : démarrez le service api (docker compose up -d api)'}; }
+  if (PAGE !== 'direct') return;
+  const st = document.getElementById('kst');
+  if (st) st.innerHTML = `<span class="dot ${LIVE.connected?'ok':'ko'}"></span> ${LIVE.connected ? 'Kafka connecté' : 'Kafka déconnecté'}`;
+  const L = LIVE, last = (L.par_minute||[]).slice(-1)[0];
+  document.getElementById('lk').innerHTML = L.connected || L.recent?.length ? [
+    kpi('violet','db','Messages dans le topic', n0(L.total_messages), '', Object.entries(L.offsets||{}).map(([p,o]) => `p${p} : ${n0(o)}`).join(' · ') || '—'),
+    kpi('blue','live','Lus par la console', n0(L.lus_depuis_demarrage), '', 'depuis le démarrage de l’API'),
+    kpi('green','trend','Dernière minute', n0(last?.n ?? 0), 'évén.', last ? `${n0(last.completed)} validés · ${n2(last.montant)} MAD` : 'aucun message récent'),
+    kpi('pink','ban','Rejets récents', n0((L.par_minute||[]).reduce((s,x) => s+x.rejected, 0)), '', 'sur les 30 dernières minutes'),
+  ].join('').replaceAll('card kpi rise','card kpi') : `<div class="empty" style="grid-column:1/-1"><b>Flux Kafka indisponible</b><span>${esc(L.error||'')}</span><span>Pour générer du trafic : <code>docker compose exec jupyter python3 producer/producer.py --mode kafka --bootstrap kafka:9092 --merchants data/merchants.json --rate 20</code></span></div>`;
+  const feed = document.getElementById('feed');
+  if (L.recent?.length) {
+    feed.innerHTML = L.recent.map(e => { const k = e.partition+':'+e.offset, isNew = seen.size && !seen.has(k); seen.add(k);
+      return `<div class="ev ${isNew?'new':''}"><span class="mono muted">${hm(e.kafka_time)}</span>
+        <span class="who"><b>${esc(e.city)}</b> · ${esc(e.type)} <span class="mono muted">${esc(e.payer_wallet)} → ${esc(e.payee_id)}</span><br><span class="muted" style="font-size:11.5px">p${e.partition} · offset ${n0(e.offset)} · ${esc(e.channel)}</span></span>
+        <span style="text-align:right"><b class="num">${n2(e.amount_mad)}</b> <span class="muted">MAD</span><br>${stTag(e.status)}</span></div>`; }).join('');
+  }
+  const cm = document.getElementById('c-min'); if (cm && L.par_minute?.length) minibars(cm, L.par_minute, {});
+}
+setInterval(() => { if (PAGE === 'pipeline') poll(); }, 5000);
+
+(async () => { await load(); PAGE = location.hash.slice(1) || 'apercu'; render(); poll(); })();
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { if (['apercu','gold','fraude'].includes(PAGE)) render(); }, 200); });
+</script>
+</body>
+</html>
