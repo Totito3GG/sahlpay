@@ -1,0 +1,4152 @@
+{
+ "meta": {
+  "genere_le": "2026-12-23T12:40:44Z",
+  "lac": "s3a://lake",
+  "spark": "3.5.3",
+  "mode": "cluster",
+  "duree_export_s": 207.1
+ },
+ "lac": {
+  "bronze_history": 50000,
+  "silver_history": 48972,
+  "bronze_stream": 53020,
+  "silver_stream": 52330,
+  "gold_kpi_city_10min": 72,
+  "gold_graph_analysis": 9,
+  "gold_graph_metrics": 4946
+ },
+ "apercu": {
+  "evenements": 48972,
+  "transactions": 16668,
+  "completed": 15475,
+  "rejected": 1192,
+  "taux_rejet": 0.0715,
+  "montant_total_mad": 4521635.95,
+  "ticket_moyen_mad": 292.19,
+  "ticket_median_mad": 137.04,
+  "comptes_payeurs": 4815,
+  "appareils": 5631,
+  "commercants": 300,
+  "debut": "2026-11-01T00:00:38Z",
+  "fin": "2026-11-14T23:59:54Z"
+ },
+ "statuts": [
+  {
+   "status": "INITIATED",
+   "count": 16668
+  },
+  {
+   "status": "AUTHORIZED",
+   "count": 15475
+  },
+  {
+   "status": "COMPLETED",
+   "count": 15475
+  },
+  {
+   "status": "REJECTED",
+   "count": 1192
+  },
+  {
+   "status": "REVERSED",
+   "count": 162
+  }
+ ],
+ "villes": [
+  {
+   "city": "Casablanca",
+   "completed": 4899,
+   "rejected": 390,
+   "montant_total_mad": 1430545.09,
+   "ticket_moyen_mad": 292.01,
+   "taux_rejet": 0.0737
+  },
+  {
+   "city": "Rabat",
+   "completed": 2641,
+   "rejected": 200,
+   "montant_total_mad": 683092.79,
+   "ticket_moyen_mad": 258.65,
+   "taux_rejet": 0.0704
+  },
+  {
+   "city": "Marrakech",
+   "completed": 1707,
+   "rejected": 132,
+   "montant_total_mad": 461656.98,
+   "ticket_moyen_mad": 270.45,
+   "taux_rejet": 0.0718
+  },
+  {
+   "city": "Fes",
+   "completed": 1445,
+   "rejected": 86,
+   "montant_total_mad": 405630.2,
+   "ticket_moyen_mad": 280.71,
+   "taux_rejet": 0.0562
+  },
+  {
+   "city": "Tanger",
+   "completed": 1396,
+   "rejected": 105,
+   "montant_total_mad": 397269.66,
+   "ticket_moyen_mad": 284.58,
+   "taux_rejet": 0.07
+  },
+  {
+   "city": "Agadir",
+   "completed": 1069,
+   "rejected": 91,
+   "montant_total_mad": 283336.99,
+   "ticket_moyen_mad": 265.05,
+   "taux_rejet": 0.0784
+  },
+  {
+   "city": "Meknes",
+   "completed": 545,
+   "rejected": 53,
+   "montant_total_mad": 228601.2,
+   "ticket_moyen_mad": 419.45,
+   "taux_rejet": 0.0886
+  },
+  {
+   "city": "Kenitra",
+   "completed": 590,
+   "rejected": 53,
+   "montant_total_mad": 224573.68,
+   "ticket_moyen_mad": 380.63,
+   "taux_rejet": 0.0824
+  },
+  {
+   "city": "Oujda",
+   "completed": 516,
+   "rejected": 32,
+   "montant_total_mad": 205171.72,
+   "ticket_moyen_mad": 397.62,
+   "taux_rejet": 0.0584
+  },
+  {
+   "city": "Tetouan",
+   "completed": 667,
+   "rejected": 50,
+   "montant_total_mad": 201757.64,
+   "ticket_moyen_mad": 302.49,
+   "taux_rejet": 0.0697
+  }
+ ],
+ "serie_temporelle": {
+  "pas": "1 hour",
+  "points": [
+   {
+    "t": "2026-11-01T00:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 15576.6
+   },
+   {
+    "t": "2026-11-01T01:00:00Z",
+    "completed": 43,
+    "rejected": 3,
+    "montant_mad": 11917.76
+   },
+   {
+    "t": "2026-11-01T02:00:00Z",
+    "completed": 41,
+    "rejected": 5,
+    "montant_mad": 9509.41
+   },
+   {
+    "t": "2026-11-01T03:00:00Z",
+    "completed": 40,
+    "rejected": 2,
+    "montant_mad": 6783.8
+   },
+   {
+    "t": "2026-11-01T04:00:00Z",
+    "completed": 49,
+    "rejected": 3,
+    "montant_mad": 17737.21
+   },
+   {
+    "t": "2026-11-01T05:00:00Z",
+    "completed": 52,
+    "rejected": 1,
+    "montant_mad": 26574.85
+   },
+   {
+    "t": "2026-11-01T06:00:00Z",
+    "completed": 55,
+    "rejected": 1,
+    "montant_mad": 13048.09
+   },
+   {
+    "t": "2026-11-01T07:00:00Z",
+    "completed": 44,
+    "rejected": 5,
+    "montant_mad": 9876.28
+   },
+   {
+    "t": "2026-11-01T08:00:00Z",
+    "completed": 40,
+    "rejected": 2,
+    "montant_mad": 10032.96
+   },
+   {
+    "t": "2026-11-01T09:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 13731.55
+   },
+   {
+    "t": "2026-11-01T10:00:00Z",
+    "completed": 41,
+    "rejected": 2,
+    "montant_mad": 12559.47
+   },
+   {
+    "t": "2026-11-01T11:00:00Z",
+    "completed": 52,
+    "rejected": 3,
+    "montant_mad": 13044.64
+   },
+   {
+    "t": "2026-11-01T12:00:00Z",
+    "completed": 52,
+    "rejected": 4,
+    "montant_mad": 11906.48
+   },
+   {
+    "t": "2026-11-01T13:00:00Z",
+    "completed": 36,
+    "rejected": 2,
+    "montant_mad": 9176.58
+   },
+   {
+    "t": "2026-11-01T14:00:00Z",
+    "completed": 48,
+    "rejected": 4,
+    "montant_mad": 16669.27
+   },
+   {
+    "t": "2026-11-01T15:00:00Z",
+    "completed": 28,
+    "rejected": 9,
+    "montant_mad": 7715.49
+   },
+   {
+    "t": "2026-11-01T16:00:00Z",
+    "completed": 46,
+    "rejected": 6,
+    "montant_mad": 13389.79
+   },
+   {
+    "t": "2026-11-01T17:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 12604.84
+   },
+   {
+    "t": "2026-11-01T18:00:00Z",
+    "completed": 50,
+    "rejected": 5,
+    "montant_mad": 16849.23
+   },
+   {
+    "t": "2026-11-01T19:00:00Z",
+    "completed": 49,
+    "rejected": 7,
+    "montant_mad": 14477.23
+   },
+   {
+    "t": "2026-11-01T20:00:00Z",
+    "completed": 46,
+    "rejected": 6,
+    "montant_mad": 11501.22
+   },
+   {
+    "t": "2026-11-01T21:00:00Z",
+    "completed": 41,
+    "rejected": 7,
+    "montant_mad": 14261.5
+   },
+   {
+    "t": "2026-11-01T22:00:00Z",
+    "completed": 44,
+    "rejected": 2,
+    "montant_mad": 11164.63
+   },
+   {
+    "t": "2026-11-01T23:00:00Z",
+    "completed": 40,
+    "rejected": 3,
+    "montant_mad": 8980.72
+   },
+   {
+    "t": "2026-11-02T00:00:00Z",
+    "completed": 48,
+    "rejected": 6,
+    "montant_mad": 10294.88
+   },
+   {
+    "t": "2026-11-02T01:00:00Z",
+    "completed": 48,
+    "rejected": 2,
+    "montant_mad": 10060.81
+   },
+   {
+    "t": "2026-11-02T02:00:00Z",
+    "completed": 58,
+    "rejected": 3,
+    "montant_mad": 18188.64
+   },
+   {
+    "t": "2026-11-02T03:00:00Z",
+    "completed": 43,
+    "rejected": 6,
+    "montant_mad": 14841.67
+   },
+   {
+    "t": "2026-11-02T04:00:00Z",
+    "completed": 44,
+    "rejected": 5,
+    "montant_mad": 15441.78
+   },
+   {
+    "t": "2026-11-02T05:00:00Z",
+    "completed": 47,
+    "rejected": 1,
+    "montant_mad": 14241.53
+   },
+   {
+    "t": "2026-11-02T06:00:00Z",
+    "completed": 50,
+    "rejected": 7,
+    "montant_mad": 8878.26
+   },
+   {
+    "t": "2026-11-02T07:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 8009.49
+   },
+   {
+    "t": "2026-11-02T08:00:00Z",
+    "completed": 45,
+    "rejected": 4,
+    "montant_mad": 9769.2
+   },
+   {
+    "t": "2026-11-02T09:00:00Z",
+    "completed": 43,
+    "rejected": 1,
+    "montant_mad": 10387.04
+   },
+   {
+    "t": "2026-11-02T10:00:00Z",
+    "completed": 52,
+    "rejected": 4,
+    "montant_mad": 12572.44
+   },
+   {
+    "t": "2026-11-02T11:00:00Z",
+    "completed": 42,
+    "rejected": 3,
+    "montant_mad": 10927.3
+   },
+   {
+    "t": "2026-11-02T12:00:00Z",
+    "completed": 40,
+    "rejected": 7,
+    "montant_mad": 23618.93
+   },
+   {
+    "t": "2026-11-02T13:00:00Z",
+    "completed": 45,
+    "rejected": 3,
+    "montant_mad": 20669.26
+   },
+   {
+    "t": "2026-11-02T14:00:00Z",
+    "completed": 47,
+    "rejected": 4,
+    "montant_mad": 10888.53
+   },
+   {
+    "t": "2026-11-02T15:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 8010.72
+   },
+   {
+    "t": "2026-11-02T16:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 8871.59
+   },
+   {
+    "t": "2026-11-02T17:00:00Z",
+    "completed": 50,
+    "rejected": 1,
+    "montant_mad": 13844.46
+   },
+   {
+    "t": "2026-11-02T18:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 18899.37
+   },
+   {
+    "t": "2026-11-02T19:00:00Z",
+    "completed": 53,
+    "rejected": 6,
+    "montant_mad": 27145.79
+   },
+   {
+    "t": "2026-11-02T20:00:00Z",
+    "completed": 49,
+    "rejected": 6,
+    "montant_mad": 10759.55
+   },
+   {
+    "t": "2026-11-02T21:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 12232.81
+   },
+   {
+    "t": "2026-11-02T22:00:00Z",
+    "completed": 34,
+    "rejected": 3,
+    "montant_mad": 6733.24
+   },
+   {
+    "t": "2026-11-02T23:00:00Z",
+    "completed": 43,
+    "rejected": 1,
+    "montant_mad": 11486.53
+   },
+   {
+    "t": "2026-11-03T00:00:00Z",
+    "completed": 48,
+    "rejected": 4,
+    "montant_mad": 10418.85
+   },
+   {
+    "t": "2026-11-03T01:00:00Z",
+    "completed": 41,
+    "rejected": 1,
+    "montant_mad": 6351.28
+   },
+   {
+    "t": "2026-11-03T02:00:00Z",
+    "completed": 44,
+    "rejected": 1,
+    "montant_mad": 12393.17
+   },
+   {
+    "t": "2026-11-03T03:00:00Z",
+    "completed": 50,
+    "rejected": 6,
+    "montant_mad": 11658.18
+   },
+   {
+    "t": "2026-11-03T04:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 8135.85
+   },
+   {
+    "t": "2026-11-03T05:00:00Z",
+    "completed": 51,
+    "rejected": 2,
+    "montant_mad": 11161.24
+   },
+   {
+    "t": "2026-11-03T06:00:00Z",
+    "completed": 34,
+    "rejected": 7,
+    "montant_mad": 7854.47
+   },
+   {
+    "t": "2026-11-03T07:00:00Z",
+    "completed": 56,
+    "rejected": 1,
+    "montant_mad": 13638.95
+   },
+   {
+    "t": "2026-11-03T08:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 28532.77
+   },
+   {
+    "t": "2026-11-03T09:00:00Z",
+    "completed": 45,
+    "rejected": 1,
+    "montant_mad": 6616.26
+   },
+   {
+    "t": "2026-11-03T10:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 13286.88
+   },
+   {
+    "t": "2026-11-03T11:00:00Z",
+    "completed": 54,
+    "rejected": 7,
+    "montant_mad": 13736.72
+   },
+   {
+    "t": "2026-11-03T12:00:00Z",
+    "completed": 43,
+    "rejected": 6,
+    "montant_mad": 14586.74
+   },
+   {
+    "t": "2026-11-03T13:00:00Z",
+    "completed": 46,
+    "rejected": 6,
+    "montant_mad": 12397.35
+   },
+   {
+    "t": "2026-11-03T14:00:00Z",
+    "completed": 55,
+    "rejected": 1,
+    "montant_mad": 14312.57
+   },
+   {
+    "t": "2026-11-03T15:00:00Z",
+    "completed": 39,
+    "rejected": 2,
+    "montant_mad": 10763.54
+   },
+   {
+    "t": "2026-11-03T16:00:00Z",
+    "completed": 43,
+    "rejected": 5,
+    "montant_mad": 7424.48
+   },
+   {
+    "t": "2026-11-03T17:00:00Z",
+    "completed": 48,
+    "rejected": 8,
+    "montant_mad": 12317.63
+   },
+   {
+    "t": "2026-11-03T18:00:00Z",
+    "completed": 46,
+    "rejected": 2,
+    "montant_mad": 11875.99
+   },
+   {
+    "t": "2026-11-03T19:00:00Z",
+    "completed": 39,
+    "rejected": 4,
+    "montant_mad": 9465.42
+   },
+   {
+    "t": "2026-11-03T20:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 39601.57
+   },
+   {
+    "t": "2026-11-03T21:00:00Z",
+    "completed": 35,
+    "rejected": 2,
+    "montant_mad": 9570.04
+   },
+   {
+    "t": "2026-11-03T22:00:00Z",
+    "completed": 39,
+    "rejected": 2,
+    "montant_mad": 13040.25
+   },
+   {
+    "t": "2026-11-03T23:00:00Z",
+    "completed": 49,
+    "rejected": 4,
+    "montant_mad": 11051.54
+   },
+   {
+    "t": "2026-11-04T00:00:00Z",
+    "completed": 44,
+    "rejected": 4,
+    "montant_mad": 9742.34
+   },
+   {
+    "t": "2026-11-04T01:00:00Z",
+    "completed": 47,
+    "rejected": 3,
+    "montant_mad": 12731.74
+   },
+   {
+    "t": "2026-11-04T02:00:00Z",
+    "completed": 43,
+    "rejected": 3,
+    "montant_mad": 8681.76
+   },
+   {
+    "t": "2026-11-04T03:00:00Z",
+    "completed": 56,
+    "rejected": 2,
+    "montant_mad": 15773.75
+   },
+   {
+    "t": "2026-11-04T04:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 26583.59
+   },
+   {
+    "t": "2026-11-04T05:00:00Z",
+    "completed": 56,
+    "rejected": 2,
+    "montant_mad": 19262.23
+   },
+   {
+    "t": "2026-11-04T06:00:00Z",
+    "completed": 49,
+    "rejected": 2,
+    "montant_mad": 12165.38
+   },
+   {
+    "t": "2026-11-04T07:00:00Z",
+    "completed": 49,
+    "rejected": 5,
+    "montant_mad": 12036.96
+   },
+   {
+    "t": "2026-11-04T08:00:00Z",
+    "completed": 38,
+    "rejected": 3,
+    "montant_mad": 8131.13
+   },
+   {
+    "t": "2026-11-04T09:00:00Z",
+    "completed": 66,
+    "rejected": 4,
+    "montant_mad": 18240.48
+   },
+   {
+    "t": "2026-11-04T10:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 15196.56
+   },
+   {
+    "t": "2026-11-04T11:00:00Z",
+    "completed": 56,
+    "rejected": 5,
+    "montant_mad": 19700.91
+   },
+   {
+    "t": "2026-11-04T12:00:00Z",
+    "completed": 50,
+    "rejected": 2,
+    "montant_mad": 17351.03
+   },
+   {
+    "t": "2026-11-04T13:00:00Z",
+    "completed": 50,
+    "rejected": 5,
+    "montant_mad": 18058.35
+   },
+   {
+    "t": "2026-11-04T14:00:00Z",
+    "completed": 49,
+    "rejected": 1,
+    "montant_mad": 13388.54
+   },
+   {
+    "t": "2026-11-04T15:00:00Z",
+    "completed": 44,
+    "rejected": 3,
+    "montant_mad": 9528.58
+   },
+   {
+    "t": "2026-11-04T16:00:00Z",
+    "completed": 49,
+    "rejected": 2,
+    "montant_mad": 11272.1
+   },
+   {
+    "t": "2026-11-04T17:00:00Z",
+    "completed": 40,
+    "rejected": 2,
+    "montant_mad": 4417.9
+   },
+   {
+    "t": "2026-11-04T18:00:00Z",
+    "completed": 40,
+    "rejected": 3,
+    "montant_mad": 10420.15
+   },
+   {
+    "t": "2026-11-04T19:00:00Z",
+    "completed": 43,
+    "rejected": 5,
+    "montant_mad": 12075.78
+   },
+   {
+    "t": "2026-11-04T20:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 12441.88
+   },
+   {
+    "t": "2026-11-04T21:00:00Z",
+    "completed": 42,
+    "rejected": 6,
+    "montant_mad": 10538.44
+   },
+   {
+    "t": "2026-11-04T22:00:00Z",
+    "completed": 47,
+    "rejected": 0,
+    "montant_mad": 15005.74
+   },
+   {
+    "t": "2026-11-04T23:00:00Z",
+    "completed": 32,
+    "rejected": 5,
+    "montant_mad": 6573.31
+   },
+   {
+    "t": "2026-11-05T00:00:00Z",
+    "completed": 49,
+    "rejected": 2,
+    "montant_mad": 13421.76
+   },
+   {
+    "t": "2026-11-05T01:00:00Z",
+    "completed": 48,
+    "rejected": 4,
+    "montant_mad": 15864.63
+   },
+   {
+    "t": "2026-11-05T02:00:00Z",
+    "completed": 36,
+    "rejected": 4,
+    "montant_mad": 14456.73
+   },
+   {
+    "t": "2026-11-05T03:00:00Z",
+    "completed": 50,
+    "rejected": 3,
+    "montant_mad": 13975.87
+   },
+   {
+    "t": "2026-11-05T04:00:00Z",
+    "completed": 60,
+    "rejected": 1,
+    "montant_mad": 22015.62
+   },
+   {
+    "t": "2026-11-05T05:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 17881.59
+   },
+   {
+    "t": "2026-11-05T06:00:00Z",
+    "completed": 38,
+    "rejected": 1,
+    "montant_mad": 5232.7
+   },
+   {
+    "t": "2026-11-05T07:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 16958.16
+   },
+   {
+    "t": "2026-11-05T08:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 12667.21
+   },
+   {
+    "t": "2026-11-05T09:00:00Z",
+    "completed": 45,
+    "rejected": 3,
+    "montant_mad": 12517.01
+   },
+   {
+    "t": "2026-11-05T10:00:00Z",
+    "completed": 58,
+    "rejected": 12,
+    "montant_mad": 17186.72
+   },
+   {
+    "t": "2026-11-05T11:00:00Z",
+    "completed": 42,
+    "rejected": 3,
+    "montant_mad": 9203.65
+   },
+   {
+    "t": "2026-11-05T12:00:00Z",
+    "completed": 43,
+    "rejected": 2,
+    "montant_mad": 23631.57
+   },
+   {
+    "t": "2026-11-05T13:00:00Z",
+    "completed": 41,
+    "rejected": 1,
+    "montant_mad": 8016.83
+   },
+   {
+    "t": "2026-11-05T14:00:00Z",
+    "completed": 45,
+    "rejected": 3,
+    "montant_mad": 10005.51
+   },
+   {
+    "t": "2026-11-05T15:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 12905.34
+   },
+   {
+    "t": "2026-11-05T16:00:00Z",
+    "completed": 40,
+    "rejected": 4,
+    "montant_mad": 9975.1
+   },
+   {
+    "t": "2026-11-05T17:00:00Z",
+    "completed": 39,
+    "rejected": 8,
+    "montant_mad": 11049.38
+   },
+   {
+    "t": "2026-11-05T18:00:00Z",
+    "completed": 52,
+    "rejected": 2,
+    "montant_mad": 12509.48
+   },
+   {
+    "t": "2026-11-05T19:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 9884.75
+   },
+   {
+    "t": "2026-11-05T20:00:00Z",
+    "completed": 41,
+    "rejected": 2,
+    "montant_mad": 9900.48
+   },
+   {
+    "t": "2026-11-05T21:00:00Z",
+    "completed": 40,
+    "rejected": 0,
+    "montant_mad": 8499.78
+   },
+   {
+    "t": "2026-11-05T22:00:00Z",
+    "completed": 39,
+    "rejected": 1,
+    "montant_mad": 9422.52
+   },
+   {
+    "t": "2026-11-05T23:00:00Z",
+    "completed": 29,
+    "rejected": 2,
+    "montant_mad": 3818.49
+   },
+   {
+    "t": "2026-11-06T00:00:00Z",
+    "completed": 50,
+    "rejected": 4,
+    "montant_mad": 16466.43
+   },
+   {
+    "t": "2026-11-06T01:00:00Z",
+    "completed": 45,
+    "rejected": 2,
+    "montant_mad": 15106.63
+   },
+   {
+    "t": "2026-11-06T02:00:00Z",
+    "completed": 46,
+    "rejected": 4,
+    "montant_mad": 9591.18
+   },
+   {
+    "t": "2026-11-06T03:00:00Z",
+    "completed": 55,
+    "rejected": 3,
+    "montant_mad": 12654.83
+   },
+   {
+    "t": "2026-11-06T04:00:00Z",
+    "completed": 43,
+    "rejected": 5,
+    "montant_mad": 12104.04
+   },
+   {
+    "t": "2026-11-06T05:00:00Z",
+    "completed": 52,
+    "rejected": 3,
+    "montant_mad": 16057.24
+   },
+   {
+    "t": "2026-11-06T06:00:00Z",
+    "completed": 52,
+    "rejected": 3,
+    "montant_mad": 17849.78
+   },
+   {
+    "t": "2026-11-06T07:00:00Z",
+    "completed": 46,
+    "rejected": 4,
+    "montant_mad": 13227.78
+   },
+   {
+    "t": "2026-11-06T08:00:00Z",
+    "completed": 46,
+    "rejected": 2,
+    "montant_mad": 12668.2
+   },
+   {
+    "t": "2026-11-06T09:00:00Z",
+    "completed": 42,
+    "rejected": 3,
+    "montant_mad": 14583.51
+   },
+   {
+    "t": "2026-11-06T10:00:00Z",
+    "completed": 42,
+    "rejected": 6,
+    "montant_mad": 14497.7
+   },
+   {
+    "t": "2026-11-06T11:00:00Z",
+    "completed": 36,
+    "rejected": 7,
+    "montant_mad": 4699.9
+   },
+   {
+    "t": "2026-11-06T12:00:00Z",
+    "completed": 35,
+    "rejected": 6,
+    "montant_mad": 8262.96
+   },
+   {
+    "t": "2026-11-06T13:00:00Z",
+    "completed": 40,
+    "rejected": 4,
+    "montant_mad": 9861.27
+   },
+   {
+    "t": "2026-11-06T14:00:00Z",
+    "completed": 52,
+    "rejected": 0,
+    "montant_mad": 10070.75
+   },
+   {
+    "t": "2026-11-06T15:00:00Z",
+    "completed": 35,
+    "rejected": 2,
+    "montant_mad": 12138.18
+   },
+   {
+    "t": "2026-11-06T16:00:00Z",
+    "completed": 46,
+    "rejected": 2,
+    "montant_mad": 14038.88
+   },
+   {
+    "t": "2026-11-06T17:00:00Z",
+    "completed": 48,
+    "rejected": 8,
+    "montant_mad": 8191.57
+   },
+   {
+    "t": "2026-11-06T18:00:00Z",
+    "completed": 54,
+    "rejected": 4,
+    "montant_mad": 14449.36
+   },
+   {
+    "t": "2026-11-06T19:00:00Z",
+    "completed": 46,
+    "rejected": 3,
+    "montant_mad": 11110.94
+   },
+   {
+    "t": "2026-11-06T20:00:00Z",
+    "completed": 46,
+    "rejected": 4,
+    "montant_mad": 15640.26
+   },
+   {
+    "t": "2026-11-06T21:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 14818.86
+   },
+   {
+    "t": "2026-11-06T22:00:00Z",
+    "completed": 46,
+    "rejected": 4,
+    "montant_mad": 21019.08
+   },
+   {
+    "t": "2026-11-06T23:00:00Z",
+    "completed": 46,
+    "rejected": 5,
+    "montant_mad": 7802.1
+   },
+   {
+    "t": "2026-11-07T00:00:00Z",
+    "completed": 41,
+    "rejected": 5,
+    "montant_mad": 9194.9
+   },
+   {
+    "t": "2026-11-07T01:00:00Z",
+    "completed": 70,
+    "rejected": 10,
+    "montant_mad": 22417.1
+   },
+   {
+    "t": "2026-11-07T02:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 7927.87
+   },
+   {
+    "t": "2026-11-07T03:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 16066.0
+   },
+   {
+    "t": "2026-11-07T04:00:00Z",
+    "completed": 60,
+    "rejected": 2,
+    "montant_mad": 11723.06
+   },
+   {
+    "t": "2026-11-07T05:00:00Z",
+    "completed": 38,
+    "rejected": 5,
+    "montant_mad": 8518.02
+   },
+   {
+    "t": "2026-11-07T06:00:00Z",
+    "completed": 58,
+    "rejected": 3,
+    "montant_mad": 14907.02
+   },
+   {
+    "t": "2026-11-07T07:00:00Z",
+    "completed": 45,
+    "rejected": 5,
+    "montant_mad": 13738.09
+   },
+   {
+    "t": "2026-11-07T08:00:00Z",
+    "completed": 42,
+    "rejected": 1,
+    "montant_mad": 7747.86
+   },
+   {
+    "t": "2026-11-07T09:00:00Z",
+    "completed": 57,
+    "rejected": 4,
+    "montant_mad": 18297.11
+   },
+   {
+    "t": "2026-11-07T10:00:00Z",
+    "completed": 49,
+    "rejected": 5,
+    "montant_mad": 10829.23
+   },
+   {
+    "t": "2026-11-07T11:00:00Z",
+    "completed": 50,
+    "rejected": 4,
+    "montant_mad": 23105.56
+   },
+   {
+    "t": "2026-11-07T12:00:00Z",
+    "completed": 38,
+    "rejected": 3,
+    "montant_mad": 13309.1
+   },
+   {
+    "t": "2026-11-07T13:00:00Z",
+    "completed": 47,
+    "rejected": 5,
+    "montant_mad": 17981.66
+   },
+   {
+    "t": "2026-11-07T14:00:00Z",
+    "completed": 53,
+    "rejected": 2,
+    "montant_mad": 22713.12
+   },
+   {
+    "t": "2026-11-07T15:00:00Z",
+    "completed": 58,
+    "rejected": 4,
+    "montant_mad": 11728.65
+   },
+   {
+    "t": "2026-11-07T16:00:00Z",
+    "completed": 43,
+    "rejected": 2,
+    "montant_mad": 10325.11
+   },
+   {
+    "t": "2026-11-07T17:00:00Z",
+    "completed": 36,
+    "rejected": 2,
+    "montant_mad": 6559.82
+   },
+   {
+    "t": "2026-11-07T18:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 10929.95
+   },
+   {
+    "t": "2026-11-07T19:00:00Z",
+    "completed": 44,
+    "rejected": 1,
+    "montant_mad": 13934.45
+   },
+   {
+    "t": "2026-11-07T20:00:00Z",
+    "completed": 53,
+    "rejected": 7,
+    "montant_mad": 19207.43
+   },
+   {
+    "t": "2026-11-07T21:00:00Z",
+    "completed": 53,
+    "rejected": 2,
+    "montant_mad": 14651.93
+   },
+   {
+    "t": "2026-11-07T22:00:00Z",
+    "completed": 45,
+    "rejected": 6,
+    "montant_mad": 12254.57
+   },
+   {
+    "t": "2026-11-07T23:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 8143.19
+   },
+   {
+    "t": "2026-11-08T00:00:00Z",
+    "completed": 46,
+    "rejected": 5,
+    "montant_mad": 10822.56
+   },
+   {
+    "t": "2026-11-08T01:00:00Z",
+    "completed": 43,
+    "rejected": 3,
+    "montant_mad": 15469.24
+   },
+   {
+    "t": "2026-11-08T02:00:00Z",
+    "completed": 51,
+    "rejected": 2,
+    "montant_mad": 17261.71
+   },
+   {
+    "t": "2026-11-08T03:00:00Z",
+    "completed": 54,
+    "rejected": 1,
+    "montant_mad": 22222.36
+   },
+   {
+    "t": "2026-11-08T04:00:00Z",
+    "completed": 40,
+    "rejected": 4,
+    "montant_mad": 14199.69
+   },
+   {
+    "t": "2026-11-08T05:00:00Z",
+    "completed": 37,
+    "rejected": 4,
+    "montant_mad": 8481.53
+   },
+   {
+    "t": "2026-11-08T06:00:00Z",
+    "completed": 51,
+    "rejected": 1,
+    "montant_mad": 16932.62
+   },
+   {
+    "t": "2026-11-08T07:00:00Z",
+    "completed": 55,
+    "rejected": 5,
+    "montant_mad": 15112.5
+   },
+   {
+    "t": "2026-11-08T08:00:00Z",
+    "completed": 45,
+    "rejected": 5,
+    "montant_mad": 18055.52
+   },
+   {
+    "t": "2026-11-08T09:00:00Z",
+    "completed": 50,
+    "rejected": 3,
+    "montant_mad": 14117.12
+   },
+   {
+    "t": "2026-11-08T10:00:00Z",
+    "completed": 46,
+    "rejected": 6,
+    "montant_mad": 9765.73
+   },
+   {
+    "t": "2026-11-08T11:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 9173.85
+   },
+   {
+    "t": "2026-11-08T12:00:00Z",
+    "completed": 42,
+    "rejected": 1,
+    "montant_mad": 11679.33
+   },
+   {
+    "t": "2026-11-08T13:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 10395.04
+   },
+   {
+    "t": "2026-11-08T14:00:00Z",
+    "completed": 40,
+    "rejected": 1,
+    "montant_mad": 15430.1
+   },
+   {
+    "t": "2026-11-08T15:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 14873.98
+   },
+   {
+    "t": "2026-11-08T16:00:00Z",
+    "completed": 37,
+    "rejected": 4,
+    "montant_mad": 7309.92
+   },
+   {
+    "t": "2026-11-08T17:00:00Z",
+    "completed": 40,
+    "rejected": 2,
+    "montant_mad": 8925.8
+   },
+   {
+    "t": "2026-11-08T18:00:00Z",
+    "completed": 53,
+    "rejected": 3,
+    "montant_mad": 8027.43
+   },
+   {
+    "t": "2026-11-08T19:00:00Z",
+    "completed": 42,
+    "rejected": 3,
+    "montant_mad": 9464.44
+   },
+   {
+    "t": "2026-11-08T20:00:00Z",
+    "completed": 47,
+    "rejected": 0,
+    "montant_mad": 10724.65
+   },
+   {
+    "t": "2026-11-08T21:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 23583.86
+   },
+   {
+    "t": "2026-11-08T22:00:00Z",
+    "completed": 57,
+    "rejected": 3,
+    "montant_mad": 21697.99
+   },
+   {
+    "t": "2026-11-08T23:00:00Z",
+    "completed": 49,
+    "rejected": 3,
+    "montant_mad": 11880.1
+   },
+   {
+    "t": "2026-11-09T00:00:00Z",
+    "completed": 44,
+    "rejected": 3,
+    "montant_mad": 7972.38
+   },
+   {
+    "t": "2026-11-09T01:00:00Z",
+    "completed": 44,
+    "rejected": 6,
+    "montant_mad": 9709.89
+   },
+   {
+    "t": "2026-11-09T02:00:00Z",
+    "completed": 55,
+    "rejected": 6,
+    "montant_mad": 24040.4
+   },
+   {
+    "t": "2026-11-09T03:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 13174.5
+   },
+   {
+    "t": "2026-11-09T04:00:00Z",
+    "completed": 56,
+    "rejected": 5,
+    "montant_mad": 26203.16
+   },
+   {
+    "t": "2026-11-09T05:00:00Z",
+    "completed": 58,
+    "rejected": 4,
+    "montant_mad": 32372.43
+   },
+   {
+    "t": "2026-11-09T06:00:00Z",
+    "completed": 39,
+    "rejected": 2,
+    "montant_mad": 10965.18
+   },
+   {
+    "t": "2026-11-09T07:00:00Z",
+    "completed": 44,
+    "rejected": 2,
+    "montant_mad": 7553.3
+   },
+   {
+    "t": "2026-11-09T08:00:00Z",
+    "completed": 44,
+    "rejected": 2,
+    "montant_mad": 12950.79
+   },
+   {
+    "t": "2026-11-09T09:00:00Z",
+    "completed": 52,
+    "rejected": 6,
+    "montant_mad": 13948.95
+   },
+   {
+    "t": "2026-11-09T10:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 7294.31
+   },
+   {
+    "t": "2026-11-09T11:00:00Z",
+    "completed": 38,
+    "rejected": 2,
+    "montant_mad": 12227.39
+   },
+   {
+    "t": "2026-11-09T12:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 19466.52
+   },
+   {
+    "t": "2026-11-09T13:00:00Z",
+    "completed": 35,
+    "rejected": 1,
+    "montant_mad": 9240.34
+   },
+   {
+    "t": "2026-11-09T14:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 12493.04
+   },
+   {
+    "t": "2026-11-09T15:00:00Z",
+    "completed": 47,
+    "rejected": 2,
+    "montant_mad": 11852.0
+   },
+   {
+    "t": "2026-11-09T16:00:00Z",
+    "completed": 38,
+    "rejected": 5,
+    "montant_mad": 8895.39
+   },
+   {
+    "t": "2026-11-09T17:00:00Z",
+    "completed": 59,
+    "rejected": 5,
+    "montant_mad": 17741.87
+   },
+   {
+    "t": "2026-11-09T18:00:00Z",
+    "completed": 35,
+    "rejected": 3,
+    "montant_mad": 6303.9
+   },
+   {
+    "t": "2026-11-09T19:00:00Z",
+    "completed": 56,
+    "rejected": 6,
+    "montant_mad": 22593.94
+   },
+   {
+    "t": "2026-11-09T20:00:00Z",
+    "completed": 50,
+    "rejected": 6,
+    "montant_mad": 14661.66
+   },
+   {
+    "t": "2026-11-09T21:00:00Z",
+    "completed": 43,
+    "rejected": 3,
+    "montant_mad": 11974.6
+   },
+   {
+    "t": "2026-11-09T22:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 18148.18
+   },
+   {
+    "t": "2026-11-09T23:00:00Z",
+    "completed": 45,
+    "rejected": 8,
+    "montant_mad": 28277.03
+   },
+   {
+    "t": "2026-11-10T00:00:00Z",
+    "completed": 46,
+    "rejected": 0,
+    "montant_mad": 12154.14
+   },
+   {
+    "t": "2026-11-10T01:00:00Z",
+    "completed": 42,
+    "rejected": 4,
+    "montant_mad": 9736.98
+   },
+   {
+    "t": "2026-11-10T02:00:00Z",
+    "completed": 50,
+    "rejected": 2,
+    "montant_mad": 10796.68
+   },
+   {
+    "t": "2026-11-10T03:00:00Z",
+    "completed": 41,
+    "rejected": 2,
+    "montant_mad": 9101.58
+   },
+   {
+    "t": "2026-11-10T04:00:00Z",
+    "completed": 39,
+    "rejected": 4,
+    "montant_mad": 9578.96
+   },
+   {
+    "t": "2026-11-10T05:00:00Z",
+    "completed": 48,
+    "rejected": 6,
+    "montant_mad": 13002.57
+   },
+   {
+    "t": "2026-11-10T06:00:00Z",
+    "completed": 39,
+    "rejected": 5,
+    "montant_mad": 7970.63
+   },
+   {
+    "t": "2026-11-10T07:00:00Z",
+    "completed": 39,
+    "rejected": 3,
+    "montant_mad": 28693.9
+   },
+   {
+    "t": "2026-11-10T08:00:00Z",
+    "completed": 41,
+    "rejected": 5,
+    "montant_mad": 11843.75
+   },
+   {
+    "t": "2026-11-10T09:00:00Z",
+    "completed": 40,
+    "rejected": 4,
+    "montant_mad": 9419.67
+   },
+   {
+    "t": "2026-11-10T10:00:00Z",
+    "completed": 43,
+    "rejected": 2,
+    "montant_mad": 14513.78
+   },
+   {
+    "t": "2026-11-10T11:00:00Z",
+    "completed": 59,
+    "rejected": 1,
+    "montant_mad": 14218.19
+   },
+   {
+    "t": "2026-11-10T12:00:00Z",
+    "completed": 44,
+    "rejected": 0,
+    "montant_mad": 11573.36
+   },
+   {
+    "t": "2026-11-10T13:00:00Z",
+    "completed": 39,
+    "rejected": 4,
+    "montant_mad": 14260.11
+   },
+   {
+    "t": "2026-11-10T14:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 8503.74
+   },
+   {
+    "t": "2026-11-10T15:00:00Z",
+    "completed": 44,
+    "rejected": 5,
+    "montant_mad": 12984.39
+   },
+   {
+    "t": "2026-11-10T16:00:00Z",
+    "completed": 51,
+    "rejected": 3,
+    "montant_mad": 17654.49
+   },
+   {
+    "t": "2026-11-10T17:00:00Z",
+    "completed": 44,
+    "rejected": 2,
+    "montant_mad": 12363.12
+   },
+   {
+    "t": "2026-11-10T18:00:00Z",
+    "completed": 43,
+    "rejected": 0,
+    "montant_mad": 21010.74
+   },
+   {
+    "t": "2026-11-10T19:00:00Z",
+    "completed": 45,
+    "rejected": 2,
+    "montant_mad": 8158.6
+   },
+   {
+    "t": "2026-11-10T20:00:00Z",
+    "completed": 50,
+    "rejected": 4,
+    "montant_mad": 10287.82
+   },
+   {
+    "t": "2026-11-10T21:00:00Z",
+    "completed": 39,
+    "rejected": 2,
+    "montant_mad": 11816.64
+   },
+   {
+    "t": "2026-11-10T22:00:00Z",
+    "completed": 33,
+    "rejected": 3,
+    "montant_mad": 8950.68
+   },
+   {
+    "t": "2026-11-10T23:00:00Z",
+    "completed": 45,
+    "rejected": 4,
+    "montant_mad": 13730.29
+   },
+   {
+    "t": "2026-11-11T00:00:00Z",
+    "completed": 46,
+    "rejected": 4,
+    "montant_mad": 8669.92
+   },
+   {
+    "t": "2026-11-11T01:00:00Z",
+    "completed": 52,
+    "rejected": 3,
+    "montant_mad": 11729.42
+   },
+   {
+    "t": "2026-11-11T02:00:00Z",
+    "completed": 50,
+    "rejected": 3,
+    "montant_mad": 24524.88
+   },
+   {
+    "t": "2026-11-11T03:00:00Z",
+    "completed": 54,
+    "rejected": 1,
+    "montant_mad": 13968.49
+   },
+   {
+    "t": "2026-11-11T04:00:00Z",
+    "completed": 49,
+    "rejected": 2,
+    "montant_mad": 17848.97
+   },
+   {
+    "t": "2026-11-11T05:00:00Z",
+    "completed": 50,
+    "rejected": 10,
+    "montant_mad": 14650.09
+   },
+   {
+    "t": "2026-11-11T06:00:00Z",
+    "completed": 45,
+    "rejected": 2,
+    "montant_mad": 12065.23
+   },
+   {
+    "t": "2026-11-11T07:00:00Z",
+    "completed": 40,
+    "rejected": 1,
+    "montant_mad": 9292.67
+   },
+   {
+    "t": "2026-11-11T08:00:00Z",
+    "completed": 46,
+    "rejected": 3,
+    "montant_mad": 12239.72
+   },
+   {
+    "t": "2026-11-11T09:00:00Z",
+    "completed": 50,
+    "rejected": 5,
+    "montant_mad": 10102.35
+   },
+   {
+    "t": "2026-11-11T10:00:00Z",
+    "completed": 58,
+    "rejected": 4,
+    "montant_mad": 16357.55
+   },
+   {
+    "t": "2026-11-11T11:00:00Z",
+    "completed": 48,
+    "rejected": 5,
+    "montant_mad": 11911.06
+   },
+   {
+    "t": "2026-11-11T12:00:00Z",
+    "completed": 53,
+    "rejected": 0,
+    "montant_mad": 11271.79
+   },
+   {
+    "t": "2026-11-11T13:00:00Z",
+    "completed": 43,
+    "rejected": 5,
+    "montant_mad": 9687.2
+   },
+   {
+    "t": "2026-11-11T14:00:00Z",
+    "completed": 44,
+    "rejected": 2,
+    "montant_mad": 8524.62
+   },
+   {
+    "t": "2026-11-11T15:00:00Z",
+    "completed": 53,
+    "rejected": 4,
+    "montant_mad": 10183.28
+   },
+   {
+    "t": "2026-11-11T16:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 8205.95
+   },
+   {
+    "t": "2026-11-11T17:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 10751.99
+   },
+   {
+    "t": "2026-11-11T18:00:00Z",
+    "completed": 53,
+    "rejected": 2,
+    "montant_mad": 19554.21
+   },
+   {
+    "t": "2026-11-11T19:00:00Z",
+    "completed": 43,
+    "rejected": 2,
+    "montant_mad": 23094.59
+   },
+   {
+    "t": "2026-11-11T20:00:00Z",
+    "completed": 40,
+    "rejected": 3,
+    "montant_mad": 15719.47
+   },
+   {
+    "t": "2026-11-11T21:00:00Z",
+    "completed": 49,
+    "rejected": 2,
+    "montant_mad": 23794.47
+   },
+   {
+    "t": "2026-11-11T22:00:00Z",
+    "completed": 49,
+    "rejected": 8,
+    "montant_mad": 10876.84
+   },
+   {
+    "t": "2026-11-11T23:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 7334.92
+   },
+   {
+    "t": "2026-11-12T00:00:00Z",
+    "completed": 48,
+    "rejected": 2,
+    "montant_mad": 10906.43
+   },
+   {
+    "t": "2026-11-12T01:00:00Z",
+    "completed": 44,
+    "rejected": 8,
+    "montant_mad": 8726.25
+   },
+   {
+    "t": "2026-11-12T02:00:00Z",
+    "completed": 43,
+    "rejected": 5,
+    "montant_mad": 11194.84
+   },
+   {
+    "t": "2026-11-12T03:00:00Z",
+    "completed": 52,
+    "rejected": 1,
+    "montant_mad": 15072.93
+   },
+   {
+    "t": "2026-11-12T04:00:00Z",
+    "completed": 52,
+    "rejected": 2,
+    "montant_mad": 23252.52
+   },
+   {
+    "t": "2026-11-12T05:00:00Z",
+    "completed": 48,
+    "rejected": 2,
+    "montant_mad": 16081.41
+   },
+   {
+    "t": "2026-11-12T06:00:00Z",
+    "completed": 54,
+    "rejected": 4,
+    "montant_mad": 14580.82
+   },
+   {
+    "t": "2026-11-12T07:00:00Z",
+    "completed": 43,
+    "rejected": 2,
+    "montant_mad": 11300.74
+   },
+   {
+    "t": "2026-11-12T08:00:00Z",
+    "completed": 32,
+    "rejected": 6,
+    "montant_mad": 12558.29
+   },
+   {
+    "t": "2026-11-12T09:00:00Z",
+    "completed": 47,
+    "rejected": 3,
+    "montant_mad": 12437.32
+   },
+   {
+    "t": "2026-11-12T10:00:00Z",
+    "completed": 43,
+    "rejected": 1,
+    "montant_mad": 15834.83
+   },
+   {
+    "t": "2026-11-12T11:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 17147.47
+   },
+   {
+    "t": "2026-11-12T12:00:00Z",
+    "completed": 45,
+    "rejected": 5,
+    "montant_mad": 9516.42
+   },
+   {
+    "t": "2026-11-12T13:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 26761.17
+   },
+   {
+    "t": "2026-11-12T14:00:00Z",
+    "completed": 39,
+    "rejected": 8,
+    "montant_mad": 9019.96
+   },
+   {
+    "t": "2026-11-12T15:00:00Z",
+    "completed": 40,
+    "rejected": 2,
+    "montant_mad": 12126.69
+   },
+   {
+    "t": "2026-11-12T16:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 9379.58
+   },
+   {
+    "t": "2026-11-12T17:00:00Z",
+    "completed": 39,
+    "rejected": 6,
+    "montant_mad": 8068.66
+   },
+   {
+    "t": "2026-11-12T18:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 9406.25
+   },
+   {
+    "t": "2026-11-12T19:00:00Z",
+    "completed": 63,
+    "rejected": 3,
+    "montant_mad": 13935.67
+   },
+   {
+    "t": "2026-11-12T20:00:00Z",
+    "completed": 38,
+    "rejected": 5,
+    "montant_mad": 10258.49
+   },
+   {
+    "t": "2026-11-12T21:00:00Z",
+    "completed": 64,
+    "rejected": 4,
+    "montant_mad": 24892.93
+   },
+   {
+    "t": "2026-11-12T22:00:00Z",
+    "completed": 47,
+    "rejected": 1,
+    "montant_mad": 12401.17
+   },
+   {
+    "t": "2026-11-12T23:00:00Z",
+    "completed": 39,
+    "rejected": 3,
+    "montant_mad": 11680.52
+   },
+   {
+    "t": "2026-11-13T00:00:00Z",
+    "completed": 46,
+    "rejected": 5,
+    "montant_mad": 9565.29
+   },
+   {
+    "t": "2026-11-13T01:00:00Z",
+    "completed": 43,
+    "rejected": 3,
+    "montant_mad": 14001.32
+   },
+   {
+    "t": "2026-11-13T02:00:00Z",
+    "completed": 41,
+    "rejected": 4,
+    "montant_mad": 16993.53
+   },
+   {
+    "t": "2026-11-13T03:00:00Z",
+    "completed": 48,
+    "rejected": 6,
+    "montant_mad": 9838.01
+   },
+   {
+    "t": "2026-11-13T04:00:00Z",
+    "completed": 33,
+    "rejected": 6,
+    "montant_mad": 10956.11
+   },
+   {
+    "t": "2026-11-13T05:00:00Z",
+    "completed": 42,
+    "rejected": 2,
+    "montant_mad": 9402.15
+   },
+   {
+    "t": "2026-11-13T06:00:00Z",
+    "completed": 51,
+    "rejected": 4,
+    "montant_mad": 24701.13
+   },
+   {
+    "t": "2026-11-13T07:00:00Z",
+    "completed": 43,
+    "rejected": 4,
+    "montant_mad": 16324.96
+   },
+   {
+    "t": "2026-11-13T08:00:00Z",
+    "completed": 47,
+    "rejected": 3,
+    "montant_mad": 9199.59
+   },
+   {
+    "t": "2026-11-13T09:00:00Z",
+    "completed": 58,
+    "rejected": 4,
+    "montant_mad": 37626.99
+   },
+   {
+    "t": "2026-11-13T10:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 15005.67
+   },
+   {
+    "t": "2026-11-13T11:00:00Z",
+    "completed": 52,
+    "rejected": 3,
+    "montant_mad": 13683.26
+   },
+   {
+    "t": "2026-11-13T12:00:00Z",
+    "completed": 47,
+    "rejected": 5,
+    "montant_mad": 15449.68
+   },
+   {
+    "t": "2026-11-13T13:00:00Z",
+    "completed": 42,
+    "rejected": 3,
+    "montant_mad": 24420.07
+   },
+   {
+    "t": "2026-11-13T14:00:00Z",
+    "completed": 35,
+    "rejected": 2,
+    "montant_mad": 9928.33
+   },
+   {
+    "t": "2026-11-13T15:00:00Z",
+    "completed": 66,
+    "rejected": 2,
+    "montant_mad": 19728.12
+   },
+   {
+    "t": "2026-11-13T16:00:00Z",
+    "completed": 55,
+    "rejected": 5,
+    "montant_mad": 12631.07
+   },
+   {
+    "t": "2026-11-13T17:00:00Z",
+    "completed": 39,
+    "rejected": 5,
+    "montant_mad": 11433.41
+   },
+   {
+    "t": "2026-11-13T18:00:00Z",
+    "completed": 56,
+    "rejected": 0,
+    "montant_mad": 21546.65
+   },
+   {
+    "t": "2026-11-13T19:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 19400.37
+   },
+   {
+    "t": "2026-11-13T20:00:00Z",
+    "completed": 55,
+    "rejected": 4,
+    "montant_mad": 11906.05
+   },
+   {
+    "t": "2026-11-13T21:00:00Z",
+    "completed": 46,
+    "rejected": 2,
+    "montant_mad": 14531.63
+   },
+   {
+    "t": "2026-11-13T22:00:00Z",
+    "completed": 45,
+    "rejected": 3,
+    "montant_mad": 10711.97
+   },
+   {
+    "t": "2026-11-13T23:00:00Z",
+    "completed": 51,
+    "rejected": 4,
+    "montant_mad": 14282.83
+   },
+   {
+    "t": "2026-11-14T00:00:00Z",
+    "completed": 49,
+    "rejected": 5,
+    "montant_mad": 24834.68
+   },
+   {
+    "t": "2026-11-14T01:00:00Z",
+    "completed": 45,
+    "rejected": 8,
+    "montant_mad": 11705.34
+   },
+   {
+    "t": "2026-11-14T02:00:00Z",
+    "completed": 33,
+    "rejected": 2,
+    "montant_mad": 9404.79
+   },
+   {
+    "t": "2026-11-14T03:00:00Z",
+    "completed": 42,
+    "rejected": 7,
+    "montant_mad": 8563.19
+   },
+   {
+    "t": "2026-11-14T04:00:00Z",
+    "completed": 44,
+    "rejected": 1,
+    "montant_mad": 8264.39
+   },
+   {
+    "t": "2026-11-14T05:00:00Z",
+    "completed": 47,
+    "rejected": 5,
+    "montant_mad": 14524.85
+   },
+   {
+    "t": "2026-11-14T06:00:00Z",
+    "completed": 35,
+    "rejected": 0,
+    "montant_mad": 7617.56
+   },
+   {
+    "t": "2026-11-14T07:00:00Z",
+    "completed": 45,
+    "rejected": 5,
+    "montant_mad": 11432.46
+   },
+   {
+    "t": "2026-11-14T08:00:00Z",
+    "completed": 47,
+    "rejected": 2,
+    "montant_mad": 13905.84
+   },
+   {
+    "t": "2026-11-14T09:00:00Z",
+    "completed": 48,
+    "rejected": 3,
+    "montant_mad": 13264.43
+   },
+   {
+    "t": "2026-11-14T10:00:00Z",
+    "completed": 47,
+    "rejected": 7,
+    "montant_mad": 10127.12
+   },
+   {
+    "t": "2026-11-14T11:00:00Z",
+    "completed": 54,
+    "rejected": 7,
+    "montant_mad": 10827.59
+   },
+   {
+    "t": "2026-11-14T12:00:00Z",
+    "completed": 56,
+    "rejected": 1,
+    "montant_mad": 27819.6
+   },
+   {
+    "t": "2026-11-14T13:00:00Z",
+    "completed": 54,
+    "rejected": 3,
+    "montant_mad": 21783.52
+   },
+   {
+    "t": "2026-11-14T14:00:00Z",
+    "completed": 36,
+    "rejected": 3,
+    "montant_mad": 7214.15
+   },
+   {
+    "t": "2026-11-14T15:00:00Z",
+    "completed": 50,
+    "rejected": 5,
+    "montant_mad": 14743.05
+   },
+   {
+    "t": "2026-11-14T16:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 21827.04
+   },
+   {
+    "t": "2026-11-14T17:00:00Z",
+    "completed": 40,
+    "rejected": 3,
+    "montant_mad": 9626.68
+   },
+   {
+    "t": "2026-11-14T18:00:00Z",
+    "completed": 41,
+    "rejected": 3,
+    "montant_mad": 10788.79
+   },
+   {
+    "t": "2026-11-14T19:00:00Z",
+    "completed": 62,
+    "rejected": 4,
+    "montant_mad": 16587.16
+   },
+   {
+    "t": "2026-11-14T20:00:00Z",
+    "completed": 37,
+    "rejected": 5,
+    "montant_mad": 9721.01
+   },
+   {
+    "t": "2026-11-14T21:00:00Z",
+    "completed": 38,
+    "rejected": 3,
+    "montant_mad": 8293.69
+   },
+   {
+    "t": "2026-11-14T22:00:00Z",
+    "completed": 44,
+    "rejected": 3,
+    "montant_mad": 12220.59
+   },
+   {
+    "t": "2026-11-14T23:00:00Z",
+    "completed": 50,
+    "rejected": 3,
+    "montant_mad": 16879.27
+   }
+  ]
+ },
+ "canaux": {
+  "canal": [
+   {
+    "channel": "QR",
+    "n": 9563,
+    "montant_mad": 2082307.87
+   },
+   {
+    "channel": "APP",
+    "n": 3161,
+    "montant_mad": 1474505.95
+   },
+   {
+    "channel": "USSD",
+    "n": 2751,
+    "montant_mad": 964822.13
+   }
+  ],
+  "type": [
+   {
+    "type": "P2M",
+    "n": 9428,
+    "montant_mad": 1561060.6
+   },
+   {
+    "type": "P2P",
+    "n": 6047,
+    "montant_mad": 2960575.35
+   }
+  ],
+  "tranche": [
+   {
+    "amount_band": "eleve",
+    "count": 267
+   },
+   {
+    "amount_band": "micro",
+    "count": 2955
+   },
+   {
+    "amount_band": "standard",
+    "count": 12253
+   }
+  ]
+ },
+ "categories": {
+  "categorie_ville": [
+   {
+    "category": "telecom",
+    "city": "Rabat",
+    "n": 87,
+    "montant_mad": 14854.59
+   },
+   {
+    "category": "carburant",
+    "city": "Marrakech",
+    "n": 63,
+    "montant_mad": 15131.88
+   },
+   {
+    "category": "e-commerce",
+    "city": "Fes",
+    "n": 150,
+    "montant_mad": 27488.61
+   },
+   {
+    "category": "habillement",
+    "city": "Agadir",
+    "n": 32,
+    "montant_mad": 5907.28
+   },
+   {
+    "category": "pharmacie",
+    "city": "Casablanca",
+    "n": 335,
+    "montant_mad": 52675.32
+   },
+   {
+    "category": "transport",
+    "city": "Rabat",
+    "n": 341,
+    "montant_mad": 56296.7
+   },
+   {
+    "category": "epicerie",
+    "city": "Marrakech",
+    "n": 123,
+    "montant_mad": 17789.87
+   },
+   {
+    "category": "restauration",
+    "city": "Tanger",
+    "n": 28,
+    "montant_mad": 3688.17
+   },
+   {
+    "category": "e-commerce",
+    "city": "Agadir",
+    "n": 125,
+    "montant_mad": 22455.24
+   },
+   {
+    "category": "transport",
+    "city": "Casablanca",
+    "n": 445,
+    "montant_mad": 73111.55
+   },
+   {
+    "category": "carburant",
+    "city": "Rabat",
+    "n": 122,
+    "montant_mad": 18807.18
+   },
+   {
+    "category": "e-commerce",
+    "city": "Rabat",
+    "n": 244,
+    "montant_mad": 50248.28
+   },
+   {
+    "category": "telecom",
+    "city": "Marrakech",
+    "n": 94,
+    "montant_mad": 16488.14
+   },
+   {
+    "category": "carburant",
+    "city": "Tanger",
+    "n": 140,
+    "montant_mad": 24861.81
+   },
+   {
+    "category": "telecom",
+    "city": "Agadir",
+    "n": 121,
+    "montant_mad": 18477.99
+   },
+   {
+    "category": "habillement",
+    "city": "Marrakech",
+    "n": 152,
+    "montant_mad": 27235.6
+   },
+   {
+    "category": "pharmacie",
+    "city": "Marrakech",
+    "n": 243,
+    "montant_mad": 41681.66
+   },
+   {
+    "category": "habillement",
+    "city": "Tanger",
+    "n": 108,
+    "montant_mad": 17097.49
+   },
+   {
+    "category": "telecom",
+    "city": "Tanger",
+    "n": 114,
+    "montant_mad": 17762.62
+   },
+   {
+    "category": "epicerie",
+    "city": "Fes",
+    "n": 104,
+    "montant_mad": 17012.62
+   },
+   {
+    "category": "pharmacie",
+    "city": "Agadir",
+    "n": 100,
+    "montant_mad": 14033.09
+   },
+   {
+    "category": "epicerie",
+    "city": "Casablanca",
+    "n": 293,
+    "montant_mad": 44675.49
+   },
+   {
+    "category": "e-commerce",
+    "city": "Casablanca",
+    "n": 253,
+    "montant_mad": 40716.51
+   },
+   {
+    "category": "telecom",
+    "city": "Casablanca",
+    "n": 280,
+    "montant_mad": 42373.14
+   },
+   {
+    "category": "pharmacie",
+    "city": "Rabat",
+    "n": 385,
+    "montant_mad": 61633.08
+   },
+   {
+    "category": "restauration",
+    "city": "Rabat",
+    "n": 133,
+    "montant_mad": 22624.36
+   },
+   {
+    "category": "e-commerce",
+    "city": "Marrakech",
+    "n": 141,
+    "montant_mad": 23860.27
+   },
+   {
+    "category": "carburant",
+    "city": "Fes",
+    "n": 34,
+    "montant_mad": 8045.98
+   },
+   {
+    "category": "epicerie",
+    "city": "Agadir",
+    "n": 59,
+    "montant_mad": 9341.97
+   },
+   {
+    "category": "transport",
+    "city": "Agadir",
+    "n": 34,
+    "montant_mad": 5155.44
+   },
+   {
+    "category": "habillement",
+    "city": "Casablanca",
+    "n": 500,
+    "montant_mad": 79794.86
+   },
+   {
+    "category": "epicerie",
+    "city": "Rabat",
+    "n": 154,
+    "montant_mad": 27420.0
+   },
+   {
+    "category": "transport",
+    "city": "Marrakech",
+    "n": 95,
+    "montant_mad": 12599.9
+   },
+   {
+    "category": "transport",
+    "city": "Tanger",
+    "n": 142,
+    "montant_mad": 24139.03
+   },
+   {
+    "category": "habillement",
+    "city": "Fes",
+    "n": 135,
+    "montant_mad": 20128.38
+   },
+   {
+    "category": "telecom",
+    "city": "Fes",
+    "n": 86,
+    "montant_mad": 12252.33
+   },
+   {
+    "category": "restauration",
+    "city": "Agadir",
+    "n": 51,
+    "montant_mad": 7658.68
+   },
+   {
+    "category": "habillement",
+    "city": "Rabat",
+    "n": 273,
+    "montant_mad": 41538.17
+   },
+   {
+    "category": "restauration",
+    "city": "Marrakech",
+    "n": 106,
+    "montant_mad": 17941.33
+   },
+   {
+    "category": "epicerie",
+    "city": "Tanger",
+    "n": 131,
+    "montant_mad": 21573.99
+   },
+   {
+    "category": "pharmacie",
+    "city": "Tanger",
+    "n": 138,
+    "montant_mad": 34131.08
+   },
+   {
+    "category": "restauration",
+    "city": "Fes",
+    "n": 136,
+    "montant_mad": 25295.36
+   },
+   {
+    "category": "carburant",
+    "city": "Casablanca",
+    "n": 531,
+    "montant_mad": 83330.58
+   },
+   {
+    "category": "restauration",
+    "city": "Casablanca",
+    "n": 433,
+    "montant_mad": 75339.73
+   },
+   {
+    "category": "pharmacie",
+    "city": "Fes",
+    "n": 105,
+    "montant_mad": 19022.2
+   },
+   {
+    "category": "transport",
+    "city": "Fes",
+    "n": 92,
+    "montant_mad": 13601.11
+   },
+   {
+    "category": "carburant",
+    "city": "Agadir",
+    "n": 133,
+    "montant_mad": 17904.43
+   },
+   {
+    "category": "telecom",
+    "city": "Kenitra",
+    "n": 31,
+    "montant_mad": 8136.96
+   },
+   {
+    "category": "e-commerce",
+    "city": "Meknes",
+    "n": 38,
+    "montant_mad": 8831.43
+   },
+   {
+    "category": "restauration",
+    "city": "Meknes",
+    "n": 33,
+    "montant_mad": 3984.44
+   },
+   {
+    "category": "carburant",
+    "city": "Oujda",
+    "n": 36,
+    "montant_mad": 4570.89
+   },
+   {
+    "category": "habillement",
+    "city": "Kenitra",
+    "n": 70,
+    "montant_mad": 8562.86
+   },
+   {
+    "category": "epicerie",
+    "city": "Oujda",
+    "n": 60,
+    "montant_mad": 8807.43
+   },
+   {
+    "category": "restauration",
+    "city": "Oujda",
+    "n": 61,
+    "montant_mad": 7930.23
+   },
+   {
+    "category": "habillement",
+    "city": "Oujda",
+    "n": 83,
+    "montant_mad": 16024.1
+   },
+   {
+    "category": "e-commerce",
+    "city": "Oujda",
+    "n": 28,
+    "montant_mad": 4703.95
+   },
+   {
+    "category": "transport",
+    "city": "Kenitra",
+    "n": 30,
+    "montant_mad": 5028.19
+   },
+   {
+    "category": "e-commerce",
+    "city": "Kenitra",
+    "n": 58,
+    "montant_mad": 9856.56
+   },
+   {
+    "category": "carburant",
+    "city": "Meknes",
+    "n": 30,
+    "montant_mad": 4459.05
+   },
+   {
+    "category": "habillement",
+    "city": "Tetouan",
+    "n": 93,
+    "montant_mad": 13963.45
+   },
+   {
+    "category": "carburant",
+    "city": "Tetouan",
+    "n": 70,
+    "montant_mad": 13274.85
+   },
+   {
+    "category": "restauration",
+    "city": "Tetouan",
+    "n": 35,
+    "montant_mad": 4895.3
+   },
+   {
+    "category": "carburant",
+    "city": "Kenitra",
+    "n": 93,
+    "montant_mad": 12477.5
+   },
+   {
+    "category": "transport",
+    "city": "Meknes",
+    "n": 76,
+    "montant_mad": 14932.17
+   },
+   {
+    "category": "epicerie",
+    "city": "Meknes",
+    "n": 26,
+    "montant_mad": 4266.01
+   },
+   {
+    "category": "telecom",
+    "city": "Tetouan",
+    "n": 28,
+    "montant_mad": 4142.92
+   },
+   {
+    "category": "epicerie",
+    "city": "Kenitra",
+    "n": 85,
+    "montant_mad": 17950.89
+   },
+   {
+    "category": "pharmacie",
+    "city": "Meknes",
+    "n": 32,
+    "montant_mad": 6783.06
+   },
+   {
+    "category": "pharmacie",
+    "city": "Tetouan",
+    "n": 38,
+    "montant_mad": 5675.31
+   },
+   {
+    "category": "e-commerce",
+    "city": "Tetouan",
+    "n": 92,
+    "montant_mad": 15437.59
+   },
+   {
+    "category": "transport",
+    "city": "Tetouan",
+    "n": 56,
+    "montant_mad": 7973.45
+   },
+   {
+    "category": "habillement",
+    "city": "Meknes",
+    "n": 22,
+    "montant_mad": 3188.92
+   }
+  ],
+  "top_commercants": [
+   {
+    "merchant_id": "M-142",
+    "name": "Menara Pharmacie 142",
+    "category": "pharmacie",
+    "n": 35,
+    "montant_mad": 12042.51
+   },
+   {
+    "merchant_id": "M-225",
+    "name": "Rif Restauration 225",
+    "category": "restauration",
+    "n": 49,
+    "montant_mad": 9481.55
+   },
+   {
+    "merchant_id": "M-081",
+    "name": "Sahara E-commerce 81",
+    "category": "e-commerce",
+    "n": 37,
+    "montant_mad": 9294.9
+   },
+   {
+    "merchant_id": "M-240",
+    "name": "Argan Restauration 240",
+    "category": "restauration",
+    "n": 42,
+    "montant_mad": 9291.65
+   },
+   {
+    "merchant_id": "M-117",
+    "name": "Kasbah E-commerce 117",
+    "category": "e-commerce",
+    "n": 37,
+    "montant_mad": 9253.75
+   },
+   {
+    "merchant_id": "M-138",
+    "name": "Sahara Habillement 138",
+    "category": "habillement",
+    "n": 41,
+    "montant_mad": 9222.08
+   },
+   {
+    "merchant_id": "M-063",
+    "name": "Riad E-commerce 63",
+    "category": "e-commerce",
+    "n": 38,
+    "montant_mad": 8831.43
+   },
+   {
+    "merchant_id": "M-253",
+    "name": "Sahara E-commerce 253",
+    "category": "e-commerce",
+    "n": 45,
+    "montant_mad": 8512.48
+   },
+   {
+    "merchant_id": "M-096",
+    "name": "Marina Transport 96",
+    "category": "transport",
+    "n": 40,
+    "montant_mad": 8496.79
+   },
+   {
+    "merchant_id": "M-152",
+    "name": "Andalous Habillement 152",
+    "category": "habillement",
+    "n": 46,
+    "montant_mad": 8447.42
+   }
+  ]
+ },
+ "transactions_recentes": [
+  {
+   "tx_id": "TX-00012282",
+   "type": "P2P",
+   "payer_wallet": "W-10841",
+   "payee_id": "W-12965",
+   "city": "Tanger",
+   "channel": "USSD",
+   "status": "COMPLETED",
+   "amount_mad": 323.29,
+   "event_time": "2026-11-14T23:59:54Z"
+  },
+  {
+   "tx_id": "TX-00006923",
+   "type": "P2P",
+   "payer_wallet": "W-13986",
+   "payee_id": "W-11917",
+   "city": "Marrakech",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 385.84,
+   "event_time": "2026-11-14T23:57:48Z"
+  },
+  {
+   "tx_id": "TX-00010468",
+   "type": "P2M",
+   "payer_wallet": "W-11560",
+   "payee_id": "M-110",
+   "city": "Tanger",
+   "channel": "USSD",
+   "status": "COMPLETED",
+   "amount_mad": 164.98,
+   "event_time": "2026-11-14T23:53:47Z"
+  },
+  {
+   "tx_id": "TX-00011514",
+   "type": "P2M",
+   "payer_wallet": "W-12556",
+   "payee_id": "M-156",
+   "city": "Marrakech",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 67.15,
+   "event_time": "2026-11-14T23:53:14Z"
+  },
+  {
+   "tx_id": "TX-00006733",
+   "type": "P2P",
+   "payer_wallet": "W-13386",
+   "payee_id": "W-13223",
+   "city": "Oujda",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 372.75,
+   "event_time": "2026-11-14T23:52:05Z"
+  },
+  {
+   "tx_id": "TX-00016474",
+   "type": "P2M",
+   "payer_wallet": "W-11999",
+   "payee_id": "M-108",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 89.31,
+   "event_time": "2026-11-14T23:51:46Z"
+  },
+  {
+   "tx_id": "TX-00011027",
+   "type": "P2M",
+   "payer_wallet": "W-12937",
+   "payee_id": "M-288",
+   "city": "Tetouan",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 252.72,
+   "event_time": "2026-11-14T23:51:17Z"
+  },
+  {
+   "tx_id": "TX-00007974",
+   "type": "P2P",
+   "payer_wallet": "W-12216",
+   "payee_id": "W-12712",
+   "city": "Tanger",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 216.7,
+   "event_time": "2026-11-14T23:51:10Z"
+  },
+  {
+   "tx_id": "TX-00009147",
+   "type": "P2M",
+   "payer_wallet": "W-13586",
+   "payee_id": "M-111",
+   "city": "Rabat",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 99.35,
+   "event_time": "2026-11-14T23:50:11Z"
+  },
+  {
+   "tx_id": "TX-00008130",
+   "type": "P2P",
+   "payer_wallet": "W-14834",
+   "payee_id": "W-13578",
+   "city": "Agadir",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 494.95,
+   "event_time": "2026-11-14T23:49:10Z"
+  },
+  {
+   "tx_id": "TX-00000682",
+   "type": "P2M",
+   "payer_wallet": "W-10066",
+   "payee_id": "M-069",
+   "city": "Rabat",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 114.93,
+   "event_time": "2026-11-14T23:48:41Z"
+  },
+  {
+   "tx_id": "TX-00008925",
+   "type": "P2P",
+   "payer_wallet": "W-11913",
+   "payee_id": "W-13881",
+   "city": "Tanger",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 43.3,
+   "event_time": "2026-11-14T23:47:56Z"
+  },
+  {
+   "tx_id": "TX-00015305",
+   "type": "P2M",
+   "payer_wallet": "W-13105",
+   "payee_id": "M-213",
+   "city": "Fes",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 70.67,
+   "event_time": "2026-11-14T23:47:38Z"
+  },
+  {
+   "tx_id": "TX-00003777",
+   "type": "P2P",
+   "payer_wallet": "W-14488",
+   "payee_id": "W-14923",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "REJECTED",
+   "amount_mad": 29.02,
+   "event_time": "2026-11-14T23:47:32Z"
+  },
+  {
+   "tx_id": "TX-00015162",
+   "type": "P2M",
+   "payer_wallet": "W-13109",
+   "payee_id": "M-157",
+   "city": "Marrakech",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 149.92,
+   "event_time": "2026-11-14T23:44:13Z"
+  },
+  {
+   "tx_id": "TX-00010221",
+   "type": "P2M",
+   "payer_wallet": "W-11705",
+   "payee_id": "M-140",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 81.6,
+   "event_time": "2026-11-14T23:44:04Z"
+  },
+  {
+   "tx_id": "TX-00007629",
+   "type": "P2P",
+   "payer_wallet": "W-12762",
+   "payee_id": "W-13683",
+   "city": "Rabat",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 331.78,
+   "event_time": "2026-11-14T23:43:26Z"
+  },
+  {
+   "tx_id": "TX-00016568",
+   "type": "P2M",
+   "payer_wallet": "W-14133",
+   "payee_id": "M-187",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 232.45,
+   "event_time": "2026-11-14T23:43:03Z"
+  },
+  {
+   "tx_id": "TX-00007681",
+   "type": "P2M",
+   "payer_wallet": "W-11722",
+   "payee_id": "M-287",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 59.24,
+   "event_time": "2026-11-14T23:41:32Z"
+  },
+  {
+   "tx_id": "TX-00008461",
+   "type": "P2P",
+   "payer_wallet": "W-11369",
+   "payee_id": "W-11694",
+   "city": "Marrakech",
+   "channel": "USSD",
+   "status": "COMPLETED",
+   "amount_mad": 314.19,
+   "event_time": "2026-11-14T23:39:30Z"
+  },
+  {
+   "tx_id": "TX-00000165",
+   "type": "P2P",
+   "payer_wallet": "W-12623",
+   "payee_id": "W-12411",
+   "city": "Agadir",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 85.14,
+   "event_time": "2026-11-14T23:39:18Z"
+  },
+  {
+   "tx_id": "TX-00015091",
+   "type": "P2M",
+   "payer_wallet": "W-13478",
+   "payee_id": "M-152",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 250.08,
+   "event_time": "2026-11-14T23:38:48Z"
+  },
+  {
+   "tx_id": "TX-00007875",
+   "type": "P2M",
+   "payer_wallet": "W-11736",
+   "payee_id": "M-091",
+   "city": "Casablanca",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 121.94,
+   "event_time": "2026-11-14T23:38:06Z"
+  },
+  {
+   "tx_id": "TX-00014612",
+   "type": "P2P",
+   "payer_wallet": "W-12592",
+   "payee_id": "W-11964",
+   "city": "Agadir",
+   "channel": "APP",
+   "status": "COMPLETED",
+   "amount_mad": 343.04,
+   "event_time": "2026-11-14T23:37:06Z"
+  },
+  {
+   "tx_id": "TX-00009937",
+   "type": "P2M",
+   "payer_wallet": "W-10605",
+   "payee_id": "M-240",
+   "city": "Marrakech",
+   "channel": "QR",
+   "status": "COMPLETED",
+   "amount_mad": 74.73,
+   "event_time": "2026-11-14T23:34:53Z"
+  }
+ ],
+ "gold_kpi": {
+  "lignes": [
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 321,
+    "nb_completed": 295,
+    "nb_rejected": 26,
+    "montant_total_mad": 88651.48,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Rabat",
+    "nb_transactions": 171,
+    "nb_completed": 161,
+    "nb_rejected": 10,
+    "montant_total_mad": 35679.09,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 110,
+    "nb_completed": 105,
+    "nb_rejected": 5,
+    "montant_total_mad": 33769.24,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Fes",
+    "nb_transactions": 104,
+    "nb_completed": 100,
+    "nb_rejected": 4,
+    "montant_total_mad": 27148.47,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Tanger",
+    "nb_transactions": 109,
+    "nb_completed": 100,
+    "nb_rejected": 9,
+    "montant_total_mad": 25302.24,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 45,
+    "nb_completed": 41,
+    "nb_rejected": 4,
+    "montant_total_mad": 17000.81,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Oujda",
+    "nb_transactions": 32,
+    "nb_completed": 28,
+    "nb_rejected": 4,
+    "montant_total_mad": 16640.34,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Agadir",
+    "nb_transactions": 59,
+    "nb_completed": 56,
+    "nb_rejected": 3,
+    "montant_total_mad": 15277.7,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 35,
+    "nb_completed": 30,
+    "nb_rejected": 5,
+    "montant_total_mad": 12350.2,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:40:00Z",
+    "window_end": "2026-12-23T12:50:00Z",
+    "city": "Meknes",
+    "nb_transactions": 25,
+    "nb_completed": 23,
+    "nb_rejected": 2,
+    "montant_total_mad": 5932.51,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 1302,
+    "nb_completed": 1196,
+    "nb_rejected": 106,
+    "montant_total_mad": 301444.05,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Rabat",
+    "nb_transactions": 700,
+    "nb_completed": 655,
+    "nb_rejected": 45,
+    "montant_total_mad": 180192.66,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Fes",
+    "nb_transactions": 393,
+    "nb_completed": 371,
+    "nb_rejected": 22,
+    "montant_total_mad": 115926.01,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 425,
+    "nb_completed": 403,
+    "nb_rejected": 22,
+    "montant_total_mad": 110026.78,
+    "updated_at": "2026-12-23T12:42:01Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Tanger",
+    "nb_transactions": 336,
+    "nb_completed": 316,
+    "nb_rejected": 20,
+    "montant_total_mad": 81398.13,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Agadir",
+    "nb_transactions": 281,
+    "nb_completed": 263,
+    "nb_rejected": 18,
+    "montant_total_mad": 69211.67,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Meknes",
+    "nb_transactions": 168,
+    "nb_completed": 148,
+    "nb_rejected": 20,
+    "montant_total_mad": 55291.4,
+    "updated_at": "2026-12-23T12:42:30Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 179,
+    "nb_completed": 165,
+    "nb_rejected": 14,
+    "montant_total_mad": 48732.06,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Oujda",
+    "nb_transactions": 137,
+    "nb_completed": 128,
+    "nb_rejected": 9,
+    "montant_total_mad": 46534.72,
+    "updated_at": "2026-12-23T12:41:43Z"
+   },
+   {
+    "window_start": "2026-12-23T12:30:00Z",
+    "window_end": "2026-12-23T12:40:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 174,
+    "nb_completed": 160,
+    "nb_rejected": 14,
+    "montant_total_mad": 43161.86,
+    "updated_at": "2026-12-23T12:41:43Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 1330,
+    "nb_completed": 1237,
+    "nb_rejected": 93,
+    "montant_total_mad": 370166.45,
+    "updated_at": "2026-12-23T12:40:55Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Rabat",
+    "nb_transactions": 697,
+    "nb_completed": 643,
+    "nb_rejected": 54,
+    "montant_total_mad": 167940.56,
+    "updated_at": "2026-12-23T12:40:55Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 481,
+    "nb_completed": 448,
+    "nb_rejected": 33,
+    "montant_total_mad": 127349.33,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Fes",
+    "nb_transactions": 384,
+    "nb_completed": 369,
+    "nb_rejected": 15,
+    "montant_total_mad": 106967.79,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Tanger",
+    "nb_transactions": 386,
+    "nb_completed": 356,
+    "nb_rejected": 30,
+    "montant_total_mad": 105966.32,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Agadir",
+    "nb_transactions": 284,
+    "nb_completed": 259,
+    "nb_rejected": 25,
+    "montant_total_mad": 74898.44,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 167,
+    "nb_completed": 154,
+    "nb_rejected": 13,
+    "montant_total_mad": 62356.1,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Meknes",
+    "nb_transactions": 157,
+    "nb_completed": 138,
+    "nb_rejected": 19,
+    "montant_total_mad": 56096.29,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 172,
+    "nb_completed": 159,
+    "nb_rejected": 13,
+    "montant_total_mad": 51421.09,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:20:00Z",
+    "window_end": "2026-12-23T12:30:00Z",
+    "city": "Oujda",
+    "nb_transactions": 160,
+    "nb_completed": 153,
+    "nb_rejected": 7,
+    "montant_total_mad": 49473.61,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 1320,
+    "nb_completed": 1230,
+    "nb_rejected": 90,
+    "montant_total_mad": 387301.4,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Rabat",
+    "nb_transactions": 721,
+    "nb_completed": 675,
+    "nb_rejected": 46,
+    "montant_total_mad": 178628.83,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Fes",
+    "nb_transactions": 402,
+    "nb_completed": 381,
+    "nb_rejected": 21,
+    "montant_total_mad": 118570.65,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Tanger",
+    "nb_transactions": 402,
+    "nb_completed": 378,
+    "nb_rejected": 24,
+    "montant_total_mad": 111893.63,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 453,
+    "nb_completed": 419,
+    "nb_rejected": 34,
+    "montant_total_mad": 102699.29,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Agadir",
+    "nb_transactions": 297,
+    "nb_completed": 273,
+    "nb_rejected": 24,
+    "montant_total_mad": 74268.38,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 162,
+    "nb_completed": 154,
+    "nb_rejected": 8,
+    "montant_total_mad": 69857.14,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Meknes",
+    "nb_transactions": 159,
+    "nb_completed": 150,
+    "nb_rejected": 9,
+    "montant_total_mad": 61414.9,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 175,
+    "nb_completed": 166,
+    "nb_rejected": 9,
+    "montant_total_mad": 52778.86,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:10:00Z",
+    "window_end": "2026-12-23T12:20:00Z",
+    "city": "Oujda",
+    "nb_transactions": 138,
+    "nb_completed": 128,
+    "nb_rejected": 10,
+    "montant_total_mad": 37574.82,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 492,
+    "nb_completed": 458,
+    "nb_rejected": 34,
+    "montant_total_mad": 160286.66,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Rabat",
+    "nb_transactions": 260,
+    "nb_completed": 242,
+    "nb_rejected": 18,
+    "montant_total_mad": 71448.33,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 183,
+    "nb_completed": 167,
+    "nb_rejected": 16,
+    "montant_total_mad": 43743.9,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Tanger",
+    "nb_transactions": 118,
+    "nb_completed": 112,
+    "nb_rejected": 6,
+    "montant_total_mad": 40049.65,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Fes",
+    "nb_transactions": 118,
+    "nb_completed": 105,
+    "nb_rejected": 13,
+    "montant_total_mad": 25900.13,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Agadir",
+    "nb_transactions": 107,
+    "nb_completed": 98,
+    "nb_rejected": 9,
+    "montant_total_mad": 25593.78,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Meknes",
+    "nb_transactions": 43,
+    "nb_completed": 41,
+    "nb_rejected": 2,
+    "montant_total_mad": 24980.18,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Oujda",
+    "nb_transactions": 48,
+    "nb_completed": 47,
+    "nb_rejected": 1,
+    "montant_total_mad": 18225.5,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 48,
+    "nb_completed": 41,
+    "nb_rejected": 7,
+    "montant_total_mad": 17573.75,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T12:00:00Z",
+    "window_end": "2026-12-23T12:10:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 65,
+    "nb_completed": 62,
+    "nb_rejected": 3,
+    "montant_total_mad": 16004.55,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 854,
+    "nb_completed": 788,
+    "nb_rejected": 66,
+    "montant_total_mad": 292265.77,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Rabat",
+    "nb_transactions": 431,
+    "nb_completed": 399,
+    "nb_rejected": 32,
+    "montant_total_mad": 114080.25,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Tanger",
+    "nb_transactions": 233,
+    "nb_completed": 219,
+    "nb_rejected": 14,
+    "montant_total_mad": 77042.99,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 293,
+    "nb_completed": 269,
+    "nb_rejected": 24,
+    "montant_total_mad": 69214.85,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Fes",
+    "nb_transactions": 235,
+    "nb_completed": 213,
+    "nb_rejected": 22,
+    "montant_total_mad": 61354.96,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Agadir",
+    "nb_transactions": 186,
+    "nb_completed": 167,
+    "nb_rejected": 19,
+    "montant_total_mad": 45694.66,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 99,
+    "nb_completed": 88,
+    "nb_rejected": 11,
+    "montant_total_mad": 43120.18,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Meknes",
+    "nb_transactions": 81,
+    "nb_completed": 70,
+    "nb_rejected": 11,
+    "montant_total_mad": 37654.16,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Oujda",
+    "nb_transactions": 97,
+    "nb_completed": 96,
+    "nb_rejected": 1,
+    "montant_total_mad": 35341.38,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:30:00Z",
+    "window_end": "2026-12-23T11:40:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 122,
+    "nb_completed": 116,
+    "nb_rejected": 6,
+    "montant_total_mad": 32173.81,
+    "updated_at": "2026-12-23T12:40:29Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Casablanca",
+    "nb_transactions": 179,
+    "nb_completed": 167,
+    "nb_rejected": 12,
+    "montant_total_mad": 49320.13,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Rabat",
+    "nb_transactions": 112,
+    "nb_completed": 106,
+    "nb_rejected": 6,
+    "montant_total_mad": 30851.76,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Marrakech",
+    "nb_transactions": 61,
+    "nb_completed": 59,
+    "nb_rejected": 2,
+    "montant_total_mad": 13739.04,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Tanger",
+    "nb_transactions": 38,
+    "nb_completed": 35,
+    "nb_rejected": 3,
+    "montant_total_mad": 12208.86,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Oujda",
+    "nb_transactions": 26,
+    "nb_completed": 25,
+    "nb_rejected": 1,
+    "montant_total_mad": 10053.38,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Meknes",
+    "nb_transactions": 13,
+    "nb_completed": 13,
+    "nb_rejected": 0,
+    "montant_total_mad": 9346.53,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Agadir",
+    "nb_transactions": 41,
+    "nb_completed": 38,
+    "nb_rejected": 3,
+    "montant_total_mad": 7700.19,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Kenitra",
+    "nb_transactions": 17,
+    "nb_completed": 15,
+    "nb_rejected": 2,
+    "montant_total_mad": 7621.26,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Tetouan",
+    "nb_transactions": 22,
+    "nb_completed": 22,
+    "nb_rejected": 0,
+    "montant_total_mad": 5243.13,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "Fes",
+    "nb_transactions": 36,
+    "nb_completed": 30,
+    "nb_rejected": 6,
+    "montant_total_mad": 4472.96,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:20:00Z",
+    "window_end": "2026-12-23T11:30:00Z",
+    "city": "DemoRetard5",
+    "nb_transactions": 1,
+    "nb_completed": 1,
+    "nb_rejected": 0,
+    "montant_total_mad": 100.0,
+    "updated_at": "2026-12-23T11:32:54Z"
+   },
+   {
+    "window_start": "2026-12-23T11:10:00Z",
+    "window_end": "2026-12-23T11:20:00Z",
+    "city": "DemoRetard15",
+    "nb_transactions": 1,
+    "nb_completed": 1,
+    "nb_rejected": 0,
+    "montant_total_mad": 100.0,
+    "updated_at": "2026-12-23T11:32:54Z"
+   }
+  ],
+  "versions": [
+   {
+    "version": 16,
+    "timestamp": "2026-12-23T12:42:50Z",
+    "operation": "MERGE",
+    "maj": "15",
+    "ajouts": "0"
+   },
+   {
+    "version": 15,
+    "timestamp": "2026-12-23T12:42:20Z",
+    "operation": "MERGE",
+    "maj": "12",
+    "ajouts": "0"
+   },
+   {
+    "version": 14,
+    "timestamp": "2026-12-23T12:41:59Z",
+    "operation": "MERGE",
+    "maj": "14",
+    "ajouts": "0"
+   },
+   {
+    "version": 13,
+    "timestamp": "2026-12-23T12:41:42Z",
+    "operation": "MERGE",
+    "maj": "14",
+    "ajouts": "0"
+   },
+   {
+    "version": 12,
+    "timestamp": "2026-12-23T12:41:16Z",
+    "operation": "MERGE",
+    "maj": "14",
+    "ajouts": "0"
+   },
+   {
+    "version": 11,
+    "timestamp": "2026-12-23T12:40:54Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "50"
+   },
+   {
+    "version": 10,
+    "timestamp": "2026-12-23T12:40:18Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 9,
+    "timestamp": "2026-12-23T11:37:17Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 8,
+    "timestamp": "2026-12-23T11:36:37Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 7,
+    "timestamp": "2026-12-23T11:36:07Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 6,
+    "timestamp": "2026-12-23T11:35:38Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 5,
+    "timestamp": "2026-12-23T11:35:14Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 4,
+    "timestamp": "2026-12-23T11:34:51Z",
+    "operation": "MERGE",
+    "maj": "9",
+    "ajouts": "0"
+   },
+   {
+    "version": 3,
+    "timestamp": "2026-12-23T11:34:29Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   },
+   {
+    "version": 2,
+    "timestamp": "2026-12-23T11:34:15Z",
+    "operation": "MERGE",
+    "maj": "10",
+    "ajouts": "0"
+   }
+  ]
+ },
+ "streaming": {
+  "silver_lignes": 53512,
+  "statuts": [
+   {
+    "status": "INITIATED",
+    "count": 18213
+   },
+   {
+    "status": "AUTHORIZED",
+    "count": 16918
+   },
+   {
+    "status": "COMPLETED",
+    "count": 16917
+   },
+   {
+    "status": "REJECTED",
+    "count": 1287
+   },
+   {
+    "status": "REVERSED",
+    "count": 177
+   }
+  ],
+  "debut": "2026-12-23T11:14:46Z",
+  "fin": "2026-12-23T12:42:36Z"
+ },
+ "graphe": {
+  "cas_suspects": [
+   {
+    "anomaly_type": "appareil_partage",
+    "entity_id": "D-fr0d01",
+    "indicateur": "nb_comptes",
+    "valeur": 25.0,
+    "seuil": 3.0,
+    "motif": "25 comptes différents utilisent cet appareil"
+   },
+   {
+    "anomaly_type": "composante_appareils",
+    "entity_id": "CC-148",
+    "indicateur": "nb_comptes",
+    "valeur": 25.0,
+    "seuil": 4.0,
+    "motif": "25 comptes reliés par 31 appareil(s) : D-0f7777, D-0fa252, D-1f450f"
+   },
+   {
+    "anomaly_type": "compte_collecteur",
+    "entity_id": "W-14577",
+    "indicateur": "expediteurs_distincts",
+    "valeur": 98.0,
+    "seuil": 20.0,
+    "motif": "99 virements reçus de 98 comptes, montant moyen 45.55 MAD"
+   },
+   {
+    "anomaly_type": "compte_collecteur",
+    "entity_id": "W-11663",
+    "indicateur": "expediteurs_distincts",
+    "valeur": 94.0,
+    "seuil": 20.0,
+    "motif": "94 virements reçus de 94 comptes, montant moyen 45.21 MAD"
+   },
+   {
+    "anomaly_type": "compte_collecteur",
+    "entity_id": "W-12064",
+    "indicateur": "expediteurs_distincts",
+    "valeur": 91.0,
+    "seuil": 20.0,
+    "motif": "92 virements reçus de 91 comptes, montant moyen 33.0 MAD"
+   },
+   {
+    "anomaly_type": "cycle_transferts",
+    "entity_id": "W-10101 > W-11785 > W-10451",
+    "indicateur": "ecart_montants",
+    "valeur": 1.084,
+    "seuil": 1.25,
+    "motif": "cycle parcouru 16 fois, ~3013 MAD par tour, écart des montants 1.084"
+   },
+   {
+    "anomaly_type": "cycle_transferts",
+    "entity_id": "W-10918 > W-14258 > W-11524",
+    "indicateur": "ecart_montants",
+    "valeur": 1.071,
+    "seuil": 1.25,
+    "motif": "cycle parcouru 10 fois, ~3157 MAD par tour, écart des montants 1.071"
+   },
+   {
+    "anomaly_type": "cycle_transferts",
+    "entity_id": "W-11000 > W-14796 > W-13844",
+    "indicateur": "ecart_montants",
+    "valeur": 1.037,
+    "seuil": 1.25,
+    "motif": "cycle parcouru 9 fois, ~3246 MAD par tour, écart des montants 1.037"
+   },
+   {
+    "anomaly_type": "cycle_transferts",
+    "entity_id": "W-10289 > W-12012 > W-12256",
+    "indicateur": "ecart_montants",
+    "valeur": 1.02,
+    "seuil": 1.25,
+    "motif": "cycle parcouru 7 fois, ~3389 MAD par tour, écart des montants 1.02"
+   }
+  ],
+  "seuils": {
+   "comptes_par_appareil": 3,
+   "expediteurs_distincts": 20,
+   "comptes_par_composante": 4,
+   "tours_min_cycle": 2,
+   "ecart_montants_cycle": 1.25
+  },
+  "top_pagerank": [
+   {
+    "id": "W-14577",
+    "city": "Agadir",
+    "pagerank": 72.0001,
+    "inDegree": 98,
+    "outDegree": 2,
+    "nb_virements_recus": 99,
+    "nb_appareils": 1,
+    "anomalies": [
+     "compte_collecteur"
+    ]
+   },
+   {
+    "id": "W-11663",
+    "city": null,
+    "pagerank": 42.7937,
+    "inDegree": 94,
+    "outDegree": 0,
+    "nb_virements_recus": 94,
+    "nb_appareils": 0,
+    "anomalies": [
+     "compte_collecteur"
+    ]
+   },
+   {
+    "id": "W-12064",
+    "city": "Tanger",
+    "pagerank": 41.7032,
+    "inDegree": 91,
+    "outDegree": 2,
+    "nb_virements_recus": 92,
+    "nb_appareils": 1,
+    "anomalies": [
+     "compte_collecteur"
+    ]
+   },
+   {
+    "id": "W-10452",
+    "city": "Casablanca",
+    "pagerank": 31.8759,
+    "inDegree": 4,
+    "outDegree": 0,
+    "nb_virements_recus": 4,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-10853",
+    "city": "Agadir",
+    "pagerank": 31.4427,
+    "inDegree": 3,
+    "outDegree": 2,
+    "nb_virements_recus": 3,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-13323",
+    "city": "Casablanca",
+    "pagerank": 18.1455,
+    "inDegree": 1,
+    "outDegree": 1,
+    "nb_virements_recus": 1,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-12077",
+    "city": "Casablanca",
+    "pagerank": 18.1455,
+    "inDegree": 1,
+    "outDegree": 1,
+    "nb_virements_recus": 1,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-14543",
+    "city": "Casablanca",
+    "pagerank": 17.0422,
+    "inDegree": 5,
+    "outDegree": 0,
+    "nb_virements_recus": 5,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-10789",
+    "city": "Casablanca",
+    "pagerank": 14.2639,
+    "inDegree": 2,
+    "outDegree": 2,
+    "nb_virements_recus": 2,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-10867",
+    "city": "Rabat",
+    "pagerank": 13.7848,
+    "inDegree": 1,
+    "outDegree": 0,
+    "nb_virements_recus": 1,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-12125",
+    "city": "Rabat",
+    "pagerank": 7.3509,
+    "inDegree": 4,
+    "outDegree": 3,
+    "nb_virements_recus": 4,
+    "nb_appareils": 1,
+    "anomalies": null
+   },
+   {
+    "id": "W-10289",
+    "city": "Meknes",
+    "pagerank": 6.6704,
+    "inDegree": 3,
+    "outDegree": 3,
+    "nb_virements_recus": 9,
+    "nb_appareils": 1,
+    "anomalies": null
+   }
+  ],
+  "comptes": 4946,
+  "composantes": 556,
+  "plus_grande_composante": 4293,
+  "sommets": [
+   {
+    "type": "device",
+    "count": 5631
+   },
+   {
+    "type": "merchant",
+    "count": 300
+   },
+   {
+    "type": "wallet",
+    "count": 4946
+   }
+  ],
+  "aretes": [
+   {
+    "relationship": "PAYS",
+    "count": 9402,
+    "transactions": 9428
+   },
+   {
+    "relationship": "TRANSFERS_TO",
+    "count": 5923,
+    "transactions": 6047
+   },
+   {
+    "relationship": "USES_DEVICE",
+    "count": 5655,
+    "transactions": 16668
+   }
+  ],
+  "temps_graphx": {
+   "GraphX - construction du graphe complet": 6.066,
+   "GraphX - sous-graphe des transferts": 0.761,
+   "GraphX - degrees, inDegrees, outDegrees": 3.853,
+   "GraphX - connectedComponents": 4.395,
+   "GraphX - pageRank (tol = 0.0001)": 14.149
+  }
+ },
+ "fichiers_outputs": {
+  "temps_partie2.json": {
+   "RDD - chargement + count": 7.671,
+   "RDD - filtre COMPLETED + count": 1.16,
+   "RDD - total par ville (reduceByKey)": 1.158,
+   "RDD - total + moyenne par ville (aggregateByKey)": 0.517,
+   "RDD - top 5 commerçants (takeOrdered)": 0.356,
+   "RDD - pipeline complet depuis le fichier (sans cache)": 0.73
+  },
+  "temps_partie3.json": {
+   "DataFrame - total + moyenne par ville": 4.822,
+   "SQL - total + moyenne par ville": 2.543,
+   "DataFrame - jointure + agrégation catégorie x ville": 4.052,
+   "UDF Python - amount_band (médiane de 5)": 1.185,
+   "when/otherwise - amount_band (médiane de 5)": 0.983,
+   "Écriture Parquet Silver partitionné par city": 13.966,
+   "Jointure SortMergeJoin (broadcast désactivé)": 0.419,
+   "Jointure BroadcastHashJoin (seuil 10 Mo)": 0.324,
+   "DataFrame - pipeline complet depuis le fichier": 1.183,
+   "SQL - pipeline complet depuis le fichier": 0.79
+  },
+  "temps_partie6.json": {
+   "GraphFrames - motif appareil partagé": 8.841,
+   "GraphFrames - motif cycle de 3 transferts": 8.289,
+   "GraphFrames - motif chaîne compte -> compte -> commerçant": 8.67,
+   "GraphFrames - inDegrees + outDegrees + degrees (transferts)": 7.619,
+   "GraphFrames - connectedComponents (transferts)": 24.752,
+   "GraphFrames - pageRank (tol = 0.0001)": 39.408,
+   "GraphFrames - connectedComponents (comptes-appareils)": 10.614
+  },
+  "partie6_comparaison_temps.csv": "algorithme,GraphX Scala (s),GraphFrames PySpark (s)\n\"Degrés (in, out, total)\",3.853,7.619\nComposantes connexes,4.395,24.752\nPageRank (tol 0.0001),14.149,39.408\n",
+  "partie6_evaluation.csv": "anomaly_type,detectes,vrais_positifs,injectes,faux_positifs,manques,precision\nappareil_partage,1,1,1,0,0,1.0\ncompte_collecteur,3,3,3,0,0,1.0\ncycle_transferts,4,4,4,0,0,1.0\ncomposante_appareils,1,1,1,0,0,1.0\n",
+  "partie6_sensibilite_seuils.csv": "règle,seuil,cas signalés,faux positifs estimés\nappareil_partage (comptes par appareil),2.0,1,0\nappareil_partage (comptes par appareil),3.0,1,0\nappareil_partage (comptes par appareil),5.0,1,0\nappareil_partage (comptes par appareil),10.0,1,0\ncompte_collecteur (expéditeurs distincts),3.0,541,538\ncompte_collecteur (expéditeurs distincts),5.0,34,31\ncompte_collecteur (expéditeurs distincts),10.0,3,0\ncompte_collecteur (expéditeurs distincts),20.0,3,0\ncompte_collecteur (expéditeurs distincts),50.0,3,0\n\"cycle_transferts (tours >= 1, écart <= sans limite)\",0.0,5,1\n\"cycle_transferts (tours >= 2, écart <= sans limite)\",0.0,4,0\n\"cycle_transferts (tours >= 1, écart <= 1.25)\",1.25,4,0\n\"cycle_transferts (tours >= 2, écart <= 1.05)\",1.05,2,0\n\"cycle_transferts (tours >= 2, écart <= 1.25)\",1.25,4,0\n\"cycle_transferts (tours >= 2, écart <= 2.0)\",2.0,4,0\n",
+  "partie6_tableau_de_bord.json": {
+   "source": "history",
+   "sommets": 10877,
+   "aretes": 20980,
+   "cas_suspects": {
+    "appareil_partage": 1,
+    "composante_appareils": 1,
+    "compte_collecteur": 3,
+    "cycle_transferts": 4
+   },
+   "scenarios_retrouves": 9,
+   "faux_positifs": 0,
+   "seuils": {
+    "comptes_par_appareil": 3,
+    "expediteurs_distincts": 20,
+    "comptes_par_composante": 4,
+    "tours_min_cycle": 2,
+    "ecart_montants_cycle": 1.25
+   }
+  }
+ }
+}
