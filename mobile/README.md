@@ -36,10 +36,10 @@ L'API (`../api/server.py`) transforme chaque paiement en événements au format 
 
 ## 1. Obtenir l'APK
 
-Poussez le dépôt sur GitHub. Le workflow `.github/workflows/build-apk.yml` compile l'application
-(environ 3 minutes, onglet **Actions**) puis publie `SahlPay-Wallet.apk` dans l'onglet **Releases**.
+Poussez le dépôt sur GitHub. Le workflow `.github/workflows/build-apk.yml` compile les applications
+(environ 3 minutes, onglet **Actions**) puis publie `SahlPay-Wallet.apk` et `SahlPay-Console.apk` dans l'onglet **Releases**.
 Le workflow se relance à chaque modification de `mobile/`, et peut aussi être lancé à la main
-(Actions → Application Android (APK) → Run workflow).
+(Actions → Applications Android (APK) → Run workflow).
 
 Autre option : ouvrir le dossier `mobile/` dans Android Studio, puis Run (téléphone branché en USB) ou
 Build → Build APK(s). Lancez d'abord `python3 web/build.py` si vous avez modifié la page ou les commerçants.
@@ -73,6 +73,21 @@ d'installer la nouvelle.
 Si le test échoue : autorisez le port 8000 dans le pare-feu Windows (Pare-feu Windows Defender →
 Paramètres avancés → Règles de trafic entrant → Nouvelle règle → Port TCP 8000), et vérifiez que le
 Wi-Fi n'isole pas les appareils (réseau invité, partage de connexion de certains téléphones).
+
+## SahlPay Console (deuxième application)
+
+Le dossier `console/` contient une deuxième application Android : le tableau de bord web du projet
+(`dashboard/index.html`) sur le téléphone. Elle affiche les données du lac (Silver, Gold Delta, graphes)
+et le flux Kafka en direct, et permet de publier un paiement test.
+
+1. Au premier lancement, saisissez l'adresse IPv4 du PC (par exemple `192.168.1.20`).
+2. L'application teste `http://<IP>:8000/health`, puis ouvre `http://<IP>:8000/dashboard`.
+3. L'adresse est mémorisée : aux lancements suivants, la console s'ouvre directement.
+4. Le bouton retour ramène à l'écran de connexion pour changer d'adresse.
+
+Le workflow GitHub Actions compile les deux applications et publie `SahlPay-Wallet.apk` et
+`SahlPay-Console.apk` dans la même Release. Mêmes conditions réseau que pour le Wallet : même Wi-Fi et
+port 8000 autorisé dans le pare-feu Windows.
 
 ## Sur iPhone (sans APK)
 

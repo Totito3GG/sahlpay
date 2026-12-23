@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "SahlPayWallet"
-include ':app'
+include ':app', ':console'
