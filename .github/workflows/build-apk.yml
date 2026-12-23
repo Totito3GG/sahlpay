@@ -1,10 +1,11 @@
-name: Application Android (APK)
+name: Applications Android (APK)
 
 on:
   push:
     branches: [ main ]
     paths:
       - 'mobile/**'
+      - 'dashboard/index.html'
       - 'data/merchants.json'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
@@ -31,22 +32,31 @@ jobs:
       - name: Construire la page de l'application (300 commercants)
         run: python3 web/build.py
 
-      - name: Compiler l'APK (debug, deja signe)
+      - name: Compiler les deux APK (debug, deja signes)
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew :app:assembleDebug :console:assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../SahlPay-Wallet.apk
+          cp console/build/outputs/apk/debug/console-debug.apk ../SahlPay-Console.apk
 
-      - name: Garder l'APK dans l'onglet Actions
+      - name: Garder les APK dans l'onglet Actions
         uses: actions/upload-artifact@v4
         with:
-          name: SahlPay-Wallet
-          path: SahlPay-Wallet.apk
+          name: SahlPay-APK
+          path: |
+            SahlPay-Wallet.apk
+            SahlPay-Console.apk
 
       - name: Publier l'APK dans les Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: wallet-v1.0-build${{ github.run_number }}
-          name: SahlPay Wallet (build ${{ github.run_number }})
-          files: SahlPay-Wallet.apk
-          body: Ouvrez cette page sur le telephone Android, telechargez SahlPay-Wallet.apk et installez-le.
+          tag_name: android-v1.0-build${{ github.run_number }}
+          name: SahlPay Android (build ${{ github.run_number }})
+          files: |
+            SahlPay-Wallet.apk
+            SahlPay-Console.apk
+          body: |
+            Ouvrez cette page sur le telephone Android et installez les APK :
+            - SahlPay-Wallet.apk : le portefeuille, qui envoie les paiements a Kafka.
+            - SahlPay-Console.apk : le tableau de bord (lac de donnees et flux Kafka en direct).
+            Les deux se connectent a l'API du PC (http://<IP du PC>:8000), sur le meme Wi-Fi.
