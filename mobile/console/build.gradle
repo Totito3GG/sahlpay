@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+}
+
+// SahlPay Console : le tableau de bord web (dashboard/) sur Android.
+// L'application ouvre http://<IP du PC>:8000/dashboard, servi par le service api du docker-compose.
+android {
+    namespace 'ma.emsi.sahlpay.console'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ma.emsi.sahlpay.console'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
