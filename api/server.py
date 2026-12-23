@@ -13,6 +13,8 @@ dans l'image sahlpay-spark).
 Routes :
     GET  /               l'application elle-meme (pour iPhone : Safari -> Ajouter a l'ecran d'accueil)
     GET  /health         etat de l'API et de la connexion a Kafka
+    GET  /dashboard      application web de suivi (donnees du lac + flux Kafka en direct)
+    GET  /api/live       derniers evenements du topic Kafka, debit par minute, offsets
     POST /transactions   corps JSON : type, payer_wallet, payee_id, device_id, city,
                          channel, amount_mad, client_time (optionnel)
 
@@ -46,6 +48,7 @@ WALLET_RE = re.compile(r"^W-\d{5}$")
 MERCHANT_RE = re.compile(r"^M-\d{3}$")
 DEVICE_RE = re.compile(r"^D-[0-9a-z]{6}$")
 PLAFOND = {"P2M": 15000.0, "P2P": 20000.0}   # au-dela : REJECTED (memes bornes que le generateur)
+DASHBOARD_DIR = os.environ.get("DASHBOARD_DIR", os.path.join(_here, "..", "dashboard"))
 
 
 def fmt(t):
@@ -155,8 +158,88 @@ def build_events(body):
     return events
 
 
+class LiveFeed:
+    """Lecture en continu du topic Kafka pour le tableau de bord (/api/live).
+
+    Comme le connecteur Kafka de Spark, on utilise assign() (pas de consumer group, aucun offset
+    commite) : le tableau de bord observe le topic sans rien modifier pour le pipeline.
+    Au demarrage, on relit les 400 derniers messages de chaque partition, puis on suit le topic.
+    """
+
+    def __init__(self, dry_run):
+        self.dry_run = dry_run
+        self.lock = threading.Lock()
+        self.recent = []                   # derniers evenements (les plus recents a la fin)
+        self.per_minute = {}               # "YYYY-MM-DDTHH:MM" (heure Kafka) -> {"n", "completed", "rejected", "montant"}
+        self.offsets = {}                  # partition -> offset de fin
+        self.read = 0
+        self.connected = False
+        self.error = None
+        if not dry_run:
+            threading.Thread(target=self._run, daemon=True).start()
+
+    def _run(self):
+        import time
+        from kafka import KafkaConsumer, TopicPartition
+        while True:
+            try:
+                c = KafkaConsumer(bootstrap_servers=BOOTSTRAP, enable_auto_commit=False, group_id=None,
+                                  value_deserializer=lambda v: json.loads(v.decode("utf-8")),
+                                  consumer_timeout_ms=1000, request_timeout_ms=15000)
+                parts = [TopicPartition(TOPIC, p) for p in sorted(c.partitions_for_topic(TOPIC) or [])]
+                if not parts:
+                    raise RuntimeError(f"topic {TOPIC} introuvable")
+                c.assign(parts)
+                fins = c.end_offsets(parts)
+                for tp in parts:
+                    c.seek(tp, max(fins[tp] - 400, 0))
+                self.connected, self.error = True, None
+                while True:
+                    for msg in c:
+                        self._add(msg)
+                    fins = c.end_offsets(parts)
+                    with self.lock:
+                        self.offsets = {tp.partition: fins[tp] for tp in parts}
+            except Exception as e:
+                self.connected, self.error = False, f"{e.__class__.__name__}: {e}"[:200]
+                time.sleep(5)
+
+    def _add(self, msg):
+        e = msg.value if isinstance(msg.value, dict) else {}
+        kt = datetime.fromtimestamp(msg.timestamp / 1000, tz=timezone.utc)
+        minute = kt.strftime("%Y-%m-%dT%H:%M")
+        with self.lock:
+            self.read += 1
+            self.recent.append(dict(e, partition=msg.partition, offset=msg.offset, kafka_time=fmt(kt)))
+            del self.recent[:-300]
+            m = self.per_minute.setdefault(minute, {"n": 0, "completed": 0, "rejected": 0, "montant": 0.0})
+            m["n"] += 1
+            if e.get("status") == "COMPLETED":
+                m["completed"] += 1
+                m["montant"] = round(m["montant"] + float(e.get("amount_mad") or 0), 2)
+            elif e.get("status") == "REJECTED":
+                m["rejected"] += 1
+            for k in sorted(self.per_minute)[:-90]:
+                del self.per_minute[k]
+
+    def snapshot(self, limit=60):
+        with self.lock:
+            villes = {}
+            for e in self.recent:
+                if e.get("status") == "COMPLETED":
+                    v = villes.setdefault(e.get("city") or "?", {"n": 0, "montant": 0.0})
+                    v["n"] += 1
+                    v["montant"] = round(v["montant"] + float(e.get("amount_mad") or 0), 2)
+            return {"connected": self.connected, "error": self.error, "dry_run": self.dry_run,
+                    "topic": TOPIC, "offsets": self.offsets, "total_messages": sum(self.offsets.values()),
+                    "lus_depuis_demarrage": self.read, "recent": self.recent[-limit:][::-1],
+                    "par_minute": [dict(v, minute=k) for k, v in sorted(self.per_minute.items())[-30:]],
+                    "villes_recentes": villes}
+
+
 class Handler(BaseHTTPRequestHandler):
     bus = None
+    live = None
     server_version = "SahlPayAPI/1.0"
 
     def _send(self, code, payload):
@@ -181,7 +264,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(path, "rb") as f:
                 data = f.read()
         except OSError:
-            return self._send(404, {"error": "fichier absent : lancez python3 mobile/web/build.py"})
+            return self._send(404, {"error": f"fichier absent : {os.path.basename(path)}"})
         if transform:
             data = transform(data)
         self.send_response(200)
@@ -197,6 +280,12 @@ class Handler(BaseHTTPRequestHandler):
             # La page sait alors que l'API est a la meme adresse (pas de configuration sur l'iPhone)
             return self._file(PAGE, "text/html; charset=utf-8",
                               lambda b: b.replace(b"const SERVED=false;", b"const SERVED=true;", 1))
+        if route in ("/dashboard", "/dashboard/"):
+            return self._file(os.path.join(DASHBOARD_DIR, "index.html"), "text/html; charset=utf-8")
+        if route == "/dashboard/data/sahlpay.json":
+            return self._file(os.path.join(DASHBOARD_DIR, "data", "sahlpay.json"), "application/json; charset=utf-8")
+        if route == "/api/live":
+            return self._send(200, self.live.snapshot())
         if route == "/apple-touch-icon.png":
             return self._file(ICON, "image/png")
         if route == "/manifest.webmanifest":
@@ -237,6 +326,7 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="affiche les evenements au lieu de les envoyer")
     args = p.parse_args()
     Handler.bus = Bus(args.dry_run)
+    Handler.live = LiveFeed(args.dry_run)
     srv = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
     mode = "dry-run (sans Kafka)" if args.dry_run else f"Kafka {BOOTSTRAP}, topic {TOPIC}"
     print(f"API SahlPay sur le port {args.port} : {mode}", flush=True)
